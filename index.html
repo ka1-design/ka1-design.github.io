@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="写真スタジオ・フォトグラファー専門のロゴ制作 KA1（ケーエーワン）のお申し込みページ">
+<meta property="og:title" content="KA1 — お申し込み"><meta property="og:description" content="写真屋さんのロゴは、写真の上で、決まる。">
+<title>KA1 — お申し込み</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--paper:#EAE6DF;--card:#F0EDE7;--sub:#7E7A74;--line:#BFBAB2;--err:#9A3B2B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;font-weight:300;line-height:1.9;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+body::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.38;pointer-events:none;z-index:40;mix-blend-mode:multiply}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;font-weight:400}
+.sp{letter-spacing:.42em}
+.wrap{max-width:560px;margin:0 auto;padding:0 26px;position:relative}
+/* ---------- hero : moving blur ---------- */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#E3DED6}
+.hero .b{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
+.b1{width:58vw;max-width:340px;height:105svh;left:30%;top:6%;background:#3b3733;opacity:.55;animation:d1 9s ease-in-out infinite alternate}
+.b2{width:34vw;max-width:200px;height:34vw;max-height:200px;left:44%;top:0;background:#45403b;opacity:.45;animation:d2 7s ease-in-out infinite alternate}
+.b3{width:80vw;max-width:460px;height:60svh;left:-25%;bottom:-10%;background:#faf8f4;opacity:.95;animation:d3 11s ease-in-out infinite alternate}
+@keyframes d1{0%{transform:translate(-14%,0) rotate(5deg) scaleX(.94)}50%{transform:translate(6%,-1.5%) rotate(-3deg) scaleX(1.05)}100%{transform:translate(16%,1%) rotate(4deg) scaleX(.97)}}
+@keyframes d2{0%{transform:translate(-30%,4%)}100%{transform:translate(25%,-3%)}}
+@keyframes d3{0%{transform:translate(0,0)}100%{transform:translate(22%,-8%)}}
+.hero .t{position:absolute;z-index:5}
+.hero .tl{left:22px;top:20px}.hero .tr{right:22px;top:20px;text-align:right}
+.hero .center{left:0;right:0;top:46%;transform:translateY(-50%);text-align:center}
+.hero .logo{width:132px;color:var(--ink);display:block;margin:0 auto}
+.hero .center .mono{display:block;margin-top:18px}
+.hero .lead{left:22px;bottom:86px;font-size:12.5px;letter-spacing:.38em;line-height:2.2}
+.hero .bl{left:22px;bottom:22px}.hero .br{right:22px;bottom:22px;font-family:Jost;font-weight:500;letter-spacing:.2em;font-size:13px}
+/* ---------- manifesto : scattered letters ---------- */
+.mani{position:relative;height:640px;margin:0 auto;max-width:560px}
+.mani .L{position:absolute;font-family:Jost;font-weight:500;font-size:64px;line-height:1}
+.mani .w{position:absolute}
+.mani p{position:absolute;left:26px;right:26px;bottom:40px;font-size:13px;letter-spacing:.22em;line-height:2.3}
+.cut{clip-path:polygon(0 0,100% 0,100% 46%,0 46%,0 56%,100% 56%,100% 100%,0 100%)}
+/* ---------- works ---------- */
+.sec{padding:84px 0 10px}
+.head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:34px}
+.head .n{font-family:Jost;font-weight:200;font-size:46px;line-height:.9}
+.head h2{font-weight:400;font-size:14px;letter-spacing:.3em}
+.works{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 26px 8px;margin:0 -26px;scrollbar-width:none}
+.works::-webkit-scrollbar{display:none}
+.works figure{flex:0 0 68%;scroll-snap-align:start}
+.works img{width:100%;height:auto;display:block;background:#ddd8d0}
+.works figcaption{display:flex;gap:10px;align-items:baseline;font-family:Jost;font-weight:300;font-size:13px;letter-spacing:.12em;margin-top:10px}
+.works figcaption span{font-family:"IBM Plex Mono";font-size:10px;color:var(--sub)}
+.works em{font-style:normal;margin-left:auto;font-family:"Zen Kaku Gothic New";font-size:11px;color:var(--sub);letter-spacing:.1em}
+.note{font-size:11px;color:var(--sub);margin-top:14px;letter-spacing:.08em}
+/* ---------- flow (dark) ---------- */
+.dark{background:var(--ink);color:#ECE8E1;margin-top:90px;padding:80px 0 70px;position:relative}
+.dark .head{border-color:#3a3836}
+.nums{font-family:Jost;font-weight:200;font-size:96px;line-height:1.08}
+.nums div{position:relative;display:inline-block}
+.nums .x::after{content:"";position:absolute;left:-8px;right:-8px;top:54%;height:1.5px;background:#ECE8E1}
+.flow{list-style:none;margin-top:40px;border-top:1px solid #3a3836}
+.flow li{display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid #3a3836;font-size:13px;letter-spacing:.08em}
+.flow li span{font-family:"IBM Plex Mono";font-size:10.5px;color:#8f8a83;padding-top:3px}
+.flow li small{display:block;color:#8f8a83;font-size:11px}
+/* ---------- plans ---------- */
+.plan{position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:22px 4px 20px 34px;border-bottom:1px solid var(--line);cursor:pointer}
+.plan input{position:absolute;opacity:0}
+.plan .dot{position:absolute;left:4px;top:28px;width:13px;height:13px;border:1px solid var(--ink);border-radius:50%}
+.plan:has(input:checked) .dot{background:var(--ink);box-shadow:inset 0 0 0 3px var(--paper)}
+.plan:has(input:checked){background:linear-gradient(90deg,rgba(22,22,22,.05),transparent)}
+.plan .en{grid-column:1;font-family:"IBM Plex Mono";font-size:10px;color:var(--sub);letter-spacing:.08em}
+.plan .nm{grid-column:1;font-size:16px;letter-spacing:.24em;font-weight:400}
+.plan .pr{grid-column:2;grid-row:1/3;align-self:center;font-family:Jost;font-weight:300;font-size:30px;letter-spacing:.02em}
+.plan .pr small{font-size:10px;font-family:"Zen Kaku Gothic New";color:var(--sub);margin-left:3px}
+.plan .ds{grid-column:1/3;font-size:11.5px;color:#55514b;letter-spacing:.06em;line-height:1.8}
+.plan .rec{font-family:"Cormorant Garamond";font-style:italic;font-size:14px;margin-left:8px;letter-spacing:.04em;color:var(--ink)}
+/* ---------- fields ---------- */
+.field{margin-bottom:34px}
+.field label.t{display:flex;align-items:baseline;gap:10px;font-size:13px;letter-spacing:.16em;font-weight:500;margin-bottom:8px}
+.field label.t i{font-style:normal;font-family:"IBM Plex Mono";font-size:9.5px;color:var(--sub);letter-spacing:.04em}
+.field label.t b{font-weight:400;font-family:"IBM Plex Mono";font-size:9.5px;margin-left:auto;color:var(--ink)}
+.help{font-size:11px;color:var(--sub);margin-bottom:6px;line-height:1.7;letter-spacing:.04em}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-weight:400;font-size:16px;line-height:1.5;background:#F7F5F1;border:1px solid #A8A399;padding:12px 14px;color:var(--ink);border-radius:3px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(22,22,22,.08)}
+::placeholder{color:#a39e95}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{position:relative}.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;border:1px solid #9d988f;border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;cursor:pointer;transition:.15s}
+.chip input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.err{color:var(--err);font-size:11px;margin-top:6px;display:none}
+.field.bad .err{display:block}.field.bad input,.field.bad textarea{border-color:var(--err);background:#FBF3F1}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{cursor:pointer;font-size:12.5px;letter-spacing:.18em;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Jost;font-weight:200;font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details .body{font-size:11.5px;color:#4d4943;padding-top:10px;line-height:2;letter-spacing:.04em}
+dl.law{display:grid;grid-template-columns:7em 1fr;gap:4px 12px}
+dl.law dt{color:var(--sub)}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:12px;letter-spacing:.06em;margin:26px 0 6px;cursor:pointer}
+.agree input{width:18px;height:18px;accent-color:var(--ink);margin-top:3px;flex:none}
+.btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--ink);color:#fff;border:none;font:inherit;font-size:13px;letter-spacing:.32em;padding:20px 22px;cursor:pointer;margin:30px 0 12px;transition:.25s}
+.btn::after{content:"→";font-family:Jost;font-weight:200;font-size:20px;letter-spacing:0;transition:.25s}
+.btn:hover::after{transform:translateX(6px)}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);margin-top:0}
+.btn.ghost::after{content:"←"}
+.tiny{font-size:10.5px;color:var(--sub);text-align:center;letter-spacing:.1em}
+.view{display:none}.view.on{display:block}
+.conf .row{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.conf .row:first-child{border-top:1px solid var(--ink)}
+.conf .k{color:var(--sub);letter-spacing:.08em}.conf .v{white-space:pre-wrap;word-break:break-all}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;font-size:12px;letter-spacing:.14em}
+.total b{font-family:Jost;font-weight:200;font-size:46px;letter-spacing:0}
+.terms{font-size:11.5px;color:#4d4943;border-left:1px solid var(--ink);padding:4px 0 4px 16px;margin-top:22px;line-height:2;letter-spacing:.04em}
+.terms b{color:var(--ink);font-weight:500}
+.done{position:relative;height:88svh;min-height:520px}
+.done .ln{position:absolute;left:12%;right:12%;top:50%;height:1px;background:#9d988f;transform:rotate(-42deg)}
+.done .w{position:absolute;left:0;right:0;top:46%;text-align:center;font-family:Jost;font-weight:300;font-size:22px;letter-spacing:.7em;padding-left:.7em}
+.done p{position:absolute;left:26px;right:26px;bottom:60px;text-align:center;font-size:12px;letter-spacing:.14em;line-height:2.2;color:#4d4943}
+footer{position:relative;padding:70px 26px 40px;border-top:1px solid var(--line);margin-top:90px;display:grid;grid-template-columns:1fr auto;align-items:end}
+footer .logo{width:64px;color:var(--ink)}
+footer .r{text-align:right}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ka1" viewBox="124 94 348 112"><path d="M130.8,200 L145.1,200 L145.1,168 L159.2,152.9 L192.3,200 L209.2,200 L169.2,143.3 L208.9,100 L190.6,100 L161.8,131.6 C155.5,138.5 150.1,145 144.8,152.2 L145.1,132.9 L145.1,100 L130.8,100 Z" fill="currentColor"/><path d="M242.5,200 L257.9,200 L267.1,173 L307.2,173 L316.7,200 L332,200 L295.5,100 L278.4,100 Z M271.3,160.9 L277.4,142.9 C279.8,135.8 282.9,125.8 286.9,111.3 C290.9,125.6 293.9,135.4 296.5,142.9 L302.9,160.9 Z" fill="currentColor"/><circle cx="415.3" cy="150" r="50" fill="none" stroke="currentColor" stroke-width="7.9"/><path d="M418.5,125 L410.7,125 L399.8,133 L399.8,139.9 L411.9,130.9 L412.2,130.9 L412.2,175 L418.5,175 Z" fill="currentColor"/></symbol></svg>
+<header class="hero">
+<div class="b b3"></div><div class="b b1"></div><div class="b b2"></div>
+<div class="t tl mono">(LOGO DESIGN<br>FOR PHOTOGRAPHERS)</div>
+<div class="t tr mono">no.001<br>apply / 2026</div>
+<div class="t center"><svg class="logo" viewBox="124 94 348 112" aria-label="KA1"><use href="#ka1"/></svg><span class="mono sp">APPLICATION</span></div>
+<div class="t lead">写真屋さんのロゴは、<br>写真の上で、決まる。</div>
+<div class="t bl mono">scroll ↓ &nbsp;3–5 min</div>
+<div class="t br">-.- .- .----</div>
+</header>
+<div class="mani">
+<span class="L" style="left:26px;top:70px">L</span>
+<span class="L" style="right:26px;top:70px">O</span>
+<span class="L cut" style="left:26px;top:330px">G</span>
+<span class="L" style="right:26px;top:330px;transform:scaleX(-1)">O</span>
+<span class="w mono sp" style="left:0;right:0;top:94px;text-align:center">ON THE PHOTO</span>
+<span class="w mono" style="left:44px;top:190px;writing-mode:vertical-rl;letter-spacing:.3em">FOCUS</span>
+<span class="w mono" style="right:44px;top:190px;writing-mode:vertical-rl;letter-spacing:.3em">LIGHT</span>
+<span class="w mono sp" style="left:0;right:0;top:354px;text-align:center">KA1 — 40 / 2d.</span>
+<p>文字を、ひとつだけ遊ぶ。<br>ピントの枠、手ぶれの残像、レンズの円、光で飛んだ線。<br>写真の道具を、ロゴの中に。</p>
+</div>
+<div class="wrap">
+<section class="sec" style="padding-top:20px">
+<div class="head"><span class="n">00</span><h2>作例</h2><span class="mono">[ works ]</span></div>
+<div class="works" id="works"></div>
+<p class="note">← 横にスワイプ　※ すべて架空のお店の作例です</p>
+</section>
+</div>
+<div class="dark"><div class="wrap">
+<div class="head"><span class="n">40</span><h2>お届けまで</h2><span class="mono">[ flow ]</span></div>
+<div class="nums"><div class="x">40</div><br><div class="x" style="margin-left:34%">3</div><br><div style="margin-left:68%">1.</div></div>
+<ol class="flow">
+<li><span>01</span><div>このページでお申し込み</div></li>
+<li><span>02</span><div>請求書（お振込先）をメールでお送りします<small>2営業日以内</small></div></li>
+<li><span>03</span><div>お振込み<small>7日以内・振込手数料はお客さまのご負担</small></div></li>
+<li><span>04</span><div>ご入金を確認して、制作スタート</div></li>
+<li><span>05</span><div>1回目のご提案　40案<small>2営業日が目安</small></div></li>
+<li><span>06</span><div>番号を選ぶだけで、しぼり込み・修正へ</div></li>
+<li><span>07</span><div>データ・ロゴ動画・使い方ガイドを納品<small>Googleドライブのリンク（30日間）</small></div></li>
+</ol>
+</div></div>
+<div class="wrap">
+<div class="view on" id="v-form">
+<section class="sec">
+<div class="head"><span class="n">01</span><h2>プラン</h2><span class="mono">[ plan ]</span></div>
+<div id="plans"></div>
+<p class="note">金額はすべて税込・全額先払いです。</p>
+<div class="field" id="f-plan"><div class="err">プランを1つお選びください</div></div>
+</section>
+<section class="sec">
+<div class="head"><span class="n">02</span><h2>お客さまのこと</h2><span class="mono">[ about you ]</span></div>
+<div class="field" data-k="name" data-req><label class="t">お名前<i>name</i><b>必須</b></label><input type="text" autocomplete="name" placeholder="例：山田 花子"><div class="err">ご入力ください</div></div>
+<div class="field" data-k="shop" data-req><label class="t">お店・屋号<i>shop name</i><b>必須</b></label><p class="help">ロゴに入れる言葉を、そのまま正確に（大文字・小文字・記号も）</p><input type="text" placeholder="例：mio photo studio"><div class="err">ご入力ください</div></div>
+<div class="field" data-k="email" data-req data-email><label class="t">メールアドレス<i>e-mail</i><b>必須</b></label><p class="help">請求書と納品のご案内をお送りします。Gmailがあればそちらを</p><input type="email" autocomplete="email" placeholder="例：name@gmail.com"><div class="err">メールアドレスの形をご確認ください</div></div>
+<div class="field" data-k="tel"><label class="t">電話番号<i>tel</i></label><input type="tel" autocomplete="tel" placeholder="例：090-1234-5678（なくても大丈夫です）"></div>
+<div class="field" data-k="insta" data-req><label class="t">Instagram<i>account</i><b>必須</b></label><p class="help">お店の雰囲気を見て、デザインに活かします。ない方は「なし」</p><input type="text" placeholder="例：@mio.photo"><div class="err">ご入力ください（ない方は「なし」）</div></div>
+</section>
+<section class="sec">
+<div class="head"><span class="n">03</span><h2>ロゴのこと</h2><span class="mono">[ your logo ]</span></div>
+<div class="field" data-k="genre" data-req data-multi><label class="t">撮影のジャンル<i>genre</i><b>必須</b></label><div class="chips" data-chips="ニューボーン,マタニティ,家族写真,七五三・キッズ,ウェディング,出張撮影,ペット写真,レンタルスタジオ,プロフィール写真,その他"></div><div class="err">1つ以上お選びください</div></div>
+<div class="field" data-k="mood" data-multi><label class="t">好きな雰囲気<i>mood</i></label><p class="help">近いものをいくつでも。わからなければ空けたままで大丈夫です</p><div class="chips" data-chips="静か・ミニマル,細い文字,ぼかし・写真の上,墨・筆,遊び心のある文字,やわらかい・温かい,上品・クラシック,おまかせ"></div></div>
+<div class="field" data-k="case" data-req data-single><label class="t">大文字・小文字<i>case</i><b>必須</b></label><div class="chips" data-chips="大文字 KA1 STUDIO,小文字 ka1 studio,おまかせ"></div><div class="err">1つお選びください</div></div>
+<div class="field" data-k="like"><label class="t">好きなロゴ・ブランド<i>reference</i></label><p class="help">雰囲気が好きなお店のInstagram、画像のURLなど</p><textarea placeholder="例：@xxxx の雰囲気が好きです"></textarea></div>
+<div class="field" data-k="color"><label class="t">色のご希望<i>color</i></label><input type="text" placeholder="例：黒と白だけ、くすみベージュ"></div>
+<div class="field" data-k="data" data-req data-single><label class="t">今のロゴの元データ<i>current logo</i><b>必須</b></label><div class="chips" data-chips="ある（あとで送る）,ない,今はロゴがない"></div><div class="err">1つお選びください</div></div>
+<div class="field" data-k="memo"><label class="t">その他・ご要望<i>note</i></label><p class="help">ロゴを使う場所（看板・ショップカード・写真の透かしなど）、制作実績としての紹介を希望されない場合も</p><textarea placeholder="ご自由にどうぞ"></textarea></div>
+</section>
+<section class="sec">
+<div class="head"><span class="n">04</span><h2>ご確認</h2><span class="mono">[ terms ]</span></div>
+<details><summary>キャンセル・返金</summary><div class="body">
+・1回目のご提案（40案）をお送りする前のキャンセル：全額お返しします（振込手数料を除く）<br>
+・1回目のご提案をお送りした後：お返しできません<br>
+・当社の都合で納品できなかった場合：全額お返しします<br>
+デザインという性質上、納品後の返品はお受けできません。</div></details>
+<details><summary>ロゴの権利</summary><div class="body">納品したロゴのデータと、ロゴを使う権利はすべてお客さまのものです。制作実績として、KA1のInstagram等でご紹介させていただく場合があります（ご希望されない場合は「その他・ご要望」でお知らせください）。</div></details>
+<details><summary>特定商取引法に基づく表記</summary><div class="body"><dl class="law">
+<dt>販売業者</dt><dd>株式会社ACE</dd>
+<dt>運営責任者</dt><dd>松本 一馬</dd>
+<dt>所在地</dt><dd>大阪府大阪市東住吉区中野4丁目8番24号 丸善ビル2階</dd>
+<dt>電話番号</dt><dd>ご請求があれば遅滞なく開示します</dd>
+<dt>メール</dt><dd>ka1.design.jp@gmail.com</dd>
+<dt>販売価格</dt><dd>各プランに記載の金額（税込）</dd>
+<dt>必要料金</dt><dd>振込手数料</dd>
+<dt>支払方法</dt><dd>銀行振込（前払い）</dd>
+<dt>支払時期</dt><dd>お申し込みから7日以内</dd>
+<dt>引渡し時期</dt><dd>ご入金とご回答の確認後、2営業日を目安に1回目のご提案</dd>
+<dt>引渡し方法</dt><dd>Googleドライブの共有リンク</dd>
+<dt>返品・キャンセル</dt><dd>上の「キャンセル・返金」のとおり</dd>
+</dl></div></details>
+<div class="field" id="f-agree"><label class="agree"><input type="checkbox" id="agree"><span>料金・流れ・キャンセルと返金・特定商取引法に基づく表記を確認しました</span></label><div class="err">ご確認のうえ、チェックしてください</div></div>
+<input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+<button class="btn" id="toConf">確認画面へ</button>
+<p class="tiny">まだお申し込みは完了していません</p>
+</section>
+</div>
+<div class="view" id="v-conf">
+<section class="sec">
+<div class="head"><span class="n">05</span><h2>内容の確認</h2><span class="mono">[ confirm ]</span></div>
+<div class="conf" id="confRows"></div>
+<div class="total"><span>お支払い金額（税込）</span><b id="confPrice"></b></div>
+<div class="terms">
+<b>お支払い</b>　銀行振込・全額先払い。請求書の到着から7日以内（振込手数料はお客さまのご負担）<br>
+<b>お届け</b>　ご入金の確認後、2営業日を目安に1回目のご提案（40案）<br>
+<b>キャンセル</b>　1回目のご提案の前なら全額返金（振込手数料を除く）。ご提案の後は返金できません<br>
+<b>定期のお支払い</b>　ありません（1回のみのお支払いです）
+</div>
+<button class="btn" id="send">この内容で申し込む</button>
+<button class="btn ghost" id="back">入力にもどる</button>
+</section>
+</div>
+<div class="view" id="v-done">
+<div class="done"><div class="ln"></div><div class="w">THANK YOU</div>
+<p>お申し込みありがとうございます。<br>2営業日以内に、ご入力のメールアドレスへ<br>請求書（お振込先）をお送りします。<br><br><span class="mono">メールが届かない場合は Instagram DM @ka1design へ</span></p></div>
+</div>
+</div>
+<footer><div><svg class="logo" viewBox="124 94 348 112" aria-label="KA1"><use href="#ka1"/></svg><div class="mono" style="margin-top:12px">KA1 — LOGO DESIGN<br>FOR PHOTOGRAPHERS</div></div><div class="r mono">-.- .- .----<br>© ACE Inc.</div></footer>
+<script>
+const EXEC='https://script.google.com/macros/s/AKfycbwB7452DCtQjFESwHcq6t78DNCyZbnheJ8NlfSjOewGWIDP5tWPVv94ghzJKgXo8tmZ/exec';
+const WORKS=[['1I8fTzFC5sLyHEtDbUc2zaKAMeMdjMXh5','lumen','ピントの枠'],['1sFIUHP4dTl1jxccZ2q5XX6gJOgXQU8jF','nagi','手ぶれの残像'],['1NYqKnXGOaaLaF0qqzgJXmN9OfIE7hrbJ','sora','レンズの円'],['1uoWkzWYUM4wsXgqTr4fz90Rb2WipvtEH','RIKO','鏡の映り込み'],['1AeO5NtGLctpoZJKpj2BHZthgFmi6OEl3','HIKARI','光で飛んだ線'],['1QxKruVSveigfa1IdBZW8xEyVe9-pclb1','momo.','組み文字と点']];
+const PLANS=[
+{id:'light',en:'01 — LIGHT',name:'ライト',price:16500,desc:'40案から選んで、色を整えて納品。修正1回'},
+{id:'standard',en:'02 — STANDARD',name:'スタンダード',price:33000,rec:true,desc:'40案 → 修正3回 → 納品。ロゴ動画1本・使い方ガイド付き'},
+{id:'premium',en:'03 — PREMIUM',name:'プレミアム',price:66000,desc:'スタンダードの内容 ＋ ショップカード・名刺・SNSアイコン一式'}
+];
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#works').innerHTML=WORKS.map((w,i)=>`<figure><img src="https://lh3.googleusercontent.com/d/${w[0]}=w600" loading="lazy" width="600" height="600" alt="${w[1]}"><figcaption><span>0${i+1}</span>${w[1]}<em>${w[2]}</em></figcaption></figure>`).join('');
+$('#plans').innerHTML=PLANS.map(p=>`<label class="plan"><input type="radio" name="plan" value="${p.id}"><span class="dot"></span>
+<span class="en">${p.en}</span><span class="nm">${p.name}${p.rec?'<span class="rec">recommended</span>':''}</span>
+<span class="pr">${yen(p.price)}<small>税込</small></span><span class="ds">${p.desc}</span></label>`).join('');
+$$('[data-chips]').forEach(el=>{const f=el.closest('.field'),t=f.hasAttribute('data-multi')?'checkbox':'radio';
+el.innerHTML=el.dataset.chips.split(',').map(c=>`<label class="chip"><input type="${t}" name="${f.dataset.k}" value="${c}"><span>${c}</span></label>`).join('')});
+const LABEL={plan:'プラン',name:'お名前',shop:'お店・屋号',email:'メール',tel:'電話番号',insta:'Instagram',genre:'撮影のジャンル',mood:'好きな雰囲気',case:'大文字・小文字',like:'好きなロゴ',color:'色のご希望',data:'今のロゴの元データ',memo:'その他・ご要望'};
+function collect(){const d={};const p=$('input[name=plan]:checked');d.plan=p?p.value:'';
+$$('.field[data-k]').forEach(f=>{const k=f.dataset.k;
+if(f.querySelector('[data-chips]'))d[k]=$$(`input[name="${k}"]:checked`).map(i=>i.value).join('、');
+else d[k]=(f.querySelector('input,textarea').value||'').trim();});return d}
+function validate(d){let ok=true;
+$('#f-plan').classList.toggle('bad',!d.plan);if(!d.plan)ok=false;
+$$('.field[data-k]').forEach(f=>{const k=f.dataset.k;let bad=f.hasAttribute('data-req')&&!d[k];
+if(!bad&&f.hasAttribute('data-email'))bad=!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d[k]);
+f.classList.toggle('bad',bad);if(bad)ok=false});
+const a=$('#agree').checked;$('#f-agree').classList.toggle('bad',!a);if(!a)ok=false;return ok}
+function show(id){$$('.view').forEach(v=>v.classList.remove('on'));$('#'+id).classList.add('on');$('#'+id).scrollIntoView({behavior:'smooth'})}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let DATA=null;
+$('#toConf').onclick=()=>{const d=collect();if(!validate(d)){const b=$('.bad');b&&b.scrollIntoView({behavior:'smooth',block:'center'});return}
+const p=PLANS.find(x=>x.id===d.plan);DATA=Object.assign({},d,{planName:p.name,price:p.price});
+$('#confRows').innerHTML=Object.keys(LABEL).filter(k=>d[k]).map(k=>`<div class="row"><span class="k">${LABEL[k]}</span><span class="v">${esc(k==='plan'?p.name+'（'+yen(p.price)+'）':d[k])}</span></div>`).join('');
+$('#confPrice').textContent=yen(p.price);show('v-conf')};
+$('#back').onclick=()=>show('v-form');
+$('#send').onclick=()=>{const b=$('#send');b.disabled=true;b.textContent='送信しています…';
+const ok=()=>show('v-done'),ng=()=>{b.disabled=false;b.textContent='この内容で申し込む';b.insertAdjacentHTML('afterend','<p class="tiny" style="color:var(--err)">送信できませんでした。時間をおいて、もう一度お試しください。</p>')};
+fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},DATA,{website:$('#hp').value||''}))}).then(ok).catch(ng)};
+</script>
+</body></html>
