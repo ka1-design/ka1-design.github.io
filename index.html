@@ -174,8 +174,8 @@ footer .r{text-align:right}
 <section class="sec">
 <div class="head"><span class="n">02</span><h2>お客さまのこと</h2><span class="mono">[ about you ]</span></div>
 <div class="field" data-k="name" data-req><label class="t">お名前<i>name</i><b>必須</b></label><input type="text" autocomplete="name" placeholder="例：山田 花子"><div class="err">ご入力ください</div></div>
-<div class="field" data-k="shop" data-req><label class="t">お店・屋号<i>shop name</i><b>必須</b></label><p class="help">ロゴに入れる言葉を、そのまま正確に（大文字・小文字・記号も）</p><input type="text" placeholder="例：mio photo studio"><div class="err">ご入力ください</div></div>
-<div class="field" data-k="email" data-req data-email><label class="t">メールアドレス<i>e-mail</i><b>必須</b></label><p class="help">請求書と納品のご案内をお送りします。Gmailがあればそちらを</p><input type="email" autocomplete="email" placeholder="例：name@gmail.com"><div class="err">メールアドレスの形をご確認ください</div></div>
+<div class="field" data-k="shop" data-req><label class="t">ロゴに入れるお店の名前<i>shop name</i><b>必須</b></label><p class="help">ロゴに入れる言葉を、そのまま正確に（大文字・小文字・記号も）</p><input type="text" placeholder="例：mio photo studio"><div class="err">ご入力ください</div></div>
+<div class="field" data-k="billing"><label class="t">請求書の宛名（屋号・会社名）<i>billing</i></label><p class="help">お店の名前と屋号・会社名がちがう場合だけご入力ください。空欄なら、お店の名前で請求書をお作りします</p><input type="text" placeholder="例：株式会社〇〇／〇〇写真事務所"></div> <div class="field" data-k="email" data-req data-email><label class="t">メールアドレス<i>e-mail</i><b>必須</b></label><p class="help">請求書と納品のご案内をお送りします。Gmailがあればそちらを</p><input type="email" autocomplete="email" placeholder="例：name@gmail.com"><div class="err">メールアドレスの形をご確認ください</div></div>
 <div class="field" data-k="tel"><label class="t">電話番号<i>tel</i></label><input type="tel" autocomplete="tel" placeholder="例：090-1234-5678（なくても大丈夫です）"></div>
 <div class="field" data-k="insta" data-req><label class="t">Instagram<i>account</i><b>必須</b></label><p class="help">お店の雰囲気を見て、デザインに活かします。ない方は「なし」</p><input type="text" placeholder="例：@mio.photo"><div class="err">ご入力ください（ない方は「なし」）</div></div>
 </section>
@@ -254,7 +254,7 @@ $('#plans').innerHTML=PLANS.map(p=>`<label class="plan"><input type="radio" name
 <span class="pr">${yen(p.price)}<small>税込</small></span><span class="ds">${p.desc}</span></label>`).join('');
 $$('[data-chips]').forEach(el=>{const f=el.closest('.field'),t=f.hasAttribute('data-multi')?'checkbox':'radio';
 el.innerHTML=el.dataset.chips.split(',').map(c=>`<label class="chip"><input type="${t}" name="${f.dataset.k}" value="${c}"><span>${c}</span></label>`).join('')});
-const LABEL={plan:'プラン',name:'お名前',shop:'お店・屋号',email:'メール',tel:'電話番号',insta:'Instagram',genre:'撮影のジャンル',mood:'好きな雰囲気',case:'大文字・小文字',like:'好きなロゴ',color:'色のご希望',data:'今のロゴの元データ',memo:'その他・ご要望'};
+const LABEL={plan:'プラン',name:'お名前',shop:'ロゴに入れる名前',billing:'請求書の宛名',email:'メール',tel:'電話番号',insta:'Instagram',genre:'撮影のジャンル',mood:'好きな雰囲気',case:'大文字・小文字',like:'好きなロゴ',color:'色のご希望',data:'今のロゴの元データ',memo:'その他・ご要望'};
 function collect(){const d={};const p=$('input[name=plan]:checked');d.plan=p?p.value:'';
 $$('.field[data-k]').forEach(f=>{const k=f.dataset.k;
 if(f.querySelector('[data-chips]'))d[k]=$$(`input[name="${k}"]:checked`).map(i=>i.value).join('、');
