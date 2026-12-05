@@ -182,6 +182,7 @@ footer .r{text-align:right}
 <section class="sec">
 <div class="head"><span class="n">03</span><h2>ロゴのこと</h2><span class="mono">[ your logo ]</span></div>
 <div class="field" data-k="genre" data-req data-multi><label class="t">撮影のジャンル<i>genre</i><b>必須</b></label><div class="chips" data-chips="ニューボーン,マタニティ,家族写真,七五三・キッズ,ウェディング,出張撮影,ペット写真,レンタルスタジオ,プロフィール写真,その他"></div><div class="err">1つ以上お選びください</div></div>
+<div class="field" data-k="story"><label class="t">お店の名前の由来・いちばん大事にしていること<i>your story</i></label><p class="help">ひとことで大丈夫です。ロゴと動画のテーマを考える出発点にします。空けたままでも申し込めます</p><textarea placeholder="例：「mio」は娘の名前から。生まれて最初の1枚を、いちばんきれいに残したい"></textarea></div>
 <div class="field" data-k="mood" data-multi><label class="t">好きな雰囲気<i>mood</i></label><p class="help">近いものをいくつでも。わからなければ空けたままで大丈夫です</p><div class="chips" data-chips="静か・ミニマル,細い文字,ぼかし・写真の上,墨・筆,遊び心のある文字,やわらかい・温かい,上品・クラシック,おまかせ"></div></div>
 <div class="field" data-k="case" data-req data-single><label class="t">大文字・小文字<i>case</i><b>必須</b></label><div class="chips" data-chips="大文字 KA1 STUDIO,小文字 ka1 studio,おまかせ"></div><div class="err">1つお選びください</div></div>
 <div class="field" data-k="like"><label class="t">好きなロゴ・ブランド<i>reference</i></label><p class="help">雰囲気が好きなお店のInstagram、画像のURLなど</p><textarea placeholder="例：@xxxx の雰囲気が好きです"></textarea></div>
@@ -254,7 +255,7 @@ $('#plans').innerHTML=PLANS.map(p=>`<label class="plan"><input type="radio" name
 <span class="pr">${yen(p.price)}<small>税込</small></span><span class="ds">${p.desc}</span></label>`).join('');
 $$('[data-chips]').forEach(el=>{const f=el.closest('.field'),t=f.hasAttribute('data-multi')?'checkbox':'radio';
 el.innerHTML=el.dataset.chips.split(',').map(c=>`<label class="chip"><input type="${t}" name="${f.dataset.k}" value="${c}"><span>${c}</span></label>`).join('')});
-const LABEL={plan:'プラン',name:'お名前',shop:'ロゴに入れる名前',billing:'請求書の宛名',email:'メール',tel:'電話番号',insta:'Instagram',genre:'撮影のジャンル',mood:'好きな雰囲気',case:'大文字・小文字',like:'好きなロゴ',color:'色のご希望',data:'今のロゴの元データ',memo:'その他・ご要望'};
+const LABEL={plan:'プラン',name:'お名前',shop:'ロゴに入れる名前',billing:'請求書の宛名',email:'メール',tel:'電話番号',insta:'Instagram',genre:'撮影のジャンル',story:'名前の由来・大事にしていること',mood:'好きな雰囲気',case:'大文字・小文字',like:'好きなロゴ',color:'色のご希望',data:'今のロゴの元データ',memo:'その他・ご要望'};
 function collect(){const d={};const p=$('input[name=plan]:checked');d.plan=p?p.value:'';
 $$('.field[data-k]').forEach(f=>{const k=f.dataset.k;
 if(f.querySelector('[data-chips]'))d[k]=$$(`input[name="${k}"]:checked`).map(i=>i.value).join('、');
@@ -275,6 +276,6 @@ $('#confPrice').textContent=yen(p.price);show('v-conf')};
 $('#back').onclick=()=>show('v-form');
 $('#send').onclick=()=>{const b=$('#send');b.disabled=true;b.textContent='送信しています…';
 const ok=()=>show('v-done'),ng=()=>{b.disabled=false;b.textContent='この内容で申し込む';b.insertAdjacentHTML('afterend','<p class="tiny" style="color:var(--err)">送信できませんでした。時間をおいて、もう一度お試しください。</p>')};
-fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},DATA,{website:$('#hp').value||''}))}).then(ok).catch(ng)};
+fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},DATA,{website:$('#hp').value||''},DATA.story?{memo:'【名前の由来・大事にしていること】'+DATA.story+(DATA.memo?'\n【その他・ご要望】'+DATA.memo:'')}:{}))}).then(ok).catch(ng)};
 </script>
 </body></html>
