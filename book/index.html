@@ -126,6 +126,28 @@ h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:18px 0 8px;text-wrap:ba
 .sheet .btn{border-color:var(--ink);color:var(--ink)}
 .sheet .btn.fill{background:var(--acc);color:var(--accInk)}
 </style>
+<style>
+.chooser{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}
+.chooser.open{display:flex}
+.chHead{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.chHead b{font-size:17px}.chHead span{font-size:13px;color:var(--sub)}
+.chGrid{flex:1;overflow:auto;padding:12px 12px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+@media(min-width:620px){.chGrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.chItem{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;border:0;padding:0;background:var(--line);cursor:pointer}
+.chItem img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .15s}
+.chItem .badge{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);color:#fff;font:500 15px "IBM Plex Mono",monospace;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.chItem.on .badge{background:var(--ink);border-color:var(--paper);color:var(--paper)}
+.chItem.on{outline:3px solid var(--ink);outline-offset:-3px}
+.chItem.off img{opacity:.35}
+.chItem:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chFoot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.chFoot .num{flex:1;font-size:15px}
+</style>
+<div class="chooser" id="chooser" role="dialog" aria-modal="true" aria-label="本に入れる写真を選ぶ">
+  <div class="chHead"><b id="chTitle">本に入れる写真を選んでください</b><span>タップした順に 1、2、3… と番号がつき、その順番でページに入ります。もう一度タップすると外れます。</span></div>
+  <div class="chGrid" id="chGrid"></div>
+  <div class="chFoot"><span class="num" id="chCount">0 / 10</span><button class="btn" id="chCancel">やめる</button><button class="btn fill" id="chOk" disabled>決定</button></div>
+</div>
 <div class="modal" id="editor" role="dialog" aria-modal="true" aria-label="写真の位置を直す">
   <div class="edHead"><span class="num" id="edNo">01</span>・指でずらす／2本指で大きさを変える</div>
   <div class="edBox" id="edBox"><canvas id="edCv"></canvas></div>
@@ -286,12 +308,43 @@ function paintSlot(c, s){
 const fOne = document.getElementById('fOne'), fMany = document.getElementById('fMany');
 document.getElementById('multi').onclick = () => { fMany.value = ''; fMany.click(); };
 fOne.onchange = async () => { const f = fOne.files[0]; if (f){ slots[target] = await load(f); render(); } };
-fMany.onchange = async () => {
-  const files = [...fMany.files], free = slots.filter(s => !s).length;
-  // the phone's picker cannot be limited to 10, so only the first ones that fit are used
-  const use = files.slice(0, free); let i = 0;
-  for (const f of use){ while (i < N && slots[i]) i++; if (i >= N) break; slots[i] = await load(f); render(); i++; }
-  if (files.length > free) say(`${N}枚までです`, `${files.length}枚選ばれたので、はじめの${free}枚を入れました。残りの${files.length - free}枚は入れていません。入れかえたい写真は、枠を押して「写真を変える」でどうぞ。`);
+fMany.onchange = () => { const files = [...fMany.files]; if (files.length) openChooser(files); };
+// ===== choose and number the photos (tap order = page order) =====
+const chooser = document.getElementById('chooser'), chGrid = document.getElementById('chGrid');
+let chFiles = [], chUrls = [], chPick = [], chMax = 0;
+function openChooser(files){
+  chMax = slots.filter(s => !s).length; if (!chMax) return;
+  chFiles = files; chUrls = files.map(f => URL.createObjectURL(f));
+  // when they fit, start with all of them in the order picked; otherwise start empty
+  chPick = files.length <= chMax ? files.map((_, i) => i) : [];
+  document.getElementById('chTitle').textContent = files.length > chMax ? `${files.length}枚の中から、本に入れる${chMax}枚を選んでください` : '入れる順番を確かめてください';
+  chGrid.textContent = '';
+  files.forEach((f, i) => {
+    const b = el('button', 'chItem'); b.type = 'button'; b.dataset.i = i;
+    const im = el('img'); im.src = chUrls[i]; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+    const badge = el('span', 'badge'); b.append(im, badge);
+    b.onclick = () => { const k = chPick.indexOf(i); if (k >= 0) chPick.splice(k, 1); else if (chPick.length < chMax) chPick.push(i); chPaint(); };
+    chGrid.append(b);
+  });
+  chPaint(); chooser.classList.add('open'); chGrid.scrollTop = 0;
+}
+function chPaint(){
+  const full = chPick.length >= chMax;
+  chGrid.querySelectorAll('.chItem').forEach(b => {
+    const i = +b.dataset.i, k = chPick.indexOf(i);
+    b.classList.toggle('on', k >= 0); b.classList.toggle('off', k < 0 && full);
+    b.querySelector('.badge').textContent = k >= 0 ? k + 1 : '';
+    b.setAttribute('aria-label', k >= 0 ? `${k+1}番目に選んだ写真` : '選ばれていない写真'); b.setAttribute('aria-pressed', k >= 0);
+  });
+  document.getElementById('chCount').textContent = `${chPick.length} / ${chMax}`;
+  document.getElementById('chOk').disabled = chPick.length === 0;
+}
+function closeChooser(){ chooser.classList.remove('open'); chUrls.forEach(u => URL.revokeObjectURL(u)); chUrls = []; chFiles = []; chGrid.textContent = ''; }
+document.getElementById('chCancel').onclick = closeChooser;
+document.getElementById('chOk').onclick = async () => {
+  const picked = chPick.map(i => chFiles[i]); closeChooser();
+  let i = 0;
+  for (const f of picked){ while (i < N && slots[i]) i++; if (i >= N) break; slots[i] = await load(f); render(); i++; }
 };
 let faceDet = null;
 try { if ('FaceDetector' in window) faceDet = new FaceDetector({fastMode:true, maxDetectedFaces:6}); } catch(e){ faceDet = null; }
