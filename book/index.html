@@ -260,6 +260,9 @@ function render(){
   document.getElementById('cnt').textContent = `${n} / ${N}`; document.getElementById('cnt2').textContent = `${n} / ${N}`;
   document.getElementById('prog').style.width = (n/N*100) + '%';
   document.getElementById('ok').disabled = n < N;
+  const mb = document.getElementById('multi');
+  mb.textContent = n === 0 ? 'まとめて選ぶ（10枚まで）' : `まとめて選ぶ（あと${N - n}枚）`;
+  mb.disabled = n >= N;
 }
 // where the photo sits inside a 2:3 frame
 function placement(s, W, H){
@@ -284,8 +287,11 @@ const fOne = document.getElementById('fOne'), fMany = document.getElementById('f
 document.getElementById('multi').onclick = () => { fMany.value = ''; fMany.click(); };
 fOne.onchange = async () => { const f = fOne.files[0]; if (f){ slots[target] = await load(f); render(); } };
 fMany.onchange = async () => {
-  const files = [...fMany.files]; let i = 0;
-  for (const f of files){ while (i < N && slots[i]) i++; if (i >= N) break; slots[i] = await load(f); render(); i++; }
+  const files = [...fMany.files], free = slots.filter(s => !s).length;
+  // the phone's picker cannot be limited to 10, so only the first ones that fit are used
+  const use = files.slice(0, free); let i = 0;
+  for (const f of use){ while (i < N && slots[i]) i++; if (i >= N) break; slots[i] = await load(f); render(); i++; }
+  if (files.length > free) say(`${N}枚までです`, `${files.length}枚選ばれたので、はじめの${free}枚を入れました。残りの${files.length - free}枚は入れていません。入れかえたい写真は、枠を押して「写真を変える」でどうぞ。`);
 };
 let faceDet = null;
 try { if ('FaceDetector' in window) faceDet = new FaceDetector({fastMode:true, maxDetectedFaces:6}); } catch(e){ faceDet = null; }
