@@ -164,6 +164,31 @@ h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:18px 0 8px;text-wrap:ba
     <button class="btn fill" id="edDone">決定</button>
   </div>
 </div>
+<div class="modal" id="ask" role="dialog" aria-modal="true" aria-label="送る前の確認">
+  <div class="sheet">
+    <h3>この内容で送りますか？</h3>
+    <p>写真10枚を送るのに、<b style="color:var(--ink)">20〜30秒ほど</b>かかります。</p>
+    <p>送っている間は、<b style="color:var(--ink)">画面を閉じたり、ほかのアプリに切り替えたりしないでください</b>。途中で閉じると、写真が足りないまま届いてしまいます。</p>
+    <p>電波のよいところ（できれば Wi-Fi）でお送りください。</p>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" id="aNo">戻る</button><button class="btn fill" id="aYes">送る</button></div>
+  </div>
+</div>
+<style>
+.sending{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.sending.open{display:flex}
+.sending h3{margin:0;font-size:22px}
+.sending .warn{margin:0;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;max-width:360px}
+.sending .big{font:400 40px "IBM Plex Mono",monospace}
+.sending .track{width:min(80vw,360px);height:8px}
+.sending small{color:var(--sub);font-size:13px}
+</style>
+<div class="sending" id="sending" role="dialog" aria-modal="true" aria-live="polite" aria-label="送信中">
+  <h3>送っています</h3>
+  <div class="big" id="sPct">0%</div>
+  <div class="track"><i id="sBar"></i></div>
+  <small id="sMsg">写真を準備しています…</small>
+  <p class="warn"><b>終わるまで、この画面を<br>閉じないでください。</b><br>ほかのアプリにも<br>切り替えずにお待ちください。</p>
+</div>
 <div class="modal" id="done" role="dialog" aria-modal="true" aria-label="送信">
   <div class="sheet">
     <h3 id="dTitle">ありがとうございます</h3>
@@ -477,22 +502,58 @@ document.getElementById('ok').onclick = async () => {
     say('試作のため、まだ送られません', `この画面は試作です。本番では、ここで写真10枚と位置の情報が KA1 に届き、受付番号（例：${order}）をお知らせします。`);
     return;
   }
+  if (!(await askFirst())) return;
   const btn = document.getElementById('ok'); btn.disabled = true;
+  const sv = document.getElementById('sending'), sPct = document.getElementById('sPct'), sBar = document.getElementById('sBar'), sMsg = document.getElementById('sMsg');
+  const show = (done, total, msg) => { const p = Math.round(done / total * 100); sPct.textContent = p + '%'; sBar.style.width = p + '%'; if (msg) sMsg.textContent = msg; };
+  sv.classList.add('open'); sending = true; show(0, 1, '写真を準備しています…');
+  let lock = null; try { lock = await navigator.wakeLock?.request('screen'); } catch(_){}
   try {
-    for (let i = 0; i < N; i++){
-      btn.textContent = `送っています… ${i+1} / ${N}`;
-      const body = JSON.stringify({order, kind:'photo', file:pages[i].file, data: await toB64(slots[i].bmp)});
-      await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body, headers:{'Content-Type':'text/plain;charset=utf-8'}});
-    }
-    btn.textContent = '仕上げ情報を送っています…';
-    await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify({order, kind:'order', title, name, pages, sentAt:new Date().toString()}), headers:{'Content-Type':'text/plain;charset=utf-8'}});
+    // 写真をまとめて先に準備（ここは手元の処理なので速い）
+    const datas = [];
+    for (let i = 0; i < N; i++) datas.push(await toB64(slots[i].bmp));
+    const total = N + 1; let done = 0;
+    const tick = () => { done++; show(done, total, `写真を送っています… ${Math.min(done, N)} / ${N}`); };
+    const photo = i => post({order, kind:'photo', file:pages[i].file, data:datas[i]}).then(tick);
+    show(0, total, `写真を送っています… 0 / ${N}`);
+    await photo(0);                       // 1枚目で受付フォルダを作る
+    let next = 1;                         // 残りは4枚ずつ同時に送る
+    const worker = async () => { while (next < N){ const i = next++; await photo(i); } };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    sMsg.textContent = '仕上げ情報を送っています…';
+    await post({order, kind:'order', title, name, pages, sentAt:new Date().toString()}); tick();
+    show(1, 1, '送りました');
     btn.textContent = '送りました';
-    say('ありがとうございます', `受付番号は ${order} です。KA1 が仕上げて、2日以内に本のリンクをお送りします。`);
+    sv.classList.remove('open');
+    say('ありがとうございます', `受付番号は ${order} です。KA1 が仕上げて、2日以内に本のリンクをお送りします。この画面は閉じて大丈夫です。`);
   } catch(e){
+    sv.classList.remove('open');
     btn.disabled = false; btn.textContent = 'OK・この内容で送る';
     say('送れませんでした', '電波のよいところで、もう一度「OK」を押してください。何度も失敗する場合は、KA1 までご連絡ください。');
+  } finally {
+    sending = false; try { lock && lock.release(); } catch(_){}
   }
 };
+// 送る前の確認
+function askFirst(){
+  return new Promise(res => {
+    const m = document.getElementById('ask'); m.classList.add('open');
+    const fin = v => { m.classList.remove('open'); res(v); };
+    document.getElementById('aYes').onclick = () => fin(true);
+    document.getElementById('aNo').onclick = () => fin(false);
+  });
+}
+// 1回失敗したら、少し待ってもう2回まで送り直す
+async function post(obj){
+  const body = JSON.stringify(obj);
+  for (let t = 0; t < 3; t++){
+    try { await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body, headers:{'Content-Type':'text/plain;charset=utf-8'}}); return; }
+    catch(e){ if (t === 2) throw e; await new Promise(r => setTimeout(r, 1500 * (t + 1))); }
+  }
+}
+// 送っている途中で閉じようとしたら止める
+let sending = false;
+addEventListener('beforeunload', e => { if (sending){ e.preventDefault(); e.returnValue = ''; } });
 render();
 }
 </script>
