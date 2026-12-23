@@ -79,7 +79,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;t
 #num table{width:100%;border-collapse:collapse}#num td,#num th{text-align:right;font-weight:400;padding:6px;border-bottom:1px solid var(--line)}#num td:first-child{text-align:left}#num td i{display:inline-block;width:36px;height:40px;margin-right:10px;vertical-align:middle;background:center/contain no-repeat}
 
 #kt>div{display:flex;gap:0 22px}#kt button{min-height:44px;color:var(--sub);text-underline-offset:7px;text-decoration-thickness:1px}#kt button[aria-pressed=true]{color:var(--fg);text-decoration:underline}#kt.mate{opacity:.35;pointer-events:none}#kv{min-height:24px}#pv,#dv{display:block;flex:none}#fw.ugo{touch-action:none;cursor:move}#save{font-variant-numeric:tabular-nums}
-#a1{touch-action:none;user-select:none;-webkit-user-select:none}#mizu{position:absolute;inset:0;width:100%;height:100%;opacity:0}#a1.on #mizu{opacity:1}#a1.on :is(#hana,.K,.k3){visibility:hidden}#hai{z-index:2;transition:opacity .6s}#a1.iku #hai{opacity:0;pointer-events:none}
+#a1{touch-action:none;user-select:none;-webkit-user-select:none}#mizu{position:absolute;inset:0;width:100%;height:100%;opacity:0}#a1.on #mizu{opacity:1}#a1.on :is(#hana,.K,.k3){visibility:hidden}#hai{z-index:2;transition:opacity .6s}#hajime{display:none;width:100%;margin-top:14px}#acc.sumi #hajime{display:block}#acc.sumi :is(#gb,#gd,#orr,#hai .s){display:none}#a1.iku #hai{opacity:0;pointer-events:none}
 @media(max-height:700px) and (max-width:899px){#cat button{height:76px}#cat img{height:70px}.go{min-height:56px;font-size:22px}header{height:50px}.k2{top:120px}.k3{top:206px}#hana{top:92px;height:calc(100% - 272px)}.K{font-size:72px}}
 @media(max-width:899px){#fin:not(.zumi) #ttl{position:absolute;clip-path:inset(50%)}.fs{gap:4px}}
 @media(max-width:380px){.bar{gap:0 6px}#lay{gap:10px}#hai .s{font-size:13px}}
@@ -133,7 +133,7 @@ header{grid-column:1/-1;height:76px;padding:0 30px;position:relative}#app:not(.k
 </div>
 <div id="acc" class="men" hidden data-s="1"><p id="demo" hidden>見本の画面です。入力内容は送信されません。</p><div class="in">
 <div id="a1"><canvas id="mizu" aria-hidden="true"></canvas><img id="hana" src="kazari1.webp" alt=""><span class="K k1">墨</span><span class="K k2">絵</span><p class="k3">カタログ</p>
-  <div id="hai"><p class="setu">人物の後ろに、墨の花を。<br>写真は外部に送信されません。</p><div id="gb"></div><button id="gd" hidden>Google で続ける</button><p id="orr" class="note" hidden>Google のボタンが表示されない場合は、下のメールアドレスからログインできます。</p><div class="s"><button id="mel" class="u">メールアドレスで続ける</button><span>新規登録・ログイン</span></div></div></div>
+  <div id="hai"><p class="setu">人物の後ろに、墨の花を。<br>写真は外部に送信されません。</p><button id="hajime" class="go">はじめる</button><div id="gb"></div><button id="gd" hidden>Google で続ける</button><p id="orr" class="note" hidden>Google のボタンが表示されない場合は、下のメールアドレスからログインできます。</p><div class="s"><button id="mel" class="u">メールアドレスで続ける</button><span>新規登録・ログイン</span></div></div></div>
 <div id="a4" class="f" hidden><h2>メールでログイン</h2><p class="note">6桁の確認コードをお送りします。パスワードは不要です。</p><label><span class="lb">メールアドレス</span><input id="am" type="email" autocomplete="email" inputmode="email"></label><p class="note">ログインできない場合は、ka1.design.jp@gmail.com へご連絡ください。</p><div class="two end"><button id="amod" class="u">戻る</button><button class="go" id="ago">コードを送信</button></div></div>
 <div id="a2" class="f" hidden><h2>確認コードの入力</h2><p id="ato" class="note"></p><label><span class="lb">確認コード（6桁）</span><input id="ac6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:30px;letter-spacing:.3em"></label><p class="note">届かない場合は、迷惑メールフォルダもご確認ください。</p><div class="two end"><button id="aback" class="u">戻る</button><button class="go" id="ackb">確認する</button></div></div>
 <div id="a3" class="f" hidden><div><h2>新規登録</h2><p id="a3m" class="note"></p></div><label><span class="lb">お名前</span><input id="pn" autocomplete="name" maxlength="60"></label><label><span class="lb">スタジオ名・屋号</span><input id="ps" autocomplete="organization" maxlength="80"></label><fieldset><legend class="lb">業種</legend><div class="seg" id="pk"><label><input type="radio" name="pk" value="写真館・スタジオ">写真館・スタジオ</label><label><input type="radio" name="pk" value="個人の写真家">個人の写真家</label><label><input type="radio" name="pk" value="その他">その他</label></div></fieldset><label><span class="lb">都道府県 <small>任意</small></span><select id="pp" autocomplete="address-level1"><option value=""></option></select></label><label><span class="lb">電話番号 <small>任意</small></span><input id="pt" type="tel" autocomplete="tel" maxlength="20"></label><label><span class="lb">インスタのアカウント <small>任意</small></span><input id="pi" autocapitalize="off" maxlength="60"></label>
@@ -360,7 +360,7 @@ async function uke(o){if(DEMO){await new Promise(r=>setTimeout(r,250));if(o.kind
   const ab=new AbortController(),t=setTimeout(()=>ab.abort(),30000);try{const x=await fetch(KAIIN,{method:'POST',body:JSON.stringify(o),signal:ab.signal});return await x.json()}catch(e){lg('エラー 受付',o.kind,e&&e.message);return{ok:false,error:'net'}}finally{clearTimeout(t)}}
 const aer=k=>{$('aer').textContent=k?AE[k]||'うまくいきませんでした。もう一度お願いします':'';$('aer').hidden=!k},step=n=>{for(const i of[1,2,3,4])$('a'+i).hidden=i!==n;$('acc').dataset.s=n;aer('');$('acc').scrollTop=0};
 let gOn=false;function googleB(){if(DEMO){$('gd').hidden=false;return}if(!GID||gOn)return;gOn=true;const j=document.createElement('script');j.src='https://accounts.google.com/gsi/client';j.async=true;j.onload=()=>{google.accounts.id.initialize({client_id:GID,callback:async r=>{aer('');toMi(await uke({kind:'google',cred:r.credential}))}});google.accounts.id.renderButton($('gb'),{theme:'outline',size:'large',text:'continue_with',locale:'ja',width:Math.min(400,Math.max(200,$('hai').clientWidth))})};j.onerror=()=>{gOn=false;j.remove();$('orr').hidden=false};document.head.append(j)}
-function login(){return new Promise(res=>{if(accDone)accDone(false);accDone=res;$('app').inert=true;$('demo').hidden=!DEMO;$('acc').hidden=false;step(1);googleB()})}
+function login(){return new Promise(res=>{if(accDone)accDone(false);accDone=res;$('app').inert=true;$('demo').hidden=!DEMO;$('acc').classList.remove('sumi');$('acc').hidden=false;step(1);googleB()})}
 function owari(v){$('acc').hidden=true;$('app').inert=false;const f=accDone;accDone=null;if(f)f(v)}
 function haitta(j){tk=j.token;me=j;if(!DEMO)try{localStorage.setItem('sumie_t',tk)}catch{}meUI();owari(true)}
 function toMi(j){if(!j.ok)return aer(j.error);if(!j.isNew)return haitta(j);ticketV=j.ticket;step(3);$('a3m').textContent=j.mail;if(j.name&&!$('pn').value)$('pn').value=j.name}
@@ -377,6 +377,7 @@ $('pp').append(...'北海道 青森県 岩手県 宮城県 秋田県 山形県 �
 // 保存の許し：受付が1枚数えてから、本物を出す
 async function yurusu(){if(yurushi)return true;for(let i=0;i<2;i++){if(!tk&&!await login())return false;const j=await uke({kind:'hozon',token:tk,id:hid,fp:await fpP,e:[...new Set(S.map(s=>s.k))]});if(j.ok){me={...me,...j};meUI();yurushi=true;$('shot').src=shotURL;HZ.ui();return true}if(j.error==='login'){tk='';me=null;meUI();continue}say(AE[j.error]||AE.busy,true);return false}return false}
 // 入り口：登録していない人は、最初の画面で登録してから使う
+if(tk){$('app').inert=true;$('acc').classList.add('sumi');$('acc').hidden=false;step(1)}
 if(!tk)login();else uke({kind:'watashi',token:tk}).then(j=>{if(j.ok){me=j;meUI()}else if(j.error==='login'){tk='';try{localStorage.removeItem('sumie_t')}catch{}login()}});
 // 仕上げる → 保存
 const jpg=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('画像にできませんでした')),'image/jpeg',q));
@@ -423,7 +424,7 @@ $('tonum').onclick=$('m0').onclick=()=>showNum(0);$('m1').onclick=()=>showNum(1)
 // 水面：高さの表を毎コマ計算し、下の絵と文字を波の傾きでずらして描く
 const $=i=>document.getElementById(i),box=$('a1'),cv=$('mizu'),hana=$('hana');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const gl=still?null:cv.getContext('webgl2',{alpha:false,antialias:false});
+const gl=cv.getContext('webgl2',{alpha:false,antialias:false});
 let W,H,D,gw,gh,h,v,uni,page,wave,run=0,last=0,acc=0,born=0,out=0,ready=false;
 const VS=`#version 300 es
 in vec2 p;out vec2 u;void main(){u=p*.5+.5;u.y=1.-u.y;gl_Position=vec4(p,0,1);}`;
@@ -489,14 +490,16 @@ function tick(t){
   run=requestAnimationFrame(tick);
 }
 function go(){if(!run){last=performance.now();acc=8;run=requestAnimationFrame(tick)}}
-function start(){h.fill(0);v.fill(0);born=last=performance.now();out=0;const r=hana.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.height*.52*.17,r.top-b.top+r.height*.17,W>900?26:17,2.6)}
+function start(){h.fill(0);v.fill(0);last=performance.now();born=still?-1e4:last;out=0;if(still)return go();const r=hana.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.height*.52*.17,r.top-b.top+r.height*.17,W>900?26:17,2.6)}
 const at=e=>{const b=box.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 let px=0,py=0,down=false;
 box.addEventListener('pointerdown',e=>{down=true;[px,py]=at(e);drop(px,py,W>900?20:14,e.target.closest('button')?3.4:2)});
 box.addEventListener('pointermove',e=>{const[x,y]=at(e),d=Math.hypot(x-px,y-py);if((down||e.pointerType==='mouse')&&d>(down?12:26)){px=x;py=y;drop(x,y,11,down?.8:.28)}});
 for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>down=false);
 // 次の画面へ：波が立ち、墨が水に溶けてから進む。水面が動かない端末ではすぐ進む
-$('mel').addEventListener('click',e=>{if(box.classList.contains('iku'))return;if(!ready)return step(4);if(!e.detail){const r=e.target.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.width/2,r.top-b.top,18,3)}box.classList.add('iku');setTimeout(()=>{out=performance.now();go()},200);setTimeout(()=>{if($('acc').dataset.s==='1')step(4);box.classList.remove('iku')},1250)});
+const susumu=(id,f)=>$(id).addEventListener('click',e=>{if(box.classList.contains('iku'))return;if(!ready||still)return f();if(!e.detail){const r=e.target.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.width/2,r.top-b.top,18,3)}box.classList.add('iku');setTimeout(()=>{out=performance.now();go()},200);setTimeout(()=>{if(mieru())f();box.classList.remove('iku')},1250)});
+susumu('mel',()=>step(4));
+susumu('hajime',()=>{if(!$('acc').classList.contains('sumi'))return;$('acc').classList.remove('sumi');$('acc').hidden=true;$('app').inert=false});
 // Google のボタンは Google の部品で中の動きは読めないので、押されて枠に移った時に波を立てる
 addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(ready&&f&&f.tagName==='IFRAME'&&$('gb').contains(f)){const r=f.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.width/2,r.top-b.top+r.height/2,20,3.2);f.blur()}},0));
 const mieru=()=>!$('acc').hidden&&!box.hidden&&box.clientWidth>0;let mae=false;
@@ -575,7 +578,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rep').hidden)$('rep')
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261223163556';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261223164635';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();addEventListener('pageshow',atarashii);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atarashii()});
 </script>
 </body>
