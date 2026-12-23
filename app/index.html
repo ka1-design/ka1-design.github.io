@@ -66,7 +66,7 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;t
 
 #fin{position:fixed;inset:0;background:#fff;z-index:5;display:flex;flex-direction:column}
 #fw{flex:1;min-height:0;padding:0 16px;display:flex;align-items:flex-start;justify-content:center}#shot{max-width:100%;max-height:100%;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.fs{flex:none;padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}#ttl{font-size:15px}#fw{position:relative}#zumi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;gap:18px;background:rgba(255,255,255,.88);font-size:30px;animation:zu .3s}#zumi i{width:34px;height:18px;border:solid #111;border-width:0 0 2px 2px;transform:rotate(-45deg)}@keyframes zu{from{opacity:0}}#msg{font-size:17px}.zumi #ttl{font-size:26px}.zumi #msg{display:none}
+.fs{flex:none;padding:12px 16px 14px;display:flex;flex-direction:column;gap:8px}#ttl{font-size:15px}#fw{position:relative}#zumi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;gap:18px;background:rgba(255,255,255,.88);font-size:30px;animation:zu .3s}#zumi i{width:34px;height:18px;border:solid #111;border-width:0 0 2px 2px;transform:rotate(-45deg)}@keyframes zu{from{opacity:0}}#ha{position:absolute;pointer-events:none}#zumi.ha{background:rgba(255,255,255,.8);animation:zu .7s 1s both}#msg{font-size:17px}.zumi #ttl{font-size:26px}.zumi #msg{display:none}
 
 #acc{z-index:8}#acc .in{padding:0;max-width:none;display:block}#a1{position:relative;height:100vh;height:100dvh;min-height:480px;overflow:hidden}
 .K{position:absolute;font-weight:600;font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-size:82px;line-height:1}
@@ -382,7 +382,7 @@ if(!tk)login();else uke({kind:'watashi',token:tk}).then(j=>{if(j.ok){me=j;meUI()
 // 仕上げる → 保存
 const jpg=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('画像にできませんでした')),'image/jpeg',q));
 let shot=null,dl=null;window.claude?.use?.('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});
-let zt;function zumi(v){clearTimeout(zt);$('fin').classList.toggle('zumi',v);$('ttl').textContent=v?'保存しました':'完成';$('save').textContent=v?'もう一度保存':'保存する';$('zumi').hidden=!v;if(v){const q=HZ.el();$('zumi').style.cssText='left:'+q.offsetLeft+'px;right:auto;width:'+(q.offsetWidth+1)+'px;top:'+q.offsetTop+'px;bottom:auto;height:'+q.offsetHeight+'px'}if(v)zt=setTimeout(()=>$('zumi').hidden=true,2200)}
+let zt;function zumi(v){clearTimeout(zt);$('fin').classList.toggle('zumi',v);$('ttl').textContent=v?'保存しました':'完成';$('save').textContent=v?'もう一度保存':'保存する';$('zumi').hidden=!v;let ha=false;if(typeof HAMON!=='undefined')HAMON.tomeru();if(v){const q=HZ.el();ha=HAMON.yureru(q);$('zumi').classList.toggle('ha',ha);$('zumi').style.cssText='left:'+q.offsetLeft+'px;right:auto;width:'+(q.offsetWidth+1)+'px;top:'+q.offsetTop+'px;bottom:auto;height:'+q.offsetHeight+'px'}if(v)zt=setTimeout(()=>$('zumi').hidden=true,ha?HAMON.NAGASA+200:2200)}
 function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':'';$('msg').hidden=!t}
 $('ok').onclick=async()=>{if(busy)return;if(!M&&S.some(s=>!s.t)&&!$('wait').hidden&&!window.__err){hint('切り抜き中です。少しお待ちください');return}
   busy=true;$('ok').textContent='仕上げています';try{await hon(S.map(s=>s.k));
@@ -512,6 +512,34 @@ new MutationObserver(kae).observe($('acc'),{attributes:true,attributeFilter:['hi
 })();
 </script>
 <script>
+// 保存した瞬間の波紋：表示中の写真（動画の見本も）を水面のように揺らし、少し遅れて「保存しました」が浮かぶ
+const HAMON=(()=>{
+const NAGASA=3000,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cv=null,gl=null,u=null,ban=0,dame=still;
+const VS='attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+// 真ん中に大きなしずくが1つ、続けて小さなしずくが2つ。輪は広がりながらゆっくり弱まる
+const FS=`precision highp float;varying vec2 v;uniform sampler2D s;uniform vec2 z;uniform float t;
+vec3 wa(vec2 p,vec2 c,float b,float a){float q=t-b;if(q<=0.)return vec3(0.);float m=min(z.x,z.y);vec2 r=(p-c)/m;float d=length(r)+1e-4,o=.045+.05*q,x=d-.52*q;
+ float g=exp(-x*x/(2.*o*o*3.2))*a*exp(-q*.95)*smoothstep(0.,.10,q)*smoothstep(0.,.05,d+.02),w=x/o*2.4;return vec3(r/d*sin(w)*g,cos(w)*g);}
+void main(){vec2 p=v*z;vec3 h=wa(p,z*vec2(.5,.46),0.,1.)+wa(p,z*vec2(.5,.46),.34,.55)+wa(p,z*vec2(.7,.68),.62,.32);
+ vec2 k=clamp(v-h.xy*.040*min(z.x,z.y)/z,0.,1.);vec3 c=texture2D(s,k).rgb;float l=dot(h.xy,normalize(vec2(-.6,-.8)));
+ gl_FragColor=vec4(c+max(l,0.)*.30-max(-l,0.)*.16,1.);}`;
+function init(){cv=document.createElement('canvas');cv.id='ha';cv.setAttribute('aria-hidden','true');cv.hidden=true;$('fw').insertBefore(cv,$('zumi'));gl=cv.getContext('webgl',{alpha:false,antialias:false});if(!gl)throw new Error('webgl');
+ const P=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(P,o)}
+ gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ u=n=>gl.getUniformLocation(P,n);cv.addEventListener('webglcontextlost',()=>{ban++;cv.remove();cv=null})}
+function tomeru(){ban++;if(cv)cv.hidden=true}
+// e=今表示している写真か見本。動いている見本は、揺れている間も写し続ける
+function yureru(e){tomeru();if(dame||!e.offsetWidth)return false;try{if(!cv)init();const me=ban,W=e.offsetWidth,H=e.offsetHeight,D=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ cv.style.cssText='left:'+e.offsetLeft+'px;top:'+e.offsetTop+'px;width:'+W+'px;height:'+H+'px';const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const x=c.getContext('2d'),ugoku=e.tagName==='CANVAS'&&HZ.v();x.imageSmoothingQuality='high';
+ const utsusu=()=>{x.drawImage(e,0,0,c.width,c.height);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c)};
+ gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u('z'),W,H);utsusu();const t0=performance.now();
+ const f=n=>{if(me!==ban||!cv)return;const t=Math.max(0,n-t0);if(t>NAGASA){cv.hidden=true;return}if(ugoku)utsusu();gl.uniform1f(u('t'),t/1000);gl.drawArrays(gl.TRIANGLES,0,3);cv.hidden=false;requestAnimationFrame(f)};requestAnimationFrame(f);return true}
+ catch(x){dame=true;tomeru();lg('エラー 波紋',x&&x.message);return false}}
+return{yureru,tomeru,NAGASA}})();
+</script>
+<script>
 // 保存の形（オリジナル・投稿用・ストーリー用）と、絵が根元から描かれていく8秒の動画。どちらも端末の中だけで作る
 const HZ=(()=>{
 const BYO=8,EGAKU=5.6,MAE=.4,FPS=30,KT={o:null,p:[1080,1350],s:[1080,1920]};
@@ -579,7 +607,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rep').hidden)$('rep')
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261223171323';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261223172519';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();addEventListener('pageshow',atarashii);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atarashii()});
 </script>
 </body>
