@@ -420,7 +420,8 @@ let nt=0;async function showNum(back){const my=++nt,a=new Date;a.setDate(1);a.se
 $('tonum').onclick=$('m0').onclick=()=>showNum(0);$('m1').onclick=()=>showNum(1);$('numx').onclick=()=>{nt++;$('num').hidden=true};
 </script>
 <script>
-{
+// 必ず関数で包む：ただの { } だと、中の draw などが本体の同じ名前の関数を上書きして写真が出なくなる
+(()=>{
 // 水面：高さの表を毎コマ計算し、下の絵と文字を波の傾きでずらして描く
 const $=i=>document.getElementById(i),box=$('a1'),cv=$('mizu'),hana=$('hana');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -508,7 +509,7 @@ async function kae(){const m=mieru();if(m===mae)return;mae=m;if(!m){cancelAnimat
   size();start();box.classList.add('on')}
 addEventListener('resize',()=>{if(ready&&mieru()&&(Math.abs(box.clientWidth-W)>1||Math.abs(box.clientHeight-H)>1)){size();born=-1e4;go()}});
 new MutationObserver(kae).observe($('acc'),{attributes:true,attributeFilter:['hidden','data-s']});kae();cv.addEventListener('webglcontextlost',()=>{ready=false;box.classList.remove('on')});
-}
+})();
 </script>
 <script>
 // 保存の形（オリジナル・投稿用・ストーリー用）と、絵が根元から描かれていく8秒の動画。どちらも端末の中だけで作る
@@ -578,7 +579,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rep').hidden)$('rep')
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261223164635';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261223165905';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();addEventListener('pageshow',atarashii);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atarashii()});
 </script>
 </body>
