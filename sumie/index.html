@@ -128,7 +128,7 @@ let shot=null;
 function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':'';$('msg').hidden=!t}
 $('ok').onclick=async()=>{try{const c=document.createElement('canvas'),W=Math.round(PW*Math.min(1,2000/Math.max(PW,PH)));c.width=W;c.height=Math.round(PH*W/PW);paint(c.getContext('2d'),W,false);shot=await jpg(c,.9);if(shotURL)URL.revokeObjectURL(shotURL);shotURL=URL.createObjectURL(shot);$('shot').src=shotURL;say('');$('ttl').textContent='この形で送ります';$('form').style.display='contents';$('r1').hidden=false;$('r2').hidden=true;$('send').textContent='送信';$('fin').hidden=false;$('fin').scrollTop=0}catch(e){hint(e.message)}};
 $('back').onclick=()=>{if(!busy)$('fin').hidden=true};
-const ENDPOINT='';// 受け取り口（KA1 の Apps Script）のアドレス。空の間は送らない
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyYpYrTv_PNY0AEsUGcwYBd5LPMb0iWnIR96Gj1kACsA15HgRJL7GfsdSQGO8rJjcjT/exec';// 受け取り口（KA1 の Apps Script）のアドレス。空の間は送らない
 const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
 async function post(o){const x=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),j=await x.json();if(!j.ok)throw new Error('受け取り口でエラーになりました')}
 function newId(){const d=new Date(),p=n=>String(n).padStart(2,'0'),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',v=crypto.getRandomValues(new Uint8Array(6));return`SUMI-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${[...v].map(i=>A[i%32]).join('')}`}
