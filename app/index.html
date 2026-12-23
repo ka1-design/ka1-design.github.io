@@ -78,7 +78,10 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;t
 #aer{position:fixed;left:16px;right:16px;bottom:96px;background:#fff;padding:8px 0;z-index:1}#acc[data-s="1"] #aer{bottom:176px}#demo{position:fixed;left:0;right:0;top:0;text-align:center;font-size:13px;pointer-events:none;z-index:1}
 #num table{width:100%;border-collapse:collapse}#num td,#num th{text-align:right;font-weight:400;padding:6px;border-bottom:1px solid var(--line)}#num td:first-child{text-align:left}#num td i{display:inline-block;width:36px;height:40px;margin-right:10px;vertical-align:middle;background:center/contain no-repeat}
 
+#kt>div{display:flex;gap:0 22px}#kt button{min-height:44px;color:var(--sub);text-underline-offset:7px;text-decoration-thickness:1px}#kt button[aria-pressed=true]{color:var(--fg);text-decoration:underline}#kt.mate{opacity:.35;pointer-events:none}#kv{min-height:24px}#pv,#dv{display:block;flex:none}#fw.ugo{touch-action:none;cursor:move}#save{font-variant-numeric:tabular-nums}
+#a1{touch-action:none;user-select:none;-webkit-user-select:none}#mizu{position:absolute;inset:0;width:100%;height:100%;opacity:0}#a1.on #mizu{opacity:1}#a1.on :is(#hana,.K,.k3){visibility:hidden}#hai{z-index:2;transition:opacity .6s}#a1.iku #hai{opacity:0;pointer-events:none}
 @media(max-height:700px) and (max-width:899px){#cat button{height:76px}#cat img{height:70px}.go{min-height:56px;font-size:22px}header{height:50px}.k2{top:120px}.k3{top:206px}#hana{top:92px;height:calc(100% - 272px)}.K{font-size:72px}}
+@media(max-width:899px){#fin:not(.zumi) #ttl{position:absolute;clip-path:inset(50%)}.fs{gap:4px}}
 @media(max-width:380px){.bar{gap:0 6px}#lay{gap:10px}#hai .s{font-size:13px}}
 @media(min-width:900px){
 .pc{display:flex!important}
@@ -124,12 +127,12 @@ header{grid-column:1/-1;height:76px;padding:0 30px;position:relative}#app:not(.k
 <div id="sute" hidden><div id="kind"></div></div>
 <div id="fin" hidden>
   <header><button id="back" class="u">戻る</button><span id="kazu"></span></header>
-  <div id="fw"><img id="shot" alt="絵を重ねた写真"><p id="zumi" aria-hidden="true" hidden><i></i>保存しました</p></div>
-  <div class="fs"><h2 id="ttl">完成</h2><p id="msg" role="status" hidden></p><p class="note" id="fnote"><span id="nagaoshi" hidden>スマートフォンでは、写真の長押しでも保存できます。</span><span id="mihonn">「見本」の文字は、保存した写真には入りません。</span><span id="cnote" hidden></span></p>
+  <div id="fw"><img id="shot" alt="絵を重ねた写真"><canvas id="pv" hidden></canvas><canvas id="dv" hidden></canvas><p id="zumi" aria-hidden="true" hidden><i></i>保存しました</p></div>
+  <div class="fs"><h2 id="ttl">完成</h2><p id="msg" role="status" hidden></p><div id="kt"><div><button data-m="i">写真</button><button data-m="v" id="kd">動画（8秒）</button></div><div><button data-k="o">オリジナル</button><button data-k="p">投稿用</button><button data-k="s">ストーリー用</button></div><div id="ky"><button data-y="0">切り取る</button><button data-y="1">余白を付ける</button></div><p id="kv" class="note"></p></div><p class="note" id="fnote"><span id="nagaoshi" hidden>スマートフォンでは、写真の長押しでも保存できます。</span><span id="mihonn">「見本」の文字は、保存すると消えます。</span><span id="cnote" hidden></span></p>
   <div class="two"><button id="next" class="u">別の写真</button><button class="go" id="save" hidden>保存する</button></div></div>
 </div>
 <div id="acc" class="men" hidden data-s="1"><p id="demo" hidden>見本の画面です。入力内容は送信されません。</p><div class="in">
-<div id="a1"><img id="hana" src="kazari1.webp" alt=""><span class="K k1">墨</span><span class="K k2">絵</span><p class="k3">カタログ</p>
+<div id="a1"><canvas id="mizu" aria-hidden="true"></canvas><img id="hana" src="kazari1.webp" alt=""><span class="K k1">墨</span><span class="K k2">絵</span><p class="k3">カタログ</p>
   <div id="hai"><p class="setu">人物の後ろに、墨の花を。<br>写真は外部に送信されません。</p><div id="gb"></div><button id="gd" hidden>Google で続ける</button><p id="orr" class="note" hidden>Google のボタンが表示されない場合は、下のメールアドレスからログインできます。</p><div class="s"><button id="mel" class="u">メールアドレスで続ける</button><span>新規登録・ログイン</span></div></div></div>
 <div id="a4" class="f" hidden><h2>メールでログイン</h2><p class="note">6桁の確認コードをお送りします。パスワードは不要です。</p><label><span class="lb">メールアドレス</span><input id="am" type="email" autocomplete="email" inputmode="email"></label><p class="note">ログインできない場合は、ka1.design.jp@gmail.com へご連絡ください。</p><div class="two end"><button id="amod" class="u">戻る</button><button class="go" id="ago">コードを送信</button></div></div>
 <div id="a2" class="f" hidden><h2>確認コードの入力</h2><p id="ato" class="note"></p><label><span class="lb">確認コード（6桁）</span><input id="ac6" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:30px;letter-spacing:.3em"></label><p class="note">届かない場合は、迷惑メールフォルダもご確認ください。</p><div class="two end"><button id="aback" class="u">戻る</button><button class="go" id="ackb">確認する</button></div></div>
@@ -350,6 +353,7 @@ function mode(on){saku(false);fixing=on;P.clear();g=null;line=false;view={z:1,x:
 $('tofix').onclick=()=>mode(true);$('fixed').onclick=()=>mode(false);
 // アカウント：受付（KA1 の Apps Script）が空の間は見本として動き、どこにも送らない
 const KAIIN='https://script.google.com/macros/s/AKfycbxsVEZ-CDzxUdQx9tf_-Nv9yNY3tFf3kMmTtJ-GWcpZtMDHoX2Z1U5gqCz6qcBLMebm1A/exec',GID='873568934551-5an6va2md4kmssr3lnbsn75p65jhqtup.apps.googleusercontent.com',DEMO=!KAIIN;let yurushi=false,hid='',mihonURL='',tk='',ticketV='',mailV='',me=null,accDone=null;try{tk=DEMO?'':localStorage.getItem('sumie_t')||''}catch{}
+function sukashi(c){const q=c.getContext('2d');q.save();const f=Math.max(c.width,c.height)/16;q.font='600 '+f+'px "Hiragino Mincho ProN","Noto Serif JP",serif';q.textAlign='center';q.textBaseline='middle';q.translate(c.width/2,c.height/2);q.rotate(-.42);q.lineWidth=f/22;for(let y=-6;y<=6;y++)for(let x=-4;x<=4;x++){const X=(x+(y&1)/2)*f*4.6,Y=y*f*3;q.strokeStyle='rgba(0,0,0,.28)';q.strokeText('見本',X,Y);q.fillStyle='rgba(255,255,255,.42)';q.fillText('見本',X,Y)}q.restore()}
 async function mihon(){const im=new Image();im.src=shotURL;await im.decode();const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const q=c.getContext('2d');q.drawImage(im,0,0,c.width,c.height);const f=Math.max(c.width,c.height)/16;q.font='600 '+f+'px "Hiragino Mincho ProN","Noto Serif JP",serif';q.textAlign='center';q.textBaseline='middle';q.translate(c.width/2,c.height/2);q.rotate(-.42);q.lineWidth=f/22;for(let y=-6;y<=6;y++)for(let x=-4;x<=4;x++){const X=(x+(y&1)/2)*f*4.6,Y=y*f*3;q.strokeStyle='rgba(0,0,0,.28)';q.strokeText('見本',X,Y);q.fillStyle='rgba(255,255,255,.42)';q.fillText('見本',X,Y)}const b=await jpg(c,.8);c.width=0;if(mihonURL)URL.revokeObjectURL(mihonURL);mihonURL=URL.createObjectURL(b);$('shot').src=mihonURL;$('nagaoshi').hidden=true;$('mihonn').hidden=false}
 const AE={mail:'メールアドレスをご確認ください',wait:'送信回数の上限に達しました。15分ほど経ってから、もう一度お試しください',limit:'本日はメールを送信できません。Google でログインするか、明日もう一度お試しください',old:'有効期限が切れました。最初からやり直してください',code:'確認コードが正しくありません',google:'Google で入れませんでした。もう一度試すか、メールアドレスでログインしてください',usemail:'このアドレスは登録済みです。メールアドレスでログインしてください',form:'お名前、スタジオ名、業種の入力と、同意のチェックをご確認ください',stop:'このアカウントは現在ご利用いただけません。KA1 までご連絡ください',ippai:'本日の利用回数の上限に達しました。明日もう一度お試しください',full:'今月の保存枚数の上限に達しました',login:'もう一度ログインしてください',busy:'混み合っています。少し経ってから、もう一度お試しください',net:'通信に失敗しました。接続を確認して、もう一度お試しください'};
 async function uke(o){if(DEMO){await new Promise(r=>setTimeout(r,250));if(o.kind==='kakunin'||o.kind==='google')return{ok:true,isNew:!me,ticket:'x',mail:o.mail||'mihon@example.com',name:'',token:'x',...me};if(o.kind==='touroku'){me={name:o.name,studio:o.studio,limit:null,used:0};return{ok:true,token:'x',...me}}if(o.kind==='hozon')return{ok:true,...me,used:++me.used};return{ok:true}}
@@ -367,27 +371,27 @@ const osu=(id,f)=>{$(id).onclick=async()=>{if($(id).disabled)return;$(id).disabl
 osu('gd',async()=>toMi(await uke({kind:'google'})));
 osu('ago',async()=>{mailV=$('am').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mailV))return aer('mail');const j=await uke({kind:'mail',mail:mailV});if(!j.ok)return aer(j.error);step(2);$('ato').textContent=mailV+' に送信しました。10分以内にご入力ください。'+(DEMO?'（見本のため、どの数字でも進みます）':'');$('ac6').value='';$('ac6').focus()});
 osu('ackb',async()=>{const c=$('ac6').value.normalize('NFKC').replace(/\D/g,'');if(c.length!==6)return aer('code');const j=await uke({kind:'kakunin',mail:mailV,code:c});if(j.error==='old'){step(4);aer('old');return}toMi(j)});
-$('aback').onclick=()=>step(4);$('amod').onclick=()=>step(1);$('mel').onclick=()=>{step(4);$('am').focus()};
+$('aback').onclick=()=>step(4);$('amod').onclick=()=>step(1);
 osu('amake',async()=>{const k=document.querySelector('#pk :checked'),o={kind:'touroku',ticket:ticketV,name:$('pn').value.trim(),studio:$('ps').value.trim(),kubun:k&&k.value,ken:$('pp').value,tel:$('pt').value.trim(),insta:$('pi').value.trim(),agree:$('pa').checked,news:$('pw').checked};if(!o.name||!o.studio||!k||!o.agree)return aer('form');const j=await uke(o);if(j.error==='old'){step(1);aer('old');return}if(!j.ok)return aer(j.error);haitta(j)});
 $('pp').append(...'北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ').map(t=>new Option(t,t)));
 // 保存の許し：受付が1枚数えてから、本物を出す
-async function yurusu(){if(yurushi)return true;for(let i=0;i<2;i++){if(!tk&&!await login())return false;const j=await uke({kind:'hozon',token:tk,id:hid,fp:await fpP,e:[...new Set(S.map(s=>s.k))]});if(j.ok){me={...me,...j};meUI();yurushi=true;$('shot').src=shotURL;$('nagaoshi').hidden=false;$('mihonn').hidden=true;return true}if(j.error==='login'){tk='';me=null;meUI();continue}say(AE[j.error]||AE.busy,true);return false}return false}
+async function yurusu(){if(yurushi)return true;for(let i=0;i<2;i++){if(!tk&&!await login())return false;const j=await uke({kind:'hozon',token:tk,id:hid,fp:await fpP,e:[...new Set(S.map(s=>s.k))]});if(j.ok){me={...me,...j};meUI();yurushi=true;$('shot').src=shotURL;HZ.ui();return true}if(j.error==='login'){tk='';me=null;meUI();continue}say(AE[j.error]||AE.busy,true);return false}return false}
 // 入り口：登録していない人は、最初の画面で登録してから使う
 if(!tk)login();else uke({kind:'watashi',token:tk}).then(j=>{if(j.ok){me=j;meUI()}else if(j.error==='login'){tk='';try{localStorage.removeItem('sumie_t')}catch{}login()}});
 // 仕上げる → 保存
 const jpg=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('画像にできませんでした')),'image/jpeg',q));
 let shot=null,dl=null;window.claude?.use?.('downloads').then(d=>{dl=d;$('save').hidden=!d}).catch(()=>{});
-let zt;function zumi(v){clearTimeout(zt);$('fin').classList.toggle('zumi',v);$('ttl').textContent=v?'保存しました':'完成';$('save').textContent=v?'もう一度保存':'保存する';$('zumi').hidden=!v;if(v){const q=$('shot');$('zumi').style.cssText='left:'+q.offsetLeft+'px;right:auto;width:'+(q.offsetWidth+1)+'px;top:'+q.offsetTop+'px;bottom:auto;height:'+q.offsetHeight+'px'}if(v)zt=setTimeout(()=>$('zumi').hidden=true,2200)}
+let zt;function zumi(v){clearTimeout(zt);$('fin').classList.toggle('zumi',v);$('ttl').textContent=v?'保存しました':'完成';$('save').textContent=v?'もう一度保存':'保存する';$('zumi').hidden=!v;if(v){const q=HZ.el();$('zumi').style.cssText='left:'+q.offsetLeft+'px;right:auto;width:'+(q.offsetWidth+1)+'px;top:'+q.offsetTop+'px;bottom:auto;height:'+q.offsetHeight+'px'}if(v)zt=setTimeout(()=>$('zumi').hidden=true,2200)}
 function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':'';$('msg').hidden=!t}
 $('ok').onclick=async()=>{if(busy)return;if(!M&&S.some(s=>!s.t)&&!$('wait').hidden&&!window.__err){hint('切り抜き中です。少しお待ちください');return}
   busy=true;$('ok').textContent='仕上げています';try{await hon(S.map(s=>s.k));
-    let ok=null,er;for(const z of[1,.72,.5]){const c=document.createElement('canvas');try{c.width=Math.round(PW*z);c.height=Math.round(PH*z);paint(c.getContext('2d'),c.width,false,true);ok=await jpg(c,.95)}catch(e){er=e;lg('エラー 仕上げ',z,e.message)}c.width=c.height=0;if(ok){if(z<1)lg('小さくして仕上げ',z);break}lay.width=one.width=1}if(!ok)throw er;shot=ok;lg('仕上げた',Math.round(ok.size/1024)+'KB');lay.width=one.width=1;if(shotURL)URL.revokeObjectURL(shotURL);shotURL=URL.createObjectURL(shot);zumi(false);yurushi=false;hid=hex(12);await mihon();say('');count('f');$('fin').hidden=false;$('fin').scrollTop=0}
+    let ok=null,er;for(const z of[1,.72,.5]){const c=document.createElement('canvas');try{c.width=Math.round(PW*z);c.height=Math.round(PH*z);paint(c.getContext('2d'),c.width,false,true);ok=await jpg(c,.95)}catch(e){er=e;lg('エラー 仕上げ',z,e.message)}c.width=c.height=0;if(ok){if(z<1)lg('小さくして仕上げ',z);break}lay.width=one.width=1}if(!ok)throw er;shot=ok;lg('仕上げた',Math.round(ok.size/1024)+'KB');lay.width=one.width=1;if(shotURL)URL.revokeObjectURL(shotURL);shotURL=URL.createObjectURL(shot);zumi(false);yurushi=false;hid=hex(12);await mihon();say('');count('f');$('fin').hidden=false;$('fin').scrollTop=0;await HZ.hajime()}
   catch(e){hint('完成できませんでした：'+e.message)}finally{busy=false;$('ok').textContent='仕上げる';draw()}};
 if(!window.claude?.use)$('save').hidden=false;
-async function hozon(){if(dl)return dl.save({filename:'sumie.jpg',data:shot});const f=new File([shot],'sumie.jpg',{type:'image/jpeg'}),sm=matchMedia('(pointer:coarse)').matches;if(sm&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});const a=document.createElement('a');a.href=shotURL;a.download='sumie.jpg';document.body.append(a);a.click();a.remove()}
-$('save').onclick=async()=>{if($('save').disabled)return;$('save').disabled=true;zumi(false);say('');const im=shot;try{const mae=yurushi;$('save').textContent='準備中';if(!await yurusu())return;if(im!==shot)return;try{await hozon()}catch(e){if(e&&e.name==='NotAllowedError'&&!mae){say('準備ができました。もう一度「保存する」を押してください');return}throw e}count('s');say('保存しました');zumi(true)}catch(e){if(e&&e.name==='AbortError'){say('保存していません。保存する場合は、もう一度押してください');return}lg('エラー 保存',e&&e.message||e);say('保存できませんでした。もう一度お試しください。スマートフォンでは写真の長押しでも保存できます',true)}finally{$('save').disabled=false;if($('save').textContent==='準備中')$('save').textContent='保存する'}};
-$('back').onclick=()=>{$('fin').hidden=true};
-$('next').onclick=()=>{setEasy(true);FN=[];saku(false);turn++;S=[];sel=-1;photo=null;M=null;cv.width=cv.height=0;$('empty').hidden=false;$('chg').hidden=true;$('fin').hidden=true;$('wait').hidden=true;ui()};
+async function hozon(f){if(dl)return dl.save({filename:f.name,data:f});const sm=matchMedia('(pointer:coarse)').matches;if(sm&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+$('save').onclick=async()=>{if($('save').disabled)return;$('save').disabled=true;zumi(false);say('');const im=shot;try{const mae=yurushi;$('save').textContent='準備中';if(!await yurusu())return;if(im!==shot)return;const f=await HZ.file(p=>$('save').textContent='動画を作成中 '+p+'%');if(!f||im!==shot)return;$('save').textContent='準備中';try{await hozon(f)}catch(e){if(e&&e.name==='NotAllowedError'&&(!mae||HZ.v())){say('準備ができました。もう一度「保存する」を押してください');return}throw e}count('s');say('保存しました');zumi(true)}catch(e){if(e&&e.name==='AbortError'){say('保存していません。保存する場合は、もう一度押してください');return}lg('エラー 保存',e&&e.message||e);say('保存できませんでした。もう一度お試しください。スマートフォンでは写真の長押しでも保存できます',true)}finally{$('save').disabled=false;if(/^(準備中|動画を作成中)/.test($('save').textContent))$('save').textContent='保存する'}};
+$('back').onclick=()=>{HZ.yameru();$('fin').hidden=true};
+$('next').onclick=()=>{HZ.yameru();setEasy(true);FN=[];saku(false);turn++;S=[];sel=-1;photo=null;M=null;cv.width=cv.height=0;$('empty').hidden=false;$('chg').hidden=true;$('fin').hidden=true;$('wait').hidden=true;ui()};
 shelfKind();
 // 不具合を知らせる：写真は入れず、起きた事を文字にする
 const DARE=(new URLSearchParams(location.search).get('t')||'').slice(0,20);/* 試す人ごとのリンク ?t=名前 */
@@ -413,6 +417,153 @@ let nt=0;async function showNum(back){const my=++nt,a=new Date;a.setDate(1);a.se
     $('nb').replaceChildren(...L.map(o=>{const t=document.createElement('tr'),c=document.createElement('td'),i=document.createElement('i');if(!o.v[0])t.className='z';i.style.backgroundImage='url("'+o.d+'")';c.append(i,o.n);t.append(c,...o.v.map(n=>{const e=document.createElement('td');e.textContent=n;return e}));return t}))}
   catch(e){if(my===nt)$('nmsg').textContent='数を読めませんでした。少し待って、もう一度押してください'}}
 $('tonum').onclick=$('m0').onclick=()=>showNum(0);$('m1').onclick=()=>showNum(1);$('numx').onclick=()=>{nt++;$('num').hidden=true};
+</script>
+<script>
+{
+// 水面：高さの表を毎コマ計算し、下の絵と文字を波の傾きでずらして描く
+const $=i=>document.getElementById(i),box=$('a1'),cv=$('mizu'),hana=$('hana');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const gl=still?null:cv.getContext('webgl2',{alpha:false,antialias:false});
+let W,H,D,gw,gh,h,v,uni,page,wave,run=0,last=0,acc=0,born=0,out=0,ready=false;
+const VS=`#version 300 es
+in vec2 p;out vec2 u;void main(){u=p*.5+.5;u.y=1.-u.y;gl_Position=vec4(p,0,1);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 u;out vec4 o;uniform sampler2D page,wave;uniform vec2 g,sz,c;uniform float t,q;
+float r(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(r(i),r(i+vec2(1,0)),f.x),mix(r(i+vec2(0,1)),r(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return n(p)*.5+n(p*2.1)*.28+n(p*4.3)*.15+n(p*9.)*.07;}
+void main(){
+ vec2 e=1./g;
+ vec2 s=vec2(texture(wave,u+vec2(e.x,0)).r-texture(wave,u-vec2(e.x,0)).r,texture(wave,u+vec2(0,e.y)).r-texture(wave,u-vec2(0,e.y)).r);
+ vec2 k=u-s*62./sz;
+ // 消える時は、墨が水の流れでよれる
+ vec2 y=u*sz/70.;k+=(vec2(fb(y+3.),fb(y+19.))-.5)*q*q*vec2(.34,.2);
+ vec3 a=texture(page,k).rgb;
+ // 墨がにじんで現れる（t：0→1）、消える（q）
+ vec2 x=k*sz;float d=distance(x,c)/length(sz),w=fb(x/46.);
+ float m=smoothstep(0.,.16,t*1.35-d-w*.32);
+ m*=1.-smoothstep(0.,.6,q*1.75-w);
+ a=mix(vec3(1),a,m);
+ float l=dot(s,normalize(vec2(-.6,-.8)));
+ float sh=clamp(l*.95,0.,.36)+clamp(-l*.34,0.,.14);
+ o=vec4(a*(1.-sh)+clamp(-l,0.,1.)*.25*(1.-a),1);
+}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
+function tex(f){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,f);for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return t}
+function init(){
+  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  uni=n=>gl.getUniformLocation(p,n);page=tex(gl.LINEAR);wave=tex(gl.LINEAR);gl.uniform1i(uni('page'),0);gl.uniform1i(uni('wave'),1);
+}
+function size(){
+  const b=box.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;
+  const c=W>900?4:3;gw=Math.ceil(W/c);gh=Math.ceil(H/c);h=new Float32Array(gw*gh);v=new Float32Array(gw*gh);
+  // 絵と文字を、今の置き場所のまま1枚に写す
+  const s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;const x=s.getContext('2d');x.scale(D,D);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  let r=hana.getBoundingClientRect(),z=Math.min(r.width/hana.naturalWidth,r.height/hana.naturalHeight);x.drawImage(hana,r.left-b.left,r.top-b.top,hana.naturalWidth*z,hana.naturalHeight*z);
+  x.fillStyle='#111';x.textBaseline='alphabetic';
+  for(const e of box.querySelectorAll('.K,.k3')){const k=getComputedStyle(e);r=e.getBoundingClientRect();x.font=k.fontWeight+' '+k.fontSize+' '+k.fontFamily;const m=x.measureText(e.textContent),A=m.fontBoundingBoxAscent,B=m.fontBoundingBoxDescent;x.fillText(e.textContent,r.left-b.left,r.top-b.top+(r.height-A-B)/2+A)}
+  gl.viewport(0,0,cv.width,cv.height);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,page);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);
+  gl.uniform2f(uni('g'),gw,gh);gl.uniform2f(uni('sz'),W,H);r=hana.getBoundingClientRect();gl.uniform2f(uni('c'),r.left-b.left+hana.naturalWidth*z*.17,r.top-b.top+hana.naturalHeight*z*.17);
+}
+// しずく：x,y は画面の位置、R は広さ、a は強さ
+function drop(x,y,R,a){
+  if(!ready)return;const cx=x/W*gw,cy=y/H*gh,rr=R/W*gw;
+  for(let j=Math.max(1,cy-rr*2|0);j<Math.min(gh-1,cy+rr*2);j++)for(let i=Math.max(1,cx-rr*2|0);i<Math.min(gw-1,cx+rr*2);i++){const d=((i-cx)**2+(j-cy)**2)/(rr*rr);h[j*gw+i]-=a*(1-d)*Math.exp(-d*1.4)}
+  go();
+}
+function nami(){
+  for(let j=1;j<gh-1;j++)for(let i=1,k=j*gw+1;i<gw-1;i++,k++)v[k]=(v[k]+((h[k-1]+h[k+1]+h[k-gw]+h[k+gw])*.25-h[k])*.55)*.988;
+  let e=0;for(let k=0;k<h.length;k++){h[k]=(h[k]+v[k])*.998;const a=Math.abs(h[k]);if(a>e)e=a}
+  return e;
+}
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function draw(){if(!ready)return;
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,wave);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,gw,gh,0,gl.RED,gl.FLOAT,h);
+  gl.uniform1f(uni('t'),ease((last-born)/2600)*1.05);gl.uniform1f(uni('q'),out?ease((last-out)/1500):0);gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function tick(t){
+  acc=Math.min(acc+(t-last),50);last=t;let e=1;while(acc>=8){e=nami();acc-=8}
+  draw();
+  if(e<.004&&t-born>2700&&(!out||t-out>1600)){h.fill(0);v.fill(0);draw();run=0;return}
+  run=requestAnimationFrame(tick);
+}
+function go(){if(!run){last=performance.now();acc=8;run=requestAnimationFrame(tick)}}
+function start(){h.fill(0);v.fill(0);born=last=performance.now();out=0;const r=hana.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.height*.52*.17,r.top-b.top+r.height*.17,W>900?26:17,2.6)}
+const at=e=>{const b=box.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+let px=0,py=0,down=false;
+box.addEventListener('pointerdown',e=>{down=true;[px,py]=at(e);drop(px,py,W>900?20:14,e.target.closest('button')?3.4:2)});
+box.addEventListener('pointermove',e=>{const[x,y]=at(e),d=Math.hypot(x-px,y-py);if((down||e.pointerType==='mouse')&&d>(down?12:26)){px=x;py=y;drop(x,y,11,down?.8:.28)}});
+for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>down=false);
+// 次の画面へ：波が立ち、墨が水に溶けてから進む。水面が動かない端末ではすぐ進む
+$('mel').addEventListener('click',e=>{if(box.classList.contains('iku'))return;if(!ready)return step(4);if(!e.detail){const r=e.target.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.width/2,r.top-b.top,18,3)}box.classList.add('iku');setTimeout(()=>{out=performance.now();go()},200);setTimeout(()=>{if($('acc').dataset.s==='1')step(4);box.classList.remove('iku')},1250)});
+// Google のボタンは Google の部品で中の動きは読めないので、押されて枠に移った時に波を立てる
+addEventListener('blur',()=>setTimeout(()=>{const f=document.activeElement;if(ready&&f&&f.tagName==='IFRAME'&&$('gb').contains(f)){const r=f.getBoundingClientRect(),b=box.getBoundingClientRect();drop(r.left-b.left+r.width/2,r.top-b.top+r.height/2,20,3.2);f.blur()}},0));
+const mieru=()=>!$('acc').hidden&&!box.hidden&&box.clientWidth>0;let mae=false;
+async function kae(){const m=mieru();if(m===mae)return;mae=m;if(!m){cancelAnimationFrame(run);run=0;out=0;return}
+  if(!gl)return;if(!ready){try{await Promise.race([Promise.all([document.fonts.load('600 82px "Shippori Mincho"','墨絵'),document.fonts.load('15px "Shippori Mincho"','カタログ'),hana.decode()]),new Promise(r=>setTimeout(r,2500))]);if(!mieru()){mae=false;return}init();ready=true}catch(e){lg('エラー 水面',e&&e.message);return}}
+  size();start();box.classList.add('on')}
+addEventListener('resize',()=>{if(ready&&mieru()&&(Math.abs(box.clientWidth-W)>1||Math.abs(box.clientHeight-H)>1)){size();born=-1e4;go()}});
+new MutationObserver(kae).observe($('acc'),{attributes:true,attributeFilter:['hidden','data-s']});kae();cv.addEventListener('webglcontextlost',()=>{ready=false;box.classList.remove('on')});
+}
+</script>
+<script>
+// 保存の形（オリジナル・投稿用・ストーリー用）と、絵が根元から描かれていく8秒の動画。どちらも端末の中だけで作る
+const HZ=(()=>{
+const BYO=8,EGAKU=5.6,MAE=.4,FPS=30,KT={o:null,p:[1080,1350],s:[1080,1920]};
+let mono='i',kata='o',yo=false,cx=.5,cy=.5,finIm=null,wm=null,raf0=0,pre=null,made=null,gen=0,isogu=false,dekiru=!!(window.VideoEncoder||window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
+const JN={};
+// 描く順：いちばん下の墨から、墨の上をたどった道のりが近い順。花びらには少し長く時間を使う
+function jun(k){if(JN[k])return JN[k];const im=big[k]||dat[k],H=420,W=Math.round(H*stOf(k).r),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);const I=x.getImageData(0,0,W,H),d=I.data,N=W*H,A=new Float32Array(N),T=new Float64Array(N).fill(1e9);for(let i=0;i<N;i++)A[i]=d[i*4+3]/255;
+  let r=-1;for(let i=N-1;i>=0&&r<0;i--)if(A[i]>.5)r=i;if(r<0)r=N-1;
+  const Q=[],push=(t,i)=>{let k=Q.length;Q.push(0);while(k){const p=k-1>>1;if(Q[p][0]<=t)break;Q[k]=Q[p];k=p}Q[k]=[t,i]},pop=()=>{const o=Q[0],l=Q.pop();if(Q.length){let k=0;for(;;){let j=2*k+1;if(j>=Q.length)break;if(j+1<Q.length&&Q[j+1][0]<Q[j][0])j++;if(Q[j][0]>=l[0])break;Q[k]=Q[j];k=j}Q[k]=l}return o};
+  T[r]=0;push(0,r);while(Q.length){const[t,i]=pop();if(t>T[i])continue;const X=i%W,Y=i/W|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){if(!a&&!b)continue;const u=X+a,v=Y+b;if(u<0||v<0||u>=W||v>=H)continue;const j=v*W+u,s=t+Math.hypot(a,b)*(A[j]>.12?1:3.2);if(s<T[j]){T[j]=s;push(s,j)}}}
+  let m=1;for(let i=0;i<N;i++)if(A[i]>.12&&T[i]>m)m=T[i];
+  const B=new Float64Array(1001);let all=0;for(let i=0;i<N;i++){T[i]=Math.min(1,T[i]/m);if(A[i]>.05){B[Math.min(1000,T[i]*1000+1|0)]+=A[i];all+=A[i]}}for(let i=1;i<=1000;i++)B[i]+=B[i-1];
+  for(let y=0;y<H;y++)for(let X=0;X<W;X++){const i=y*W+X;let near=false;for(let b=-3;b<=3&&!near;b++)for(let a=-3;a<=3;a++){const u=X+a,v=y+b;if(u>=0&&v>=0&&u<W&&v<H&&A[v*W+u]>.03){near=true;break}}
+    const v=near?Math.min(255,Math.round(255*(.58*T[i]+.42*B[Math.round(T[i]*1000)]/all))):255;d[i*4]=d[i*4+1]=d[i*4+2]=v;d[i*4+3]=255}
+  x.putImageData(I,0,0);return JN[k]=c}
+const now=t=>{const u=Math.min(1,Math.max(0,(t-MAE)/EGAKU));return .35*u+.65*(.5-.5*Math.cos(Math.PI*u))};
+// 大きさ：動画は縦横とも偶数にする
+function sun(max){if(KT[kata]){const[w,h]=KT[kata],k=Math.min(1,(max||1e9)/h);return[Math.round(w*k/2)*2,Math.round(h*k/2)*2]}const k=Math.min(1,1920/Math.max(PW,PH),1080/Math.min(PW,PH),(max||1e9)/Math.max(PW,PH));return[Math.max(2,Math.round(PW*k/2)*2),Math.max(2,Math.round(PH*k/2)*2)]}
+function waku4(w,h){const y=yo&&kata!=='o',z=y?Math.min(w*.86/PW,h*.9/PH):Math.max(w/PW,h/PH),W=PW*z,H=PH*z;return[(w-W)*(y?.5:cx),(h-H)*(y?.5:cy),W,H]}
+function e1(im,w,h,sk){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(im,...waku4(w,h));if(sk&&!yurushi)sukashi(c);return c}
+function e2(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),[X,Y,W]=waku4(w,h),k=W/PW;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.globalCompositeOperation='darken';for(const s of S){const[a,b]=box(s);x.setTransform(k,0,0,k,X,Y);x.translate(s.x*PW,s.y*PH);x.rotate(s.a);x.scale(s.f?-1:1,1);x.drawImage(jun(s.k),-a/2,-b/2,a,b)}return c}
+function eizo(cv,w,h,sk){cv.width=w;cv.height=h;const g=cv.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});if(!g)throw new Error('動画に対応していない端末です');
+  const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'],[g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D a,b,c;uniform float t;void main(){float r=clamp((t*1.07-texture2D(c,u).r)/.07,0.,1.);gl_FragColor=vec4(mix(texture2D(a,u).rgb,texture2D(b,u).rgb,r*r*(3.-2.*r)),1.);}']]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);g.attachShader(P,o)}
+  g.bindAttribLocation(P,0,'p');g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))throw new Error('動画の準備に失敗しました');g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.viewport(0,0,w,h);
+  [e1(photo,w,h,sk),e1(finIm,w,h,sk),e2(w,h)].forEach((im,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);g.uniform1i(g.getUniformLocation(P,'abc'[i]),i);im.width=0});
+  const T=g.getUniformLocation(P,'t');return{kaku:t=>{g.uniform1f(T,now(t));g.drawArrays(g.TRIANGLES,0,3)},sute:()=>g.getExtension('WEBGL_lose_context')?.loseContext()}}
+const el=()=>mono==='v'?$('dv'):kata==='o'?$('shot'):$('pv');
+function tomeru(){cancelAnimationFrame(raf0);raf0=0;if(pre){pre.sute();pre=null;const n=$('dv').cloneNode();$('dv').replaceWith(n)}}
+function nagasu(){tomeru();const[w,h]=sun(960);try{pre=eizo($('dv'),w,h,true)}catch(e){lg('エラー 動画の見本',e.message);dekiru=false;mono='i';say('この端末では動画を作れません',true);return ui()}const t0=performance.now(),f=()=>{if($('fin').hidden||mono!=='v'||!pre)return tomeru();pre.kaku((performance.now()-t0)/1000%BYO);raf0=requestAnimationFrame(f)};f()}
+function pvK(){const[w,h]=sun(1400),c=e1(finIm,w,h,true),v=$('pv');v.width=w;v.height=h;v.getContext('2d').drawImage(c,0,0);c.width=0}
+function hako(){const e=el();if(e===$('shot'))return;const f=$('fw'),q=getComputedStyle(f),W=f.clientWidth-parseFloat(q.paddingLeft)-parseFloat(q.paddingRight),H=f.clientHeight-parseFloat(q.paddingTop)-parseFloat(q.paddingBottom),z=Math.min(W/e.width,H/e.height);e.style.width=e.width*z+'px';e.style.height=e.height*z+'px'}
+function ui(){if(!finIm)return;for(const b of document.querySelectorAll('#kt button'))b.setAttribute('aria-pressed',b.dataset.m?b.dataset.m===mono:b.dataset.k?b.dataset.k===kata:(b.dataset.y==='1')===yo);
+  $('ky').style.visibility=kata==='o'?'hidden':'';$('kd').hidden=!dekiru;$('kv').textContent=kata==='o'?'':yo?'写真を切らずに、白い余白を付けます。':'写真を動かして、位置を変えられます。';
+  if(mono!=='v')tomeru();$('shot').hidden=el()!==$('shot');$('pv').hidden=el()!==$('pv');$('dv').hidden=mono!=='v';
+  if(mono==='v')nagasu();else if(kata!=='o')pvK();$('dv').hidden=mono!=='v';hako();$('fw').classList.toggle('ugo',kata!=='o'&&!yo);$('mihonn').hidden=yurushi;$('nagaoshi').hidden=!yurushi||el()!==$('shot')}
+// 切り取る位置を指で変える
+let dr=null;$('fw').addEventListener('pointerdown',e=>{if(kata==='o'||yo||isogu)return;const b=el().getBoundingClientRect(),[,,W,H]=waku4(b.width,b.height);dr={x:e.clientX,y:e.clientY,cx,cy,W:b.width-W,H:b.height-H};try{$('fw').setPointerCapture(e.pointerId)}catch{}});
+$('fw').addEventListener('pointermove',e=>{if(!dr)return;const c=v=>Math.min(1,Math.max(0,v)),X=dr.W<-1?c(dr.cx+(e.clientX-dr.x)/dr.W):cx,Y=dr.H<-1?c(dr.cy+(e.clientY-dr.y)/dr.H):cy;if(X===cx&&Y===cy)return;if(!dr.on){dr.on=true;zumi(false);say('');if(mono==='v'){$('pv').hidden=false;$('dv').hidden=true}}cx=X;cy=Y;made=null;if(!dr.r)dr.r=requestAnimationFrame(()=>{if(dr)dr.r=0;pvK();const e=$('pv'),q=$('dv');if(mono==='v'){e.style.width=q.style.width;e.style.height=q.style.height}})});
+for(const n of['pointerup','pointercancel'])$('fw').addEventListener(n,()=>{const o=dr;dr=null;if(o&&o.on)ui()});
+$('kt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||isogu)return;const d=b.dataset;if(d.m)mono=d.m;else if(d.k){kata=d.k;if(kata!=='o'){const[w,h]=KT[kata],a=PW/PH/(w/h);yo=Math.min(a,1/a)<.86}}else yo=d.y==='1';made=null;zumi(false);say('');ui()});
+addEventListener('resize',()=>{if(!$('fin').hidden)hako()});
+let mx;const muxer=()=>window.Mp4Muxer?Promise.resolve():mx||(mx=new Promise((r,j)=>{const s=document.createElement('script');s.src='mp4-muxer.js';s.onload=r;s.onerror=()=>{mx=null;s.remove();j(new Error('net'))};document.head.append(s)}));
+async function douga(susumi){const g=gen,[w,h]=sun(),cv=document.createElement('canvas'),N=BYO*FPS;let cfg=null;
+  if(window.VideoEncoder){for(const[codec,c]of[['avc1.640028','avc'],['avc1.64002a','avc'],['avc1.4d0028','avc'],['avc1.42e028','avc'],['vp09.00.40.08','vp9']]){const o={codec,width:w,height:h,bitrate:9e6,framerate:FPS};try{if((await VideoEncoder.isConfigSupported(o)).supported){cfg=[o,c];break}}catch{}}}
+  const E=eizo(cv,w,h,false);try{
+  if(cfg){await muxer();const m=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:cfg[1],width:w,height:h,frameRate:FPS},fastStart:'in-memory'});let er=null;const v=new VideoEncoder({output:(c,d)=>m.addVideoChunk(c,d),error:e=>er=e});v.configure(cfg[0]);
+    for(let i=0;i<N;i++){if(g!==gen){v.close();return null}if(er)throw er;E.kaku(i/FPS);const f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});v.encode(f,{keyFrame:i%60===0});f.close();if(i%6===0||v.encodeQueueSize>6)do await new Promise(r=>setTimeout(r,0));while(v.encodeQueueSize>6&&!er);susumi(Math.round(i/N*100))}
+    await v.flush();if(er)throw er;v.close();m.finalize();lg('動画',cfg[0].codec,w+'x'+h);return new Blob([m.target.buffer],{type:'video/mp4'})}
+  const ty=['video/mp4;codecs=avc1.640028','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));E.kaku(0);const R=new MediaRecorder(cv.captureStream(FPS),{mimeType:ty,videoBitsPerSecond:9e6}),L=[];R.ondataavailable=e=>e.data.size&&L.push(e.data);const owari=new Promise((r,j)=>{R.onstop=r;R.onerror=e=>j(e.error||new Error('録画'))});R.start();const t0=performance.now();
+  await new Promise(r=>{const f=()=>{const t=(performance.now()-t0)/1000;E.kaku(Math.min(t,BYO));susumi(Math.min(99,Math.round(t/BYO*100)));t<BYO&&g===gen?requestAnimationFrame(f):r()};f()});R.stop();await owari;if(g!==gen)return null;lg('動画 録画',ty,w+'x'+h);return new Blob(L,{type:ty.split(';')[0]})
+  }finally{E.sute();cv.width=0}}
+// 今選んでいる形のファイルを返す。作った物は、形を変えるまで取っておく
+async function file(susumi){if(mono==='i'&&kata==='o')return new File([shot],'sumie.jpg',{type:'image/jpeg'});if(made)return made;isogu=true;$('kt').classList.add('mate');try{if(mono==='i'){const[w,h]=sun(),c=e1(finIm,w,h,false),b=await jpg(c,.95);c.width=0;return made=new File([b],kata==='p'?'sumie_post.jpg':'sumie_story.jpg',{type:'image/jpeg'})}
+  const b=await douga(susumi);return b?made=new File([b],b.type==='video/webm'?'sumie.webm':'sumie.mp4',{type:b.type}):null}finally{isogu=false;$('kt').classList.remove('mate')}}
+async function hajime(){gen++;made=null;mono='i';kata='o';yo=false;cy=.5;cx=S.length?.25+.5*Math.min(1,Math.max(0,S.reduce((n,s)=>n+s.x,0)/S.length)):.5;finIm=new Image();finIm.src=shotURL;await finIm.decode();ui()}
+return{hajime,file,ui,el,yameru:()=>{gen++;tomeru()},v:()=>mono==='v',naka:{jun,sun,set:(a,b,c)=>{mono=a;kata=b;if(c!==undefined)yo=c;made=null;ui()}}}})();
 const nuri=()=>{for(const i of['op','sz','mu','bs']){const e=$(i);e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%')}};addEventListener('input',nuri);
 const TOJI=()=>!['acc','menu','rep','num'].every(i=>$(i).hidden)||!$('fin').hidden;
 addEventListener('dragover',e=>{e.preventDefault();if(!TOJI()&&!fixing)$('app').classList.add('drop')});addEventListener('dragleave',e=>{if(!e.relatedTarget)$('app').classList.remove('drop')});
@@ -424,7 +575,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rep').hidden)$('rep')
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261223160747';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261223163556';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();addEventListener('pageshow',atarashii);document.addEventListener('visibilitychange',()=>{if(!document.hidden)atarashii()});
 </script>
 </body>
