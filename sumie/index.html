@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>墨絵カタログ</title>
 <meta name="claude:search" content="写真に墨絵を置いて、指で動かして大きさを決め、KA1 に送るページ">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#f1efe8;--panel:#faf9f5;--fg:#1c1b19;--sub:#66625a;--line:#d5d0c4;--seal:#a3262b;--on-seal:#fff;--stage:#dedacf;--tile:#f6f4ee;color-scheme:light}
@@ -130,14 +129,19 @@ $('ok').onclick=async()=>{try{const c=document.createElement('canvas'),W=Math.ro
 $('back').onclick=()=>{if(!busy)$('fin').hidden=true};
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyYpYrTv_PNY0AEsUGcwYBd5LPMb0iWnIR96Gj1kACsA15HgRJL7GfsdSQGO8rJjcjT/exec';// 受け取り口（KA1 の Apps Script）のアドレス。空の間は送らない
 const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.onerror=j;f.readAsDataURL(b)});
-async function post(o){const x=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),j=await x.json();if(!j.ok)throw new Error('受け取り口でエラーになりました')}
+// 途中で電波が切れても、同じ受付番号で送り直す。前の1回が実は届いていたとき（already sent など）は、届いたものとして進む
+let pend=null;
+async function post(o){for(let i=0;;i++){let j=null;try{const x=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)});j=await x.json()}catch(e){}
+  if(j&&(j.ok||o.again&&j.error===(o.kind==='order'?'bad state':'already sent')))return;if(j&&j.error==='limit')throw new Error('今日の受付がいっぱいになりました。明日もう一度お願いします');if(j&&j.error==='too big')throw new Error('写真が大きすぎて送れませんでした');
+  o.again=true;if(i>=4)throw new Error('電波が途切れて、まだ送れていません。このまま、もう一度「送信」を押してください');await new Promise(r=>setTimeout(r,[1000,2000,4000,6000][i]))}}
 function newId(){const d=new Date(),p=n=>String(n).padStart(2,'0'),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',v=crypto.getRandomValues(new Uint8Array(6));return`SUMI-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${[...v].map(i=>A[i%32]).join('')}`}
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 $('send').onclick=async()=>{if(busy)return;busy=true;$('send').disabled=$('back').disabled=true;$('send').textContent='送っています';say('');
   try{const name=$('who').value.trim();if(!name){$('who').focus();throw new Error('お名前を入れてください')}if(!$('agree').checked)throw new Error('写真の確認に印をつけてください');if(!ENDPOINT)throw new Error('これは見本です。まだ送れません');
-    const id=newId();await post({kind:'photo',order:id,file:'photo.jpg',data:await b64(await jpg(photo,.9))});await post({kind:'photo',order:id,file:'preview.jpg',data:await b64(shot)});
-    await post({kind:'order',order:id,name,contact:$('contact').value.trim().slice(0,200),pw:PW,ph:PH,layer:val('layer'),size:val('size'),memo:$('memo').value.trim().slice(0,1000),stamps:S.map(s=>({k:s.k,name:s.n,x:+s.x.toFixed(4),y:+s.y.toFixed(4),w:+s.w.toFixed(4),deg:+(s.a*180/Math.PI).toFixed(2),flip:s.f,op:s.o}))});
-    $('ttl').textContent='送りました';say(name+'さん、ありがとうございます。写真が届きました。墨絵を人の後ろに通して仕上げます。受付番号は '+id+' です。');$('form').style.display='none';$('r1').hidden=true;$('r2').hidden=false;$('memo').value=''}
+    if(!pend||pend.photo!==photo)pend={photo,id:newId(),up:false,again:false};const id=pend.id;say('送っています（1/2）。「送りました」と出るまで、画面を閉じずにお待ちください（10秒ほど）');
+    if(!pend.up){const o={kind:'photo',order:id,file:'photo.jpg',data:await b64(await jpg(photo,.9)),again:pend.again};pend.again=true;await post(o);pend.up=true}say('送っています（2/2）。もう少しだけ、画面を閉じずにお待ちください');
+    const again=pend.sent;pend.sent=true;await post({again,kind:'order',order:id,name,contact:$('contact').value.trim().slice(0,200),pw:PW,ph:PH,layer:val('layer'),size:val('size'),memo:$('memo').value.trim().slice(0,1000),stamps:S.map(s=>({k:s.k,name:s.n,x:+s.x.toFixed(4),y:+s.y.toFixed(4),w:+s.w.toFixed(4),deg:+(s.a*180/Math.PI).toFixed(2),flip:s.f,op:s.o}))});
+    pend=null;$('ttl').textContent='送りました';say(name+'さん、ありがとうございます。写真が届きました。墨絵を人の後ろに通して仕上げます。受付番号は '+id+' です。');$('form').style.display='none';$('r1').hidden=true;$('r2').hidden=false;$('memo').value=''}
   catch(e){say(e&&e.message&&/[ぁ-ん]/.test(e.message)?e.message:'送れませんでした。電波を確かめて、もう一度「送信」を押してください。（'+(e&&e.message||'不明')+'）',true)}
   finally{busy=false;$('send').disabled=$('back').disabled=false;$('send').textContent='送信'}};
 $('same').onclick=()=>{S=[];sel=-1;$('fin').hidden=true;ui()};
