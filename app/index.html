@@ -668,9 +668,11 @@ const HZ=(()=>{
 const BYO=8,EGAKU=5.6,MAE=.4,FPS=30,KT={o:null,p:[1080,1350],s:[1080,1920]};
 let mono='i',kata='o',yo=false,cx=.5,cy=.5,finIm=null,wm=null,raf0=0,pre=null,made=null,gen=0,isogu=false,dekiru=!!(window.VideoEncoder||window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream);
 const JN={};
+// 根元が「いちばん下の墨」ではない絵だけ、根元の場所（横・縦の割合）を決めておく。新しい絵を足したら jm.js で必ず見る
+const NE={y5:[.08,.01],t4:[.29,.99],y1:[.435,.99]};
 // 描く順：いちばん下の墨から、墨の上をたどった道のりが近い順。花びらには少し長く時間を使う
 function jun(k){if(JN[k])return JN[k];const im=big[k]||dat[k],H=420,W=Math.round(H*stOf(k).r),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);const I=x.getImageData(0,0,W,H),d=I.data,N=W*H,A=new Float32Array(N),T=new Float64Array(N).fill(1e9);for(let i=0;i<N;i++)A[i]=d[i*4+3]/255;
-  let r=-1;for(let i=N-1;i>=0&&r<0;i--)if(A[i]>.5)r=i;if(r<0)r=N-1;
+  let r=-1;for(let i=N-1;i>=0&&r<0;i--)if(A[i]>.5)r=i;if(r<0)r=N-1;if(NE[k]){const a=NE[k][0]*W,b=NE[k][1]*H;let m=1e9;for(let i=0;i<N;i++)if(A[i]>.2){const q=(i%W-a)**2+((i/W|0)-b)**2;if(q<m){m=q;r=i}}}
   const Q=[],push=(t,i)=>{let k=Q.length;Q.push(0);while(k){const p=k-1>>1;if(Q[p][0]<=t)break;Q[k]=Q[p];k=p}Q[k]=[t,i]},pop=()=>{const o=Q[0],l=Q.pop();if(Q.length){let k=0;for(;;){let j=2*k+1;if(j>=Q.length)break;if(j+1<Q.length&&Q[j+1][0]<Q[j][0])j++;if(Q[j][0]>=l[0])break;Q[k]=Q[j];k=j}Q[k]=l}return o};
   T[r]=0;push(0,r);if(shiro(k))for(let i=N-W;i<N;i++)if(A[i]>.5&&T[i]){T[i]=0;push(0,i)}/* 茎が何本も並ぶ絵は、全部の根元から同時に描く */while(Q.length){const[t,i]=pop();if(t>T[i])continue;const X=i%W,Y=i/W|0;for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){if(!a&&!b)continue;const u=X+a,v=Y+b;if(u<0||v<0||u>=W||v>=H)continue;const j=v*W+u,s=t+Math.hypot(a,b)*(A[j]>.12?1:3.2);if(s<T[j]){T[j]=s;push(s,j)}}}
   let m=1;for(let i=0;i<N;i++)if(A[i]>.12&&T[i]>m)m=T[i];
@@ -735,7 +737,7 @@ const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],[
 const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
 $('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261224085332';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261224130136';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();let kie=0;/* Google の窓から戻った直後は開き直さない（ログインの結果が消えるため） */
 const modori=()=>{if(kie&&!$('acc').hidden&&Date.now()-kie<6e5)return;atarashii()};addEventListener('pageshow',e=>{if(e.persisted)modori()});document.addEventListener('visibilitychange',()=>{if(document.hidden)kie=Date.now();else modori()});
 // ホーム画面に追加
