@@ -108,25 +108,37 @@ header{grid-column:1/-1;height:76px;padding:0 30px;position:relative}#app:not(.k
 #iro{display:flex;gap:6px;padding:0 0 6px;margin-left:-8px}#iro[hidden],#app.kara #iro,#app.fx #iro{display:none}#iro button{width:44px;height:40px;display:grid;place-items:center}#iro i{display:block;width:24px;height:24px;border-radius:50%}#iro button[aria-pressed=true] i{outline:1.5px solid var(--fg);outline-offset:4px}
 #mati{display:none;font-size:17px;margin:18px 0 26px}#acc.matsu #mati{display:block}#acc.matsu :is(#gb,#gd,#orr,#hai .s){display:none}#home{z-index:60}.te{list-style:none;counter-reset:t;padding:0;margin:8px 0}.te li{counter-increment:t;display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line,#ddd);align-items:baseline}.te li::before{content:counter(t);font-size:22px}.te small{display:block;color:var(--sub);font-size:13px;margin-top:2px}.te svg{vertical-align:-4px}#fin:not(.zumi) #hoa{display:none}#hoa{font-size:14px;align-self:flex-start}
 #hos{display:grid;gap:18px}#hos[hidden],#hot[hidden]{display:none}
+#hiro{display:none}
+@media(max-width:899px){
+#app:not(.kara) header{height:48px;gap:12px}#who{min-width:0;flex:0 1 auto;max-width:30vw}
+header .go{width:auto;min-height:44px;border:0;font-size:18px;gap:8px;flex:none}header .go::after{font-size:14px}#app.kara #ok,#app.fx #ok,#app:not(.fx) #fixed{display:none}
+#go,#fix2{display:none!important}#app:not(.kara) #side{padding-bottom:6px}
+#stage #lbl{position:absolute;left:0;right:0;bottom:6px;min-height:0;justify-content:center;pointer-events:none;z-index:2;font-size:14px;text-align:center}#stage #lbl>span{flex:none;max-width:calc(100% - 150px);background:rgba(255,255,255,.88);padding:3px 10px}#stage #lbl button{pointer-events:auto}#stage #nm,#stage #no:not(.yomu),#app.kara #lbl span:empty{display:none}
+#hiro,#stage #ud{display:block;position:absolute;bottom:4px;z-index:3;min-height:40px;min-width:0;padding:0 8px;font-size:14px;text-align:center;background:rgba(255,255,255,.82);opacity:1}#hiro{right:4px}#stage #ud{left:4px}#stage #ud:disabled,#app.fx #stage #ud,#app.kara #hiro{display:none}
+#app.hiro header,#app.hiro #side{display:none}
+#shu{padding-bottom:2px}#cat button{height:80px}#cat img{height:74px}#cat{padding-bottom:4px}#side{position:relative}#shu{gap:14px;padding-right:0}#iro{position:absolute;right:8px;top:0;gap:0;padding:0;margin:0}#iro button{width:32px;min-width:32px;height:38px}#iro i{width:20px;height:20px}#iro button[aria-pressed=true] i{outline-offset:3px}
+.bar #undo{font-size:14px}.bar #tofix{text-decoration:none}
+}
+@media(max-width:899px){#bar1{gap:0 5px}#bar1 #lay{gap:8px}}@media(max-width:389px){#bar1{font-size:13px;gap:0 3px}#bar1>button{min-width:32px}}
 </style>
 </head>
 <body>
 <div id="app" class="easy kara">
-  <header><h1>墨絵カタログ</h1><div class="pick u" id="chg" hidden>写真を変更<input id="f2" type="file" accept="image/*" aria-label="写真を変更"></div><button id="who" class="u" aria-haspopup="dialog">メニュー</button></header>
-  <div id="stage" aria-label="写真と墨絵"><canvas id="cv"></canvas><div id="empty"><img src="kazari2.webp" alt=""></div></div>
+  <header id="hdr"><h1>墨絵カタログ</h1><div class="pick u" id="chg" hidden>写真を変更<input id="f2" type="file" accept="image/*" aria-label="写真を変更"></div><button id="who" class="u" aria-haspopup="dialog">メニュー</button></header>
+  <div id="stage" aria-label="写真と墨絵"><canvas id="cv"></canvas><div id="empty"><img src="kazari2.webp" alt=""></div><button id="hiro">全画面</button></div>
   <div id="side">
     <div id="lbl"><span id="wait" role="status" hidden></span><span id="hint" role="status" hidden></span><span id="nm"></span><span id="no"></span></div>
     <div id="shu" role="group" aria-label="絵の種類"></div>
     <div id="iro" role="group" aria-label="花の色" hidden></div>
     <div id="cat" aria-label="絵の一覧"></div>
     <div id="tools">
-      <div class="bar"><div id="lay" role="group" aria-label="この絵と人の重なり" hidden><button data-t="" aria-pressed="true">人の後ろ</button><button data-t="1" aria-pressed="false">人の前</button></div><button id="flip" disabled>反転</button><button id="zup" disabled hidden>手前へ</button><button id="tas" aria-pressed="false">追加</button><button id="del" disabled>削除</button><button id="ud" disabled>戻す</button></div>
+      <div class="bar" id="bar1"><div id="lay" role="group" aria-label="この絵と人の重なり" hidden><button data-t="" aria-pressed="true">人の後ろ</button><button data-t="1" aria-pressed="false">人の前</button></div><button id="flip" disabled>反転</button><button id="zup" disabled hidden>手前へ</button><button id="tas" aria-pressed="false">追加</button><button id="del" disabled>削除</button><button id="ud" disabled>戻す</button></div>
       <div class="sls"><label class="sl">大きさ<input id="sz" type="range" min="-250" max="70" disabled></label><label class="sl">濃さ<input id="op" type="range" min="30" max="100" value="85" disabled></label><label class="sl pc">向き<input id="mu" type="range" min="-180" max="180" disabled></label></div>
     </div>
     <div id="fix" hidden>
-      <div class="bar"><div class="seg" role="radiogroup" aria-label="なぞった所をどうするか"><label><input type="radio" name="br" value="hide" checked>絵を消す</label><label><input type="radio" name="br" value="show">絵を戻す</label></div></div>
+      <div class="bar" id="bar2"><div class="seg" role="radiogroup" aria-label="なぞった所をどうするか"><label><input type="radio" name="br" value="hide" checked>絵を消す</label><label><input type="radio" name="br" value="show">絵を戻す</label></div></div>
       <label class="sl">消しゴムの太さ<input id="bs" type="range" min="8" max="90" value="34"></label>
-      <div class="two"><button id="undo" class="u" disabled>1つ前へ</button><button class="go" id="fixed">完了</button></div>
+      <div class="two" id="fix2"><button id="undo" class="u" disabled>1つ前へ</button><button class="go" id="fixed">完了</button></div>
     </div>
     <div id="go" class="two"><button id="tofix" class="u" disabled>消しゴム</button><button class="go" id="ok" disabled>仕上げる</button></div>
     <div id="sel"><p id="rdy" class="note">準備中</p><p class="note pc" style="margin-bottom:14px">ドラッグ＆ドロップでも追加できます。</p><div class="pick go">写真を選ぶ<input id="f1" type="file" accept="image/*" aria-label="写真を選ぶ"></div><button id="tonum" hidden>使われた数を見る</button></div>
@@ -298,11 +310,11 @@ function kae(s){const o=S[sel];kioku();const h=o.w*PW/o.r;if(nama(o.k)!==nama(s.
 function choose(i,t){const f=FN[i];if(!f)return;if(t)honS(f.k);if(t){kioku();lg('案',f.n);cur?.o.add(f.n)}pick=i;tapped=t;S=f.S.map(s=>({...s}));sel=S.length-1;waku=false;clearTimeout(ht);$('hint').hidden=true;
   const c=$('cat'),b=c.querySelector('[data-k="'+f.k+'"]');ui();
   requestAnimationFrame(()=>{const o={behavior:t?'smooth':'auto'};if(PCW.matches){if(b.offsetTop<c.scrollTop)c.scrollTo({top:b.offsetTop-8,...o});else if(b.offsetTop+b.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTo({top:b.offsetTop+b.offsetHeight-c.clientHeight+8,...o})}else c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,...o})})}
-function fuda(){const io=S[sel]&&iroM(S[sel].k)&&!!photo;$('iro').hidden=!photo||shuO!=='i';if(io&&!S[sel].k.endsWith(irO))iroT(S[sel].k.slice(-1));for(const b of $('iro').children)b.setAttribute('aria-pressed',b.dataset.c===irO);const f=FN[pick],s=S[sel],one=S.length===1&&f;$('nm').textContent=s&&photo?s.n:'';$('no').textContent=photo&&S.some(q=>!q.c&&!big[q.k])?'読み込み中':one&&photo&&f.k===s.k?(pick+1)+' / '+FN.length:photo?FN.length+'種類':'';for(const x of $('cat').children)x.setAttribute('aria-pressed',S.some(q=>q.k===x.dataset.k))}
+function fuda(){const io=S[sel]&&iroM(S[sel].k)&&!!photo;$('iro').hidden=!photo||shuO!=='i';if(io&&!S[sel].k.endsWith(irO))iroT(S[sel].k.slice(-1));for(const b of $('iro').children)b.setAttribute('aria-pressed',b.dataset.c===irO);const f=FN[pick],s=S[sel],one=S.length===1&&f;$('nm').textContent=s&&photo?s.n:'';$('no').classList.toggle('yomu',!!photo&&S.some(q=>!q.c&&!big[q.k]));$('no').textContent=photo&&S.some(q=>!q.c&&!big[q.k])?'読み込み中':one&&photo&&f.k===s.k?(pick+1)+' / '+FN.length:photo?FN.length+'種類':'';for(const x of $('cat').children)x.setAttribute('aria-pressed',S.some(q=>q.k===x.dataset.k))}
 $('tas').onclick=()=>{tasuM(!tasu);if(tasu)hint('追加する絵を選んでください',5000)};
 async function clothAt(p){clothOn=false;const z=nuno.z;nuno={x:Math.max(0,Math.min(PW-z,p.x-z/2)),y:Math.max(0,Math.min(PH-z,p.y-z/2)),z};hint('この柄で咲かせています');await new Promise(r=>setTimeout(r,30));await hana();show3();draw()}
 let fpP=null;const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');async function yubi(f){try{return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('').slice(0,24)}catch{return hex(12)}}
-let okuruM=()=>{};let nth=0;async function load(e){const f=e.drop||e.target.files[0];if(!e.drop)e.target.value='';if(!f)return;const me=++nth;lg('写真',f.type||'?',Math.round(f.size/1024)+'KB');fpP=yubi(f);const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();if(me!==nth)return;const k=Math.min(1,4000/Math.max(im.naturalWidth,im.naturalHeight),Math.sqrt(12e6/(im.naturalWidth*im.naturalHeight)));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);newCount();S=[];sel=-1;setEasy(true);FN=[];pick=-1;KI=[];photo=c;lg('大きさ',c.width+'x'+c.height);PW=c.width;PH=c.height;$('empty').hidden=true;$('chg').hidden=false;view={z:1,x:0,y:0};fit();ui();cutPeople();}catch(x){lg('エラー 写真',x&&x.message||x);if(me===nth)hint(/hei[cf]/i.test(f.type+f.name)?'この形式の写真は開けません。JPEG をお試しください':'この写真は開けませんでした。別の写真をお試しください',6000)}finally{URL.revokeObjectURL(u)}}
+let okuruM=()=>{};let nth=0;async function load(e){const f=e.drop||e.target.files[0];if(!e.drop)e.target.value='';if(!f)return;const me=++nth;lg('写真',f.type||'?',Math.round(f.size/1024)+'KB');fpP=yubi(f);const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();if(me!==nth)return;const k=Math.min(1,4000/Math.max(im.naturalWidth,im.naturalHeight),Math.sqrt(12e6/(im.naturalWidth*im.naturalHeight)));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);newCount();S=[];sel=-1;setEasy(true);HIR(false);FN=[];pick=-1;KI=[];photo=c;lg('大きさ',c.width+'x'+c.height);PW=c.width;PH=c.height;$('empty').hidden=true;$('chg').hidden=false;view={z:1,x:0,y:0};fit();ui();cutPeople();}catch(x){lg('エラー 写真',x&&x.message||x);if(me===nth)hint(/hei[cf]/i.test(f.type+f.name)?'この形式の写真は開けません。JPEG をお試しください':'この写真は開けませんでした。別の写真をお試しください',6000)}finally{URL.revokeObjectURL(u)}}
 $('f1').onchange=$('f2').onchange=load;
 // 指の動き
 const P=new Map();let g=null;
@@ -375,7 +387,7 @@ function snap(){if(!M)return;hist.push([M,U].map(m=>m.getContext('2d').getImageD
 function undo(){const h=hist.pop();if(h)[M,U].forEach((m,i)=>m.getContext('2d').putImageData(h[i],0,0));$('undo').disabled=!hist.length;draw()}
 function stroke(a,b,first){if(first)last=b;if(!M)return;for(const m of[M,U]){const q=m.getContext('2d'),k=m.width/PW;q.globalCompositeOperation=document.querySelector('input[name=br]:checked').value==='hide'?'source-over':'destination-out';q.lineCap='round';q.strokeStyle='#000';q.lineWidth=Math.max(1.5,$('bs').value*M.width/cv.clientWidth);q.beginPath();q.moveTo(a.x*k,a.y*k);q.lineTo(b.x*k+.01,b.y*k);q.stroke();q.globalCompositeOperation='source-over'}draw()}
 $('undo').onclick=undo;
-function mode(on){saku(false);fixing=on;P.clear();g=null;line=false;view={z:1,x:0,y:0};$('fix').hidden=!on;$('app').classList.toggle('fx',on);for(const i of['tools','cat','go'])$(i).hidden=on;$('chg').hidden=on||!photo;fit();ui();if(on)hint(PCW.matches?'消したい所をドラッグでなぞる。ホイールで拡大':'消したい所を指でなぞる。2本指で拡大',5000)}
+function mode(on){saku(false);fixing=on;P.clear();g=null;line=false;view={z:1,x:0,y:0};$('fix').hidden=!on;$('app').classList.toggle('fx',on);for(const i of['tools','cat','go'])$(i).hidden=on;$('chg').hidden=on||!photo;fit();ui();if(on)hint(PCW.matches?'消したい所をドラッグでなぞる。ホイールで拡大':'なぞって消す。2本指で拡大',5000)}
 $('tofix').onclick=()=>mode(true);$('fixed').onclick=()=>mode(false);
 // アカウント：受付（KA1 の Apps Script）が空の間は見本として動き、どこにも送らない
 const KAIIN='https://script.google.com/macros/s/AKfycbxsVEZ-CDzxUdQx9tf_-Nv9yNY3tFf3kMmTtJ-GWcpZtMDHoX2Z1U5gqCz6qcBLMebm1A/exec',GID='873568934551-5an6va2md4kmssr3lnbsn75p65jhqtup.apps.googleusercontent.com',DEMO=!KAIIN;let yurushi=false,hid='',mihonURL='',tk='',ticketV='',mailV='',me=null,accDone=null;try{tk=DEMO?'':localStorage.getItem('sumie_t')||'';/* ホーム画面に追加した先へ、ログインを引き継ぐ */const hk=/(?:^|; )sumie_h=([^;]+)/.exec(document.cookie);if(hk&&!tk){tk=decodeURIComponent(hk[1]);localStorage.setItem('sumie_t',tk);document.cookie='sumie_h=;max-age=0;path='+location.pathname.replace(/[^/]*$/,'')}}catch{}
@@ -633,8 +645,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('home').hidden)$('home
   if(d&&!e.shiftKey&&FN.length&&S.length<2){e.preventDefault();choose(pick<0?0:(pick+d[0]+d[1]*(PCW.matches?4:1)+FN.length)%FN.length,true)}
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
+// スマホの編集画面：写真を大きく見せるため、押す所を上と写真の上へ移す（パソコンは元の場所）
+const HIR=v=>{$('app').classList.toggle('hiro',v);$('hiro').textContent=v?'閉じる':'全画面';if(v)hint(fixing?'なぞって消す。2本指で拡大':TE(),3000)};
+const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],['ud','bar1',0],['lbl','side',1]],SAKI={ok:'hdr',fixed:'hdr',tofix:'bar1',undo:'bar2',ud:'stage',lbl:'stage'};
+const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
+$('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261224022859';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261224023703';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();let kie=0;/* Google の窓から戻った直後は開き直さない（ログインの結果が消えるため） */
 const modori=()=>{if(kie&&!$('acc').hidden&&Date.now()-kie<6e5)return;atarashii()};addEventListener('pageshow',e=>{if(e.persisted)modori()});document.addEventListener('visibilitychange',()=>{if(document.hidden)kie=Date.now();else modori()});
 // ホーム画面に追加
