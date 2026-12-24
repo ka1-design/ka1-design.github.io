@@ -98,7 +98,7 @@ header{grid-column:1/-1;height:76px;padding:0 30px;position:relative}#app:not(.k
 #empty img{left:0;transform:none;max-width:100%;top:0;height:100%;object-position:left top}
 #fin{display:grid;grid-template-columns:clamp(30px,12vw,210px) minmax(0,1fr) clamp(380px,37vw,560px);grid-template-rows:76px minmax(0,1fr)}#fw{grid-column:2;padding:0 0 28px;justify-content:flex-start}.fs{grid-column:3;padding:0 30px 24px 48px}.fs .two{margin-top:auto}
 .K{font-size:clamp(96px,9.2vw,140px)}.k1{left:26px;top:16px}.k2{right:auto;left:76vw;top:23vh}.k3{right:auto;left:calc(76vw + 6px);top:calc(23vh + clamp(96px,9.2vw,140px) + 40px)}
-#hana{left:30vw;top:-4vh;height:100vh;max-width:none}#hai{left:auto;right:30px;width:300px;bottom:20px}.setu{position:fixed;left:30px;bottom:30px}
+#hana{left:30vw;top:4vh;height:91vh;max-width:42vw}#hai{left:auto;right:30px;width:300px;bottom:20px}.setu{position:fixed;left:30px;bottom:30px}
 #acc .f{margin:0 0 0 58vw;max-width:440px;padding:48px 30px 24px 0}#acc[data-s="2"]::before,#acc[data-s="3"]::before,#acc[data-s="4"]::before{content:"";position:fixed;left:30px;top:4vh;width:50vw;height:92vh;background:url(kazari2.webp) left top/contain no-repeat}
 #aer,#acc[data-s="1"] #aer{left:auto;right:30px;width:min(440px,38vw);bottom:112px}
 .men:not(#acc) .in{padding-top:60px}
@@ -651,7 +651,7 @@ const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],[
 const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
 $('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261224023703';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261224025032';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();let kie=0;/* Google の窓から戻った直後は開き直さない（ログインの結果が消えるため） */
 const modori=()=>{if(kie&&!$('acc').hidden&&Date.now()-kie<6e5)return;atarashii()};addEventListener('pageshow',e=>{if(e.persisted)modori()});document.addEventListener('visibilitychange',()=>{if(document.hidden)kie=Date.now();else modori()});
 // ホーム画面に追加
