@@ -148,7 +148,7 @@ header .go{width:auto;min-height:44px;border:0;font-size:18px;gap:8px;flex:none}
 <div id="fin" hidden>
   <header><button id="back" class="u">戻る</button><span id="kazu"></span></header>
   <div id="fw"><img id="shot" alt="絵を重ねた写真"><canvas id="pv" hidden></canvas><canvas id="dv" hidden></canvas><p id="zumi" aria-hidden="true" hidden><i></i>保存しました</p></div>
-  <div class="fs"><h2 id="ttl">完成</h2><p id="msg" role="status" hidden></p><div id="kt"><div><button data-m="i">写真</button><button data-m="v" id="kd">動画（8秒）</button></div><div><button data-k="o">オリジナル</button><button data-k="p">投稿用</button><button data-k="s">ストーリー用</button></div><div id="ky"><button data-y="0">切り取る</button><button data-y="1">余白を付ける</button></div><p id="kv" class="note"></p></div><p class="note" id="fnote"><span id="nagaoshi" hidden>スマートフォンでは、写真の長押しでも保存できます。</span><span id="mihonn">「見本」の文字は、保存すると消えます。</span><span id="cnote" hidden></span></p><button id="hoa" class="u" hidden>ホーム画面に追加すると、次から1回で開けます</button>
+  <div class="fs"><h2 id="ttl">完成</h2><p id="msg" role="status" hidden></p><div id="kt"><div><button data-m="i">写真</button><button data-m="v" id="kd">動画で見る（8秒）</button></div><div><button data-k="o">オリジナル</button><button data-k="p">投稿用</button><button data-k="s">ストーリー用</button></div><div id="ky"><button data-y="0">切り取る</button><button data-y="1">余白を付ける</button></div><p id="kv" class="note"></p></div><p class="note" id="fnote"><span id="nagaoshi" hidden>スマートフォンでは、写真の長押しでも保存できます。</span><span id="mihonn">「見本」の文字は、保存すると消えます。</span><span id="cnote" hidden></span></p><button id="hoa" class="u" hidden>ホーム画面に追加すると、次から1回で開けます</button>
   <div class="two"><button id="next" class="u">別の写真</button><button class="go" id="save" hidden>保存する</button></div></div>
 </div>
 <div id="acc" class="men" hidden data-s="1"><p id="demo" hidden>見本の画面です。入力内容は送信されません。</p><div class="in">
@@ -172,7 +172,7 @@ const LOG=[],lg=(...a)=>{LOG.push(a.join(' ').slice(0,160));if(LOG.length>30)LOG
 if(/ Line\//i.test(navigator.userAgent)&&!/openExternalBrowser/.test(location.search))location.replace(location.pathname+'?openExternalBrowser=1');
 const $=i=>document.getElementById(i),cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
 let photo=null,PW=0,PH=0,S=[],sel=-1,shotURL='',busy=false;
-const dat={};ST.forEach(s=>{const im=new Image();if(!(SUMI&&s.c))im.src=s.d;dat[s.k]=im;if(SUMI&&s.c)return;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.n);b.dataset.k=s.k;const t=new Image();t.src=s.d;t.alt='';const nn=document.createElement('span');nn.textContent=s.n;b.append(t,nn);b.onclick=()=>{if(tasu){tasuM(false);waku=true;add(s);honS(s.k);return}if(S.length>1&&S[sel])return kae(s);choose(FN.findIndex(f=>f.k===s.k),true)};b.dataset.g=s.c||'s';$('cat').append(b)});
+const dat={};ST.forEach(s=>{const im=new Image();if(!(SUMI&&s.c))im.src=s.d;dat[s.k]=im;if(SUMI&&s.c)return;const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.n);b.dataset.k=s.k;const t=new Image();t.src=s.d;t.alt='';const nn=document.createElement('span');nn.textContent=s.n;b.append(t,nn);b.onclick=()=>{if(tasu){tasuM(false);waku=true;add(s);honS(s.k);return}if(S.length>1&&S[sel])return kae(s);erande(FN.findIndex(f=>f.k===s.k))};b.dataset.g=s.c||'s';$('cat').append(b)});
 const ST0={...dat};let ht;function hint(t,ms=3500){$('hint').textContent=t;$('hint').hidden=false;clearTimeout(ht);ht=setTimeout(()=>$('hint').hidden=true,ms)}
 function box(s){const w=s.w*PW,h=w/s.r;return[w,h]}
 // 人の形（不透明＝人）。null の間は墨絵が手前に見える
@@ -304,9 +304,15 @@ for(const[g,n]of SHU)if(ST.some(s=>!s.c&&shuK(s.k)===g)){const b=document.create
 function erabuS(g){shuO=g;FN=FNA.filter(f=>shuK(f.k)===g);pick=S.length===1?FN.findIndex(f=>f.k===S[0].k):-1;for(const b of $('shu').children)b.setAttribute('aria-pressed',b.dataset.s===g)}
 function narabe(){for(const b of $('cat').children)b.hidden=shuK(b.dataset.k)!==shuO||iroM(b.dataset.k)&&!b.dataset.k.endsWith(irO);for(const f of FN){$('cat').append($('cat').querySelector('[data-k="'+f.k+'"]'));if(cur)cur.m.add(f.k)}}
 // 一覧：合う順に並べ、押すとすぐ替わる
-function three(){if(!photo||!FN.length)return;narabe();choose(0,false);honS(...FN.slice(0,3).map(f=>f.k));hint(TE(),4000)}
+function three(){if(!photo||!FN.length)return;narabe();choose(0,false);honS(...FN.slice(0,3).map(f=>f.k));hint(TE(),4000);oshie()}
+// はじめての時だけ、2つ以上重ねられることを知らせる
+function oshie(){try{if(localStorage.getItem('sumie_ts'))return}catch{return}let n=0;clearInterval(oshie.t);oshie.t=setInterval(()=>{if(++n>20||!photo||S.length>1||tasu)return clearInterval(oshie.t);if(n<4||!S.length||fixing||!$('hint').hidden||!$('fin').hidden||TOJI())return;clearInterval(oshie.t);hint('「追加」で、2つ3つと重ねられます',5000);try{localStorage.setItem('sumie_ts','1')}catch{}},1200)}
+// 自分で動かした・大きさを変えたあとか（おすすめの置き方と見くらべる）
+function naoshita(){const o=S[0],f=o&&FNA.find(f=>f.k===o.k),q=f&&f.S[0];return !!o&&S.length===1&&(!q||['x','y','w','a','o'].some(i=>Math.abs((o[i]||0)-(q[i]||0))>1e-4)||!!o.f!==!!q.f)}
+// 絵を選び直す。直したあとなら、大きさ・場所・向きをそのまま引きつぐ。同じ絵をもう一度押すと、おすすめの置き方に戻る
+function erande(i){const f=FN[i];if(!f)return;if(!naoshita())return choose(i,true);if(f.k===S[0].k){choose(i,true);hint('おすすめの置き方に戻しました');return}pick=i;tapped=true;sel=0;lg('案',f.n);cur?.o.add(f.n);kae(stOf(f.k));const c=$('cat'),b=c.querySelector('[data-k="'+f.k+'"]');if(PCW.matches)b.scrollIntoView({block:'nearest'});else c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
 // 2つ以上ある時は、選んでいる1つだけを替える
-function kae(s){const o=S[sel];kioku();const h=o.w*PW/o.r;if(nama(o.k)!==nama(s.k))o.o=nama(s.k)?1:.85;o.k=s.k;o.n=s.n;o.r=s.r;o.w=h*s.r/PW;waku=true;ui();honS(s.k)}
+function kae(s){const o=S[sel];kioku();const W=o.w*PW;if(nama(o.k)!==nama(s.k))o.o=nama(s.k)?1:.85;o.w=W*Math.sqrt(s.r/o.r)/PW;o.k=s.k;o.n=s.n;o.r=s.r;waku=true;ui();honS(s.k)}
 function choose(i,t){const f=FN[i];if(!f)return;if(t)honS(f.k);if(t){kioku();lg('案',f.n);cur?.o.add(f.n)}pick=i;tapped=t;S=f.S.map(s=>({...s}));sel=S.length-1;waku=false;clearTimeout(ht);$('hint').hidden=true;
   const c=$('cat'),b=c.querySelector('[data-k="'+f.k+'"]');ui();
   requestAnimationFrame(()=>{const o={behavior:t?'smooth':'auto'};if(PCW.matches){if(b.offsetTop<c.scrollTop)c.scrollTo({top:b.offsetTop-8,...o});else if(b.offsetTop+b.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTo({top:b.offsetTop+b.offsetHeight-c.clientHeight+8,...o})}else c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,...o})})}
@@ -728,7 +734,7 @@ addEventListener('drop',e=>{e.preventDefault();$('app').classList.remove('drop')
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('home').hidden)$('home').hidden=true;else if(!$('rep').hidden)$('rep').hidden=true;else if(!$('menu').hidden)$('menu').hidden=true;else if(!TOJI()){if(fixing)mode(false);else{setEasy();ui()}}return}
   if(TOJI()||!photo||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=='file')return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(fixing?'undo':'ud').click();return}if(fixing)return;
-  if(d&&!e.shiftKey&&FN.length&&S.length<2){e.preventDefault();choose(pick<0?0:(pick+d[0]+d[1]*(PCW.matches?4:1)+FN.length)%FN.length,true)}
+  if(d&&!e.shiftKey&&FN.length&&S.length<2){e.preventDefault();erande(pick<0?0:(pick+d[0]+d[1]*(PCW.matches?4:1)+FN.length)%FN.length)}
   else if(S[sel]){const s=S[sel];if(d){e.preventDefault();if(!e.repeat)kioku();waku=true;const n=.006;s.x+=d[0]*n;s.y+=d[1]*n*PW/PH;draw()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();$('del').click()}}});
 meUI();
 // スマホの編集画面：写真を大きく見せるため、押す所を上と写真の上へ移す（パソコンは元の場所）
@@ -737,7 +743,7 @@ const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],[
 const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
 $('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261224130136';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261225063525';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();let kie=0;/* Google の窓から戻った直後は開き直さない（ログインの結果が消えるため） */
 const modori=()=>{if(kie&&!$('acc').hidden&&Date.now()-kie<6e5)return;atarashii()};addEventListener('pageshow',e=>{if(e.persisted)modori()});document.addEventListener('visibilitychange',()=>{if(document.hidden)kie=Date.now();else modori()});
 // ホーム画面に追加
