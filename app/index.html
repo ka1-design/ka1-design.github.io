@@ -198,7 +198,7 @@ function paint(c,W,frame,hi){const k=W/PW,H=Math.round(PH*k),F=frame&&!hi;let R=
   const D=one.getContext('2d'),L=lay.getContext('2d'),kasa=S.some((s,i)=>!s.c&&S.some((t,j)=>j<i&&!t.c&&Math.hypot((s.x-t.x)*PW,(s.y-t.y)*PH)<rad(s)+rad(t)));
   for(const l of kasa?[one,lay]:[one])if(l.width!==W||l.height!==H){l.width=W;l.height=H}
   const set=s=>{D.setTransform(1,0,0,1,0,0);D.globalAlpha=1;D.globalCompositeOperation='source-over';D.clearRect(...R);D.setTransform(k,0,0,k,0,0);D.translate(s.x*PW,s.y*PH);D.rotate(s.a);D.scale(s.f?-1:1,1);D.imageSmoothingEnabled=true;D.imageSmoothingQuality='high'},
-    cut=s=>{const m=!s.t&&M||U;D.setTransform(1,0,0,1,0,0);if(m){D.globalCompositeOperation='destination-out';D.drawImage(m,0,0,W,H)}};
+    cut=s=>{const m=s.t?null:M,e=keshi5(s);if(e){const[w,h]=box(s);D.globalCompositeOperation='destination-out';D.drawImage(e,-w/2,-h/2,w,h)}D.setTransform(1,0,0,1,0,0);if(m){D.globalCompositeOperation='destination-out';D.drawImage(m,0,0,W,H)}};
   if(kasa){L.setTransform(1,0,0,1,0,0);L.globalAlpha=1;L.globalCompositeOperation='source-over';L.clearRect(0,0,W,H)}
   const T=kasa?L:c;
   S.forEach((s,i)=>{const[w,h]=box(s);R=waku5(s);if(R[2]<1||R[3]<1)return;D.save();D.setTransform(1,0,0,1,0,0);D.beginPath();D.rect(...R);D.clip();
@@ -325,7 +325,7 @@ function naoshita(){const o=S[0],f=o&&FNA.find(f=>f.k===o.k),q=f&&f.S[0];return 
 // 絵を選び直す。直したあとなら、大きさ・場所・向きをそのまま引きつぐ。同じ絵をもう一度押すと、おすすめの置き方に戻る
 function erande(i){const f=FN[i];if(!f)return;if(!naoshita())return choose(i,true);if(f.k===S[0].k){choose(i,true);hint('おすすめの置き方に戻しました');return}pick=i;tapped=true;sel=0;lg('案',f.n);cur?.o.add(f.n);kae(stOf(f.k));const c=$('cat'),b=c.querySelector('[data-k="'+f.k+'"]');if(PCW.matches)b.scrollIntoView({block:'nearest'});else c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,behavior:'smooth'})}
 // 2つ以上ある時は、選んでいる1つだけを替える
-function kae(s){const o=S[sel];kioku();const W=o.w*PW;if(nama(o.k)!==nama(s.k))o.o=nama(s.k)?1:.85;o.w=W*Math.sqrt(s.r/o.r)/PW;o.k=s.k;o.n=s.n;o.r=s.r;waku=true;ui();honS(s.k)}
+function kae(s){const o=S[sel];kioku();const W=o.w*PW;if(nama(o.k)!==nama(s.k))o.o=nama(s.k)?1:.85;o.w=W*Math.sqrt(s.r/o.r)/PW;o.k=s.k;o.n=s.n;o.r=s.r;delete o.e;waku=true;ui();honS(s.k)}
 function choose(i,t){const f=FN[i];if(!f)return;if(t)honS(f.k);if(t){kioku();lg('案',f.n);cur?.o.add(f.n)}pick=i;tapped=t;S=f.S.map(s=>({...s}));sel=S.length-1;waku=false;clearTimeout(ht);$('hint').hidden=true;
   const c=$('cat'),b=c.querySelector('[data-k="'+f.k+'"]');ui();
   requestAnimationFrame(()=>{const o={behavior:t?'smooth':'auto'};if(PCW.matches){if(b.offsetTop<c.scrollTop)c.scrollTo({top:b.offsetTop-8,...o});else if(b.offsetTop+b.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTo({top:b.offsetTop+b.offsetHeight-c.clientHeight+8,...o})}else c.scrollTo({left:b.offsetLeft-(c.clientWidth-b.offsetWidth)/2,...o})})}
@@ -402,11 +402,18 @@ const honS=(...k)=>hon(k).catch(e=>{lg('エラー 絵',e&&e.message);hint(e&&e.m
 const stamps=o=>[{k:o.k,n:ST.find(s=>s.k===o.k).n,r:ST.find(s=>s.k===o.k).r,x:o.x,y:o.y,w:o.w,a:o.a,o:nama(o.k)?1:.85,f:o.f}];
 // はみ出しを直す
 let hist=[],line=false,last=null;
-function snap(){if(!M)return;hist.push([M,U].map(m=>m.getContext('2d').getImageData(0,0,m.width,m.height)));if(hist.length>6)hist.shift();$('undo').disabled=false;line=true}
-function undo(){const h=hist.pop();if(h)[M,U].forEach((m,i)=>m.getContext('2d').putImageData(h[i],0,0));$('undo').disabled=!hist.length;draw()}
-function stroke(a,b,first){if(first)last=b;if(!M)return;for(const m of[M,U]){const q=m.getContext('2d'),k=m.width/PW;q.globalCompositeOperation=document.querySelector('input[name=br]:checked').value==='hide'?'source-over':'destination-out';q.lineCap='round';q.strokeStyle='#000';q.lineWidth=Math.max(1.5,$('bs').value*M.width/cv.clientWidth);q.beginPath();q.moveTo(a.x*k,a.y*k);q.lineTo(b.x*k+.01,b.y*k);q.stroke();q.globalCompositeOperation='source-over'}draw()}
+const KESU=new WeakMap();function keshi5(s){const e=s.e;if(!e||!e.length)return null;let k=KESU.get(e);if(!k){const c=document.createElement('canvas'),z=1000/Math.max(1,1/s.r);c.width=Math.max(1,Math.round(z));c.height=Math.max(1,Math.round(z/s.r));k={c,i:0,j:2};KESU.set(e,k)}
+  const q=k.c.getContext('2d'),W=k.c.width,H=k.c.height;q.lineCap=q.lineJoin='round';for(;k.i<e.length;k.i++,k.j=2){const t=e[k.i];q.globalCompositeOperation=t[0]?'source-over':'destination-out';q.lineWidth=t[1]*W;const n=t.length;if(k.j<n){q.beginPath();const a=Math.max(2,k.j-2);q.moveTo(t[a]*W+W/2,t[a+1]*W+H/2);if(n-a===2)q.lineTo(t[a]*W+W/2+.01,t[a+1]*W+H/2);for(let j=a+2;j<n;j+=2)q.lineTo(t[j]*W+W/2,t[j+1]*W+H/2);q.stroke();k.j=n}if(k.i===e.length-1)break}return k.c}
+let fixK=false,suru=1;const MAR=v=>Math.round(v*1e4)/1e4;
+function snap(){if(!M)return;suru=document.querySelector('input[name=br]:checked').value==='hide'?1:0;if(!fixK){fixK=true;kioku()}hist.push([JSON.stringify(S),suru?null:M.getContext('2d').getImageData(0,0,M.width,M.height)]);if(hist.length>6)hist.shift();$('undo').disabled=false;line=true}
+function undo(){const h=hist.pop();if(h){S=JSON.parse(h[0]);if(h[1])M.getContext('2d').putImageData(h[1],0,0)}$('undo').disabled=!hist.length;draw()}
+function stroke(a,b,first){if(first)last=b;if(!M)return;const lw=Math.max(1.5,$('bs').value*PW/cv.clientWidth);
+  for(const o of S){const w=o.w*PW,C=Math.cos(o.a),N=Math.sin(o.a),L=p=>{const x=p.x-o.x*PW,y=p.y-o.y*PH;return[MAR((x*C+y*N)*(o.f?-1:1)/w),MAR((y*C-x*N)/w)]};if(first){o.e=[...(o.e||[]),[suru,MAR(lw/w),...L(a)]]}else if(o.e&&o.e.length)o.e[o.e.length-1].push(...L(b))}
+  if(!suru){const q=M.getContext('2d'),k=M.width/PW;q.globalCompositeOperation='destination-out';q.lineCap='round';q.lineWidth=lw*k;q.beginPath();q.moveTo(a.x*k,a.y*k);q.lineTo(b.x*k+.01,b.y*k);q.stroke();q.globalCompositeOperation='source-over'}draw()}
 $('undo').onclick=undo;
-function mode(on){saku(false);fixing=on;P.clear();g=null;line=false;view={z:1,x:0,y:0};$('fix').hidden=!on;$('app').classList.toggle('fx',on);for(const i of['tools','cat','go'])$(i).hidden=on;$('chg').hidden=on||!photo;fit();ui();if(on)hint(PCW.matches?'消したい所をドラッグでなぞる。ホイールで拡大':'なぞって消す。2本指で拡大',5000)}
+// 使わなかった線（絵にかからない線）は、終わる時に捨てる
+function keshiO(){for(const o of S)if(o.e){const h=.5/o.r;o.e=o.e.filter(t=>{const d=t[1]/2+.02;let x0=9,x1=-9,y0=9,y1=-9;for(let j=2;j<t.length;j+=2){x0=Math.min(x0,t[j]);x1=Math.max(x1,t[j]);y0=Math.min(y0,t[j+1]);y1=Math.max(y1,t[j+1])}return x1>-.5-d&&x0<.5+d&&y1>-h-d&&y0<h+d});if(!o.e.some(t=>t[0]))delete o.e}if(fixK&&KI[KI.length-1]===JSON.stringify(S)){KI.pop();$('ud').disabled=!KI.length}fixK=false}
+function mode(on){if(!on&&fixing){keshiO();hist=[];$('undo').disabled=true}saku(false);fixing=on;P.clear();g=null;line=false;view={z:1,x:0,y:0};$('fix').hidden=!on;$('app').classList.toggle('fx',on);for(const i of['tools','cat','go'])$(i).hidden=on;$('chg').hidden=on||!photo;fit();ui();if(on)hint(PCW.matches?'消したい所をドラッグでなぞる。ホイールで拡大':'なぞって消す。2本指で拡大',5000)}
 $('tofix').onclick=()=>mode(true);$('fixed').onclick=()=>mode(false);
 // アカウント：受付（KA1 の Apps Script）が空の間は見本として動き、どこにも送らない
 const KAIIN='https://script.google.com/macros/s/AKfycbxsVEZ-CDzxUdQx9tf_-Nv9yNY3tFf3kMmTtJ-GWcpZtMDHoX2Z1U5gqCz6qcBLMebm1A/exec',GID='873568934551-5an6va2md4kmssr3lnbsn75p65jhqtup.apps.googleusercontent.com',DEMO=!KAIIN;let yurushi=false,hid='',mihonURL='',tk='',ticketV='',mailV='',me=null,accDone=null;try{tk=DEMO?'':localStorage.getItem('sumie_t')||'';/* ホーム画面に追加した先へ、ログインを引き継ぐ */const hk=/(?:^|; )sumie_h=([^;]+)/.exec(document.cookie);if(hk&&!tk){tk=decodeURIComponent(hk[1]);localStorage.setItem('sumie_t',tk);document.cookie='sumie_h=;max-age=0;path='+location.pathname.replace(/[^/]*$/,'')}}catch{}
@@ -766,7 +773,7 @@ const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],[
 const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
 $('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261225100354';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261225101211';let mita=0;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 atarashii();let kie=0;/* Google の窓から戻った直後は開き直さない（ログインの結果が消えるため） */
 const modori=()=>{if(kie&&!$('acc').hidden&&Date.now()-kie<6e5)return;atarashii()};addEventListener('pageshow',e=>{if(e.persisted)modori()});document.addEventListener('visibilitychange',()=>{if(document.hidden)kie=Date.now();else modori()});
 // ホーム画面に追加
