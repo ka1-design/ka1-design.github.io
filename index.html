@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="写真スタジオ・フォトグラファー専門のロゴ制作 KA1（ケーエーワン）のお申し込みページ">
-<meta property="og:title" content="KA1 — お申し込み"><meta property="og:description" content="写真屋さんのロゴは、写真の上で、決まる。">
+<meta property="og:title" content="KA1 — お申し込み"><meta property="og:description" content="写真館のロゴを、動かす。画面でも、お店の壁でも。">
 <title>KA1 — お申し込み</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
@@ -121,6 +121,47 @@ dl.law dt{color:var(--sub)}
 footer{position:relative;padding:70px 26px 40px;border-top:1px solid var(--line);margin-top:90px;display:grid;grid-template-columns:1fr auto;align-items:end}
 footer .logo{width:64px;color:var(--ink)}
 footer .r{text-align:right}
+
+/* ---------- 2026-12-26 直し：読みやすさ・相談・お客さまのロゴ ---------- */
+:root{--sub:#5b5751}
+body{font-weight:400}
+.mono,.works figcaption span,.flow li span,.plan .en,.plan .pr small,.field label.t i,.field label.t b,.tiny{font-size:13px}
+.note,.help,.err,.works em,.flow li small,.plan .ds,details .body,.terms,.agree,.conf .row,.total,.done p{font-size:14px;letter-spacing:.04em}
+.flow li,.mani p,.field label.t,summary{font-size:15px;letter-spacing:.06em}
+.mani p{line-height:2.1}
+.flow li span,.flow li small{color:#b9b3aa}
+.plan .ds,details .body,.terms,.done p{color:#3f3b36}
+.chip span{font-size:14px;padding:9px 16px}
+.btn{font-size:15px;letter-spacing:.16em}
+.hero .b1{opacity:.4}
+.hero .center{top:33%}
+.hero .lead{left:22px;right:22px;bottom:62px;font-size:16px;letter-spacing:.04em;line-height:1.7}
+.hero .lead h1{font-size:clamp(27px,7.6vw,40px);font-weight:500;line-height:1.45;letter-spacing:.04em;margin-bottom:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding:16px 20px;background:var(--ink);color:#fff;text-decoration:none;font-size:16px;font-weight:500;letter-spacing:.06em;line-height:1.6}
+.line::after{content:"→";font-family:Jost;font-weight:200;font-size:22px}
+.line small{display:block;font-size:14px;font-weight:400;letter-spacing:.02em}
+.k{word-break:keep-all;overflow-wrap:anywhere}
+.line.o{background:none;color:var(--ink);border:1px solid var(--ink)}
+.line:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.real{position:relative;z-index:41;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 26px;padding:0 26px 6px;margin:0 -26px;scrollbar-width:none}
+.real::-webkit-scrollbar{display:none}
+.real figure{flex:0 0 82%;scroll-snap-align:start}
+.real .m{aspect-ratio:4/5;overflow:hidden;position:relative;background:#f2eae6}
+.real video,.real img{width:100%;height:100%;object-fit:cover;display:block}
+.real img{object-position:46% 40%}
+.real svg{position:absolute;left:50%;top:9%;height:74%;transform:translateX(-50%);fill:#5b4636;overflow:visible}
+.real svg g{animation:fall 7s calc(var(--i)*.09s) both infinite}
+@keyframes fall{0%{opacity:0;translate:0 -160px}9%,86%{opacity:1;translate:0 0}95%,100%{opacity:0;translate:0 0}}
+.real figcaption{font-size:15px;margin-top:10px;line-height:1.6}
+.real figcaption small{display:block;font-size:14px;color:var(--sub)}
+.why{list-style:none}.why li{padding:18px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.8}
+.why b{display:block;font-size:19px;font-weight:500;letter-spacing:.04em}
+.nums .x::after{height:2px}
+.ng{border:1px solid var(--err);background:#FBF3F1;padding:18px 20px;margin:0 0 14px;font-size:15px;line-height:1.9}
+.ng b{display:block;font-weight:500;font-size:17px;color:var(--err)}
+.done{height:auto;min-height:0;padding:0 0 20px}.done .ln{top:150px}.done .w{position:relative;top:auto;padding-top:130px;padding-bottom:120px}.done p{position:static;line-height:2;font-size:15px}
+@media(prefers-reduced-motion:reduce){.hero .b,.real svg g{animation:none}}
+@media(min-width:700px){.hero .line{max-width:420px}.real{overflow:visible;margin:0 -120px;padding:0}.real figure{flex:1 1 0}.real+.note{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><g id="ka1"><path d="M130.8,200 L145.1,200 L145.1,168 L159.2,152.9 L192.3,200 L209.2,200 L169.2,143.3 L208.9,100 L190.6,100 L161.8,131.6 C155.5,138.5 150.1,145 144.8,152.2 L145.1,132.9 L145.1,100 L130.8,100 Z" fill="currentColor"/><path d="M242.5,200 L257.9,200 L267.1,173 L307.2,173 L316.7,200 L332,200 L295.5,100 L278.4,100 Z M271.3,160.9 L277.4,142.9 C279.8,135.8 282.9,125.8 286.9,111.3 C290.9,125.6 293.9,135.4 296.5,142.9 L302.9,160.9 Z" fill="currentColor"/><circle cx="415.3" cy="150" r="50" fill="none" stroke="currentColor" stroke-width="7.9"/><path d="M418.5,125 L410.7,125 L399.8,133 L399.8,139.9 L411.9,130.9 L412.2,130.9 L412.2,175 L418.5,175 Z" fill="currentColor"/></g></defs></svg>
 <header class="hero">
@@ -128,10 +169,31 @@ footer .r{text-align:right}
 <div class="t tl mono">(LOGO DESIGN<br>FOR PHOTOGRAPHERS)</div>
 <div class="t tr mono">no.001<br>apply / 2026</div>
 <div class="t center"><svg class="logo" viewBox="124 94 348 112" aria-label="KA1"><use href="#ka1"/></svg><span class="mono sp">APPLICATION</span></div>
-<div class="t lead">写真屋さんのロゴは、<br>写真の上で、決まる。</div>
+<div class="t lead"><h1>写真館のロゴを、<br>動かす。</h1><span class="k">画面でも、<wbr>お店の<wbr>壁でも。</span><a class="line" href="https://line.me/R/ti/p/%40616tjtlf"><span>LINEで相談する<small>聞くだけでも大丈夫です</small></span></a></div>
 <div class="t bl mono">scroll ↓ &nbsp;3–5 min</div>
 <div class="t br">-.- .- .----</div>
 </header>
+<div class="wrap">
+<section class="sec" id="real">
+<div class="head"><span class="n">00</span><h2>お客さまのロゴ</h2><span class="mono">[ clients ]</span></div>
+<div class="real">
+<figure><div class="m"><video src="img/emimi.mp4" poster="img/emimi.jpg" muted loop playsinline preload="none" aria-label="えみみカメラのロゴが組み上がる動画"></video></div><figcaption>えみみカメラ<small>ニューボーンフォト</small></figcaption></figure>
+<figure><div class="m"><video src="img/union.mp4" poster="img/union.jpg" muted loop playsinline preload="none" aria-label="UNION photo studioのロゴが動く動画"></video></div><figcaption>UNION photo studio<small>フォトスタジオ</small></figcaption></figure>
+<figure><div class="m"><img src="img/hana.jpg" alt="花にかこまれて眠る赤ちゃんの写真" loading="lazy"><svg viewBox="-969.42 -97.92 1247.34 1419.84" role="img" aria-label="HANANONE PHOTOGRAPHYのロゴ"><g style="--i:0"><path transform="translate(-113.850 187.500) scale(0.300000 -0.300000)" d="M562 542Q562 571 556.5 586.0Q551 601 532.5 607.0Q514 613 476 613Q473 613 473.0 619.0Q473 625 476 625Q500 625 531.5 623.5Q563 622 602 622Q636 622 668.5 623.5Q701 625 725 625Q728 625 728.0 619.0Q728 613 725 613Q690 613 671.5 607.5Q653 602 647.0 587.5Q641 573 641 544V81Q641 52 647.0 37.0Q653 22 671.5 17.0Q690 12 725 12Q728 12 728.0 6.0Q728 0 725 0Q701 0 668.5 1.0Q636 2 602 2Q563 2 531.5 1.0Q500 0 476 0Q473 0 473.0 6.0Q473 12 476 12Q514 12 532.5 17.0Q551 22 556.5 37.0Q562 52 562 81ZM155 314V337H597V314ZM118 81V544Q118 573 112.0 587.5Q106 602 88.0 607.5Q70 613 35 613Q32 613 32.0 619.0Q32 625 35 625Q60 625 91.0 623.5Q122 622 156 622Q196 622 227.5 623.5Q259 625 284 625Q286 625 286.0 619.0Q286 613 284 613Q247 613 228.5 607.0Q210 601 203.5 586.0Q197 571 197 542V81Q197 52 203.0 37.0Q209 22 228.0 17.0Q247 12 284 12Q286 12 286.0 6.0Q286 0 284 0Q258 0 227.0 1.0Q196 2 156 2Q122 2 90.0 1.0Q58 0 33 0Q31 0 31.0 6.0Q31 12 33 12Q69 12 87.5 17.0Q106 22 112.0 37.0Q118 52 118 81Z"/></g><g style="--i:1"><path transform="translate(-105.600 533.000) scale(0.300000 -0.300000)" d="M187 261 199 283H471L478 261ZM704 12Q709 12 709.0 6.0Q709 0 704 0Q675 0 644.5 2.0Q614 4 585 4Q553 4 529.5 2.0Q506 0 477 0Q473 0 473.0 6.0Q473 12 477 12Q526 12 537.0 27.5Q548 43 526 89L311 536L343 584L148 132Q122 71 145.0 41.5Q168 12 231 12Q236 12 236.0 6.0Q236 0 231 0Q201 0 176.0 2.0Q151 4 113 4Q76 4 53.5 2.0Q31 0 -1 0Q-5 0 -5.0 6.0Q-5 12 -1 12Q26 12 46.0 22.5Q66 33 84.5 61.0Q103 89 125 141L338 632Q339 635 345.0 635.5Q351 636 352 632L592 137Q616 88 633.5 60.5Q651 33 668.0 22.5Q685 12 704 12Z"/></g><g style="--i:2"><path transform="translate(-111.750 878.500) scale(0.300000 -0.300000)" d="M122 114V602L148 600V114Q148 62 167.0 37.0Q186 12 227 12Q229 12 229.0 6.0Q229 0 227 0Q206 0 184.5 1.0Q163 2 136 2Q110 2 85.0 1.0Q60 0 38 0Q36 0 36.0 6.0Q36 12 38 12Q82 12 102.0 37.0Q122 62 122 114ZM628 -13Q628 -15 623.5 -15.5Q619 -16 617 -15L146 543Q111 584 85.5 598.5Q60 613 35 613Q33 613 33.0 619.0Q33 625 35 625Q54 625 73.0 624.0Q92 623 108 623Q132 623 152.0 624.0Q172 625 182 625Q195 625 201.0 613.5Q207 602 230 573L620 103ZM628 510V-13L603 18V510Q603 562 584.5 587.5Q566 613 525 613Q523 613 523.0 619.0Q523 625 525 625Q546 625 568.0 623.5Q590 622 616 622Q641 622 665.0 623.5Q689 625 710 625Q712 625 712.0 619.0Q712 613 710 613Q668 613 648.0 587.5Q628 562 628 510Z"/></g><g style="--i:3"><path transform="translate(-105.600 1224.000) scale(0.300000 -0.300000)" d="M187 261 199 283H471L478 261ZM704 12Q709 12 709.0 6.0Q709 0 704 0Q675 0 644.5 2.0Q614 4 585 4Q553 4 529.5 2.0Q506 0 477 0Q473 0 473.0 6.0Q473 12 477 12Q526 12 537.0 27.5Q548 43 526 89L311 536L343 584L148 132Q122 71 145.0 41.5Q168 12 231 12Q236 12 236.0 6.0Q236 0 231 0Q201 0 176.0 2.0Q151 4 113 4Q76 4 53.5 2.0Q31 0 -1 0Q-5 0 -5.0 6.0Q-5 12 -1 12Q26 12 46.0 22.5Q66 33 84.5 61.0Q103 89 125 141L338 632Q339 635 345.0 635.5Q351 636 352 632L592 137Q616 88 633.5 60.5Q651 33 668.0 22.5Q685 12 704 12Z"/></g><g style="--i:4"><path transform="translate(-584.250 187.500) scale(0.300000 -0.300000)" d="M122 114V602L148 600V114Q148 62 167.0 37.0Q186 12 227 12Q229 12 229.0 6.0Q229 0 227 0Q206 0 184.5 1.0Q163 2 136 2Q110 2 85.0 1.0Q60 0 38 0Q36 0 36.0 6.0Q36 12 38 12Q82 12 102.0 37.0Q122 62 122 114ZM628 -13Q628 -15 623.5 -15.5Q619 -16 617 -15L146 543Q111 584 85.5 598.5Q60 613 35 613Q33 613 33.0 619.0Q33 625 35 625Q54 625 73.0 624.0Q92 623 108 623Q132 623 152.0 624.0Q172 625 182 625Q195 625 201.0 613.5Q207 602 230 573L620 103ZM628 510V-13L603 18V510Q603 562 584.5 587.5Q566 613 525 613Q523 613 523.0 619.0Q523 625 525 625Q546 625 568.0 623.5Q590 622 616 622Q641 622 665.0 623.5Q689 625 710 625Q712 625 712.0 619.0Q712 613 710 613Q668 613 648.0 587.5Q628 562 628 510Z"/></g><g style="--i:5"><path transform="translate(-587.400 533.000) scale(0.300000 -0.300000)" d="M366 -12Q294 -12 235.5 13.5Q177 39 135.5 84.0Q94 129 71.5 187.5Q49 246 49 312Q49 393 80.5 454.0Q112 515 164.0 555.5Q216 596 278.0 616.0Q340 636 401 636Q475 636 533.5 609.5Q592 583 633.0 538.0Q674 493 695.5 436.0Q717 379 717 319Q717 249 689.0 189.0Q661 129 612.5 84.0Q564 39 500.5 13.5Q437 -12 366 -12ZM401 10Q464 10 515.5 42.5Q567 75 596.5 137.5Q626 200 626 291Q626 384 593.5 456.5Q561 529 501.5 570.5Q442 612 360 612Q255 612 197.5 541.0Q140 470 140 347Q140 276 158.5 214.5Q177 153 212.0 107.0Q247 61 295.0 35.5Q343 10 401 10Z"/></g><g style="--i:6"><path transform="translate(-584.250 878.500) scale(0.300000 -0.300000)" d="M122 114V602L148 600V114Q148 62 167.0 37.0Q186 12 227 12Q229 12 229.0 6.0Q229 0 227 0Q206 0 184.5 1.0Q163 2 136 2Q110 2 85.0 1.0Q60 0 38 0Q36 0 36.0 6.0Q36 12 38 12Q82 12 102.0 37.0Q122 62 122 114ZM628 -13Q628 -15 623.5 -15.5Q619 -16 617 -15L146 543Q111 584 85.5 598.5Q60 613 35 613Q33 613 33.0 619.0Q33 625 35 625Q54 625 73.0 624.0Q92 623 108 623Q132 623 152.0 624.0Q172 625 182 625Q195 625 201.0 613.5Q207 602 230 573L620 103ZM628 510V-13L603 18V510Q603 562 584.5 587.5Q566 613 525 613Q523 613 523.0 619.0Q523 625 525 625Q546 625 568.0 623.5Q590 622 616 622Q641 622 665.0 623.5Q689 625 710 625Q712 625 712.0 619.0Q712 613 710 613Q668 613 648.0 587.5Q628 562 628 510Z"/></g><g style="--i:7"><path transform="translate(-552.600 1224.000) scale(0.300000 -0.300000)" d="M469 0H43Q40 0 40.0 6.0Q40 12 43 12Q77 12 94.5 17.0Q112 22 118.0 37.0Q124 52 124 81V544Q124 573 118.0 587.5Q112 602 94.5 607.5Q77 613 43 613Q40 613 40.0 619.0Q40 625 43 625H451Q461 625 461 616L463 490Q463 487 457.5 486.5Q452 486 451 489Q444 544 412.0 572.5Q380 601 328 601H277Q247 601 231.0 596.0Q215 591 209.0 577.5Q203 564 203 540V85Q203 61 208.5 47.5Q214 34 229.0 28.5Q244 23 271 23H337Q394 23 431.0 56.5Q468 90 482 152Q482 155 488.0 154.0Q494 153 494 150Q490 123 487.0 85.0Q484 47 484 15Q484 0 469 0ZM413 230Q413 273 388.5 293.5Q364 314 310 314H165V337H313Q364 337 388.0 354.5Q412 372 412 409Q412 411 417.5 411.0Q423 411 423 409Q423 378 422.5 361.0Q422 344 422 325Q422 302 423.5 279.0Q425 256 425 230Q425 228 419.0 228.0Q413 228 413 230Z"/></g><g style="--i:8"><path transform="translate(-841.935 56.520) scale(0.090000 -0.090000)" d="M200 85Q200 55 207.5 39.5Q215 24 239.0 18.0Q263 12 311 12Q314 12 314.0 6.0Q314 0 311 0Q279 0 241.5 1.0Q204 2 160 2Q127 2 95.5 1.0Q64 0 39 0Q37 0 37.0 6.0Q37 12 39 12Q74 12 91.5 17.0Q109 22 114.5 37.0Q120 52 120 81V544Q120 573 114.5 587.5Q109 602 91.5 607.5Q74 613 39 613Q37 613 37.0 619.0Q37 625 39 625Q64 625 95.0 623.5Q126 622 159 622Q185 622 222.5 625.0Q260 628 298 628Q356 628 402.5 611.0Q449 594 477.0 558.0Q505 522 506 464Q506 412 487.0 374.0Q468 336 435.5 311.0Q403 286 363.5 274.0Q324 262 286 262Q274 262 261.5 263.0Q249 264 238 267Q234 268 235.5 274.5Q237 281 240 280Q249 278 258.5 277.0Q268 276 275 276Q313 276 345.0 294.0Q377 312 397.0 349.5Q417 387 417 443Q417 497 398.5 534.0Q380 571 347.0 591.0Q314 611 271 611Q243 611 227.5 607.0Q212 603 206.0 588.0Q200 573 200 542Z"/></g><g style="--i:9"><path transform="translate(-851.655 173.268) scale(0.090000 -0.090000)" d="M562 542Q562 571 556.5 586.0Q551 601 532.5 607.0Q514 613 476 613Q473 613 473.0 619.0Q473 625 476 625Q500 625 531.5 623.5Q563 622 602 622Q636 622 668.5 623.5Q701 625 725 625Q728 625 728.0 619.0Q728 613 725 613Q690 613 671.5 607.5Q653 602 647.0 587.5Q641 573 641 544V81Q641 52 647.0 37.0Q653 22 671.5 17.0Q690 12 725 12Q728 12 728.0 6.0Q728 0 725 0Q701 0 668.5 1.0Q636 2 602 2Q563 2 531.5 1.0Q500 0 476 0Q473 0 473.0 6.0Q473 12 476 12Q514 12 532.5 17.0Q551 22 556.5 37.0Q562 52 562 81ZM155 314V337H597V314ZM118 81V544Q118 573 112.0 587.5Q106 602 88.0 607.5Q70 613 35 613Q32 613 32.0 619.0Q32 625 35 625Q60 625 91.0 623.5Q122 622 156 622Q196 622 227.5 623.5Q259 625 284 625Q286 625 286.0 619.0Q286 613 284 613Q247 613 228.5 607.0Q210 601 203.5 586.0Q197 571 197 542V81Q197 52 203.0 37.0Q209 22 228.0 17.0Q247 12 284 12Q286 12 286.0 6.0Q286 0 284 0Q258 0 227.0 1.0Q196 2 156 2Q122 2 90.0 1.0Q58 0 33 0Q31 0 31.0 6.0Q31 12 33 12Q69 12 87.5 17.0Q106 22 112.0 37.0Q118 52 118 81Z"/></g><g style="--i:10"><path transform="translate(-851.970 290.016) scale(0.090000 -0.090000)" d="M366 -12Q294 -12 235.5 13.5Q177 39 135.5 84.0Q94 129 71.5 187.5Q49 246 49 312Q49 393 80.5 454.0Q112 515 164.0 555.5Q216 596 278.0 616.0Q340 636 401 636Q475 636 533.5 609.5Q592 583 633.0 538.0Q674 493 695.5 436.0Q717 379 717 319Q717 249 689.0 189.0Q661 129 612.5 84.0Q564 39 500.5 13.5Q437 -12 366 -12ZM401 10Q464 10 515.5 42.5Q567 75 596.5 137.5Q626 200 626 291Q626 384 593.5 456.5Q561 529 501.5 570.5Q442 612 360 612Q255 612 197.5 541.0Q140 470 140 347Q140 276 158.5 214.5Q177 153 212.0 107.0Q247 61 295.0 35.5Q343 10 401 10Z"/></g><g style="--i:11"><path transform="translate(-846.255 406.764) scale(0.090000 -0.090000)" d="M199 605Q137 605 102.0 570.5Q67 536 50 460Q49 458 43.5 458.0Q38 458 38 461Q40 474 42.5 498.0Q45 522 47.0 550.0Q49 578 50.5 604.0Q52 630 52 647Q52 652 58.0 652.0Q64 652 64 647Q64 637 74.0 632.5Q84 628 97.0 626.5Q110 625 119 625Q205 622 320 622Q390 622 432.0 623.5Q474 625 513 625Q547 625 565.5 629.5Q584 634 589 650Q590 654 595.5 654.0Q601 654 601 650Q599 635 597.5 608.0Q596 581 594.5 552.0Q593 523 592.0 498.0Q591 473 591 461Q591 458 585.5 458.0Q580 458 580 461Q573 539 540.0 572.0Q507 605 442 605Q407 605 389.5 600.5Q372 596 366.5 583.0Q361 570 361 542V81Q361 52 367.5 37.0Q374 22 393.5 17.0Q413 12 454 12Q456 12 456.0 6.0Q456 0 454 0Q427 0 393.5 1.0Q360 2 320 2Q282 2 248.5 1.0Q215 0 187 0Q184 0 184.0 6.0Q184 12 187 12Q226 12 246.5 17.0Q267 22 274.0 37.0Q281 52 281 81V544Q281 571 275.0 584.5Q269 598 251.0 601.5Q233 605 199 605Z"/></g><g style="--i:12"><path transform="translate(-851.970 523.512) scale(0.090000 -0.090000)" d="M366 -12Q294 -12 235.5 13.5Q177 39 135.5 84.0Q94 129 71.5 187.5Q49 246 49 312Q49 393 80.5 454.0Q112 515 164.0 555.5Q216 596 278.0 616.0Q340 636 401 636Q475 636 533.5 609.5Q592 583 633.0 538.0Q674 493 695.5 436.0Q717 379 717 319Q717 249 689.0 189.0Q661 129 612.5 84.0Q564 39 500.5 13.5Q437 -12 366 -12ZM401 10Q464 10 515.5 42.5Q567 75 596.5 137.5Q626 200 626 291Q626 384 593.5 456.5Q561 529 501.5 570.5Q442 612 360 612Q255 612 197.5 541.0Q140 470 140 347Q140 276 158.5 214.5Q177 153 212.0 107.0Q247 61 295.0 35.5Q343 10 401 10Z"/></g><g style="--i:13"><path transform="translate(-850.530 640.260) scale(0.090000 -0.090000)" d="M412 -12Q326 -12 258.5 13.5Q191 39 144.5 84.0Q98 129 73.5 188.0Q49 247 49 313Q49 388 77.5 447.0Q106 506 158.0 548.5Q210 591 279.0 613.5Q348 636 429 636Q481 636 527.5 627.0Q574 618 605 601Q614 597 615.0 594.0Q616 591 617 578L630 454Q630 451 625.0 450.0Q620 449 618 453Q608 484 591.0 513.5Q574 543 548.0 566.5Q522 590 486.5 604.0Q451 618 404 618Q330 618 270.0 583.5Q210 549 175.0 484.5Q140 420 140 330Q140 266 159.5 207.0Q179 148 217.0 102.0Q255 56 310.5 29.5Q366 3 438 3Q483 3 509.5 14.5Q536 26 548.0 52.5Q560 79 560 125Q560 173 554.0 195.5Q548 218 525.0 225.0Q502 232 450 232Q444 232 444.0 240.0Q444 248 449 248Q515 244 568.5 243.5Q622 243 680 246Q685 246 685.0 239.0Q685 232 680 232Q659 233 649.0 225.5Q639 218 636.5 193.0Q634 168 634 115Q634 82 636.0 66.0Q638 50 639.5 42.5Q641 35 641 27Q641 21 639.0 19.0Q637 17 630 15Q578 4 520.5 -4.0Q463 -12 412 -12Z"/></g><g style="--i:14"><path transform="translate(-850.485 757.008) scale(0.090000 -0.090000)" d="M546 0Q530 0 493.5 38.5Q457 77 406.0 148.5Q355 220 291 319L358 340Q442 219 500.5 147.0Q559 75 604.0 43.5Q649 12 690 12Q693 12 693.0 6.0Q693 0 690 0Q634 0 598.5 0.0Q563 0 546 0ZM306 628Q390 628 434.5 592.5Q479 557 479 498Q479 442 447.0 398.0Q415 354 363.5 329.0Q312 304 253 304Q241 304 228.0 304.5Q215 305 204 306V81Q204 52 209.5 37.0Q215 22 232.5 17.0Q250 12 285 12Q288 12 288.0 6.0Q288 0 285 0Q260 0 230.0 1.0Q200 2 164 2Q130 2 99.0 1.0Q68 0 43 0Q40 0 40.0 6.0Q40 12 43 12Q77 12 94.5 17.0Q112 22 118.5 37.0Q125 52 125 81V544Q125 573 119.0 587.5Q113 602 96.0 607.5Q79 613 44 613Q42 613 42.0 619.0Q42 625 44 625Q69 625 99.5 623.5Q130 622 164 622Q196 622 236.0 625.0Q276 628 306 628ZM397 466Q397 522 382.0 553.5Q367 585 339.5 598.0Q312 611 275 611Q237 611 220.5 597.5Q204 584 204 542V331Q218 330 234.5 329.0Q251 328 263 328Q337 328 367.0 362.0Q397 396 397 466Z"/></g><g style="--i:15"><path transform="translate(-849.180 873.756) scale(0.090000 -0.090000)" d="M187 261 199 283H471L478 261ZM704 12Q709 12 709.0 6.0Q709 0 704 0Q675 0 644.5 2.0Q614 4 585 4Q553 4 529.5 2.0Q506 0 477 0Q473 0 473.0 6.0Q473 12 477 12Q526 12 537.0 27.5Q548 43 526 89L311 536L343 584L148 132Q122 71 145.0 41.5Q168 12 231 12Q236 12 236.0 6.0Q236 0 231 0Q201 0 176.0 2.0Q151 4 113 4Q76 4 53.5 2.0Q31 0 -1 0Q-5 0 -5.0 6.0Q-5 12 -1 12Q26 12 46.0 22.5Q66 33 84.5 61.0Q103 89 125 141L338 632Q339 635 345.0 635.5Q351 636 352 632L592 137Q616 88 633.5 60.5Q651 33 668.0 22.5Q685 12 704 12Z"/></g><g style="--i:16"><path transform="translate(-841.935 990.504) scale(0.090000 -0.090000)" d="M200 85Q200 55 207.5 39.5Q215 24 239.0 18.0Q263 12 311 12Q314 12 314.0 6.0Q314 0 311 0Q279 0 241.5 1.0Q204 2 160 2Q127 2 95.5 1.0Q64 0 39 0Q37 0 37.0 6.0Q37 12 39 12Q74 12 91.5 17.0Q109 22 114.5 37.0Q120 52 120 81V544Q120 573 114.5 587.5Q109 602 91.5 607.5Q74 613 39 613Q37 613 37.0 619.0Q37 625 39 625Q64 625 95.0 623.5Q126 622 159 622Q185 622 222.5 625.0Q260 628 298 628Q356 628 402.5 611.0Q449 594 477.0 558.0Q505 522 506 464Q506 412 487.0 374.0Q468 336 435.5 311.0Q403 286 363.5 274.0Q324 262 286 262Q274 262 261.5 263.0Q249 264 238 267Q234 268 235.5 274.5Q237 281 240 280Q249 278 258.5 277.0Q268 276 275 276Q313 276 345.0 294.0Q377 312 397.0 349.5Q417 387 417 443Q417 497 398.5 534.0Q380 571 347.0 591.0Q314 611 271 611Q243 611 227.5 607.0Q212 603 206.0 588.0Q200 573 200 542Z"/></g><g style="--i:17"><path transform="translate(-851.655 1107.252) scale(0.090000 -0.090000)" d="M562 542Q562 571 556.5 586.0Q551 601 532.5 607.0Q514 613 476 613Q473 613 473.0 619.0Q473 625 476 625Q500 625 531.5 623.5Q563 622 602 622Q636 622 668.5 623.5Q701 625 725 625Q728 625 728.0 619.0Q728 613 725 613Q690 613 671.5 607.5Q653 602 647.0 587.5Q641 573 641 544V81Q641 52 647.0 37.0Q653 22 671.5 17.0Q690 12 725 12Q728 12 728.0 6.0Q728 0 725 0Q701 0 668.5 1.0Q636 2 602 2Q563 2 531.5 1.0Q500 0 476 0Q473 0 473.0 6.0Q473 12 476 12Q514 12 532.5 17.0Q551 22 556.5 37.0Q562 52 562 81ZM155 314V337H597V314ZM118 81V544Q118 573 112.0 587.5Q106 602 88.0 607.5Q70 613 35 613Q32 613 32.0 619.0Q32 625 35 625Q60 625 91.0 623.5Q122 622 156 622Q196 622 227.5 623.5Q259 625 284 625Q286 625 286.0 619.0Q286 613 284 613Q247 613 228.5 607.0Q210 601 203.5 586.0Q197 571 197 542V81Q197 52 203.0 37.0Q209 22 228.0 17.0Q247 12 284 12Q286 12 286.0 6.0Q286 0 284 0Q258 0 227.0 1.0Q196 2 156 2Q122 2 90.0 1.0Q58 0 33 0Q31 0 31.0 6.0Q31 12 33 12Q69 12 87.5 17.0Q106 22 112.0 37.0Q118 52 118 81Z"/></g><g style="--i:18"><path transform="translate(-845.265 1224.000) scale(0.090000 -0.090000)" d="M306 285 448 508Q478 558 470.0 585.5Q462 613 417 613Q414 613 414.0 619.0Q414 625 417 625Q446 625 471.5 623.5Q497 622 539 622Q564 622 579.5 623.5Q595 625 617 625Q619 625 619.0 619.0Q619 613 617 613Q595 613 569.0 599.5Q543 586 518.5 561.5Q494 537 473 503L325 269ZM281 272 110 528Q77 577 53.0 595.0Q29 613 1 613Q-2 613 -2.0 619.0Q-2 625 1 625Q17 625 35.0 623.5Q53 622 69 622Q97 622 124.0 622.5Q151 623 175.5 624.0Q200 625 218 625Q220 625 220.0 619.0Q220 613 218 613Q182 613 173.5 599.0Q165 585 182 561L344 318ZM269 310 349 319V81Q349 52 354.5 37.0Q360 22 377.0 17.0Q394 12 429 12Q432 12 432.0 6.0Q432 0 429 0Q405 0 374.5 1.0Q344 2 308 2Q274 2 242.5 1.0Q211 0 187 0Q184 0 184.0 6.0Q184 12 187 12Q222 12 239.5 17.0Q257 22 263.0 37.0Q269 52 269 81Z"/></g></svg></div><figcaption>hananone（花の音）<small>写真の上に、お店の名前を置いた所</small></figcaption></figure>
+</div>
+<p class="note">← 横にスワイプ</p>
+</section>
+<section class="sec">
+<div class="head"><span class="n">3</span><h2>KA1のちがい</h2><span class="mono">[ why ]</span></div>
+<ul class="why k"><li><b>動くロゴ</b>動画の<wbr>最後や<wbr>ホームページで<wbr>使える、<wbr>お店の<wbr>決めの<wbr>動きまで<wbr>作ります。</li><li><b>写真館だけ</b>写真の<wbr>上で<wbr>邪魔を<wbr>しない<wbr>形か、<wbr>透かしに<wbr>しても<wbr>読めるか。<wbr>そこから<wbr>考えます。</li><li><b>画面から、お店の壁まで</b>写真、<wbr>動画、<wbr>ホームページ、<wbr>壁の<wbr>看板。<wbr>どこでも<wbr>同じ<wbr>お店に<wbr>見えるように<wbr>作ります。<wbr>壁や<wbr>看板は、<wbr>ご相談ください。</li></ul>
+</section>
+<section class="sec">
+<div class="head"><span class="n">06</span><h2>作例</h2><span class="mono">[ works ]</span></div>
+<div class="works" id="works"></div>
+<p class="note">← 横にスワイプ　※ この6つは、架空のお店の作例です</p>
+<a class="line o" href="https://line.me/R/ti/p/%40616tjtlf"><span>LINEで相談する<small>お店の名前と、今のロゴがあるかだけ教えてください</small></span></a>
+</section>
+</div>
 <div class="mani">
 <span class="L" style="left:26px;top:70px">L</span>
 <span class="L" style="right:26px;top:70px">O</span>
@@ -140,26 +202,19 @@ footer .r{text-align:right}
 <span class="w mono sp" style="left:0;right:0;top:94px;text-align:center">ON THE PHOTO</span>
 <span class="w mono" style="left:44px;top:190px;writing-mode:vertical-rl;letter-spacing:.3em">FOCUS</span>
 <span class="w mono" style="right:44px;top:190px;writing-mode:vertical-rl;letter-spacing:.3em">LIGHT</span>
-<span class="w mono sp" style="left:0;right:0;top:354px;text-align:center">KA1 — 40 / 2d.</span>
+<span class="w mono sp" style="left:0;right:0;top:354px;text-align:center">KA1 — 3 / 2d.</span>
 <p>文字を、ひとつだけ遊ぶ。<br>ピントの枠、手ぶれの残像、レンズの円、光で飛んだ線。<br>写真の道具を、ロゴの中に。</p>
 </div>
-<div class="wrap">
-<section class="sec" style="padding-top:20px">
-<div class="head"><span class="n">00</span><h2>作例</h2><span class="mono">[ works ]</span></div>
-<div class="works" id="works"></div>
-<p class="note">← 横にスワイプ　※ すべて架空のお店の作例です</p>
-</section>
-</div>
 <div class="dark"><div class="wrap">
-<div class="head"><span class="n">40</span><h2>お届けまで</h2><span class="mono">[ flow ]</span></div>
-<div class="nums"><div class="x">40</div><br><div class="x" style="margin-left:34%">3</div><br><div style="margin-left:68%">1.</div></div>
+<div class="head"><span class="n">3</span><h2>お届けまで</h2><span class="mono">[ flow ]</span></div>
+<div class="nums"><div class="x" style="margin-left:6%">3</div><br><div style="margin-left:56%">1.</div></div>
 <ol class="flow">
 <li><span>01</span><div>このページでお申し込み</div></li>
 <li><span>02</span><div>請求書（お振込先）がメールで届きます<small>お申し込みの直後に自動でお送りします</small></div></li>
 <li><span>03</span><div>お振込み<small>7日以内・振込手数料はお客さまのご負担</small></div></li>
 <li><span>04</span><div>ご入金を確認して、制作スタート</div></li>
-<li><span>05</span><div>1回目のご提案　40案<small>2営業日が目安</small></div></li>
-<li><span>06</span><div>番号を選ぶだけで、しぼり込み・修正へ</div></li>
+<li><span>05</span><div>1回目のご提案　雰囲気の違う3案<small class="k">3つとも、<wbr>動いた<wbr>状態で<wbr>お見せします。<wbr>2営業日が<wbr>目安</small></div></li>
+<li><span>06</span><div>1つ選んで、修正へ<small class="k">3つとも<wbr>違う<wbr>時は、<wbr>もう<wbr>3つ<wbr>お出しします<wbr>（1回）</small></div></li>
 <li><span>07</span><div>データ・ロゴ動画・使い方ガイドを納品<small>Googleドライブのリンク（30日間）</small></div></li>
 </ol>
 </div></div>
@@ -168,7 +223,8 @@ footer .r{text-align:right}
 <section class="sec">
 <div class="head"><span class="n">01</span><h2>プラン</h2><span class="mono">[ plan ]</span></div>
 <div id="plans"></div>
-<p class="note">金額はすべて税込・全額先払いです。</p>
+<p class="note">金額はすべて税込・全額先払いです。1回目のご提案をお送りする前なら、全額お返しします（振込手数料を除く）。</p>
+<a class="line o" href="https://line.me/R/ti/p/%40616tjtlf"><span>迷ったら、LINEで相談する<small>どのプランが合うか、一緒に決めます</small></span></a>
 <div class="field" id="f-plan"><div class="err">プランを1つお選びください</div></div>
 </section>
 <section class="sec">
@@ -193,7 +249,7 @@ footer .r{text-align:right}
 <section class="sec">
 <div class="head"><span class="n">04</span><h2>ご確認</h2><span class="mono">[ terms ]</span></div>
 <details><summary>キャンセル・返金</summary><div class="body">
-・1回目のご提案（40案）をお送りする前のキャンセル：全額お返しします（振込手数料を除く）<br>
+・1回目のご提案（3案）をお送りする前のキャンセル：全額お返しします（振込手数料を除く）<br>
 ・1回目のご提案をお送りした後：お返しできません<br>
 ・当社の都合で納品できなかった場合：全額お返しします<br>
 デザインという性質上、納品後の返品はお受けできません。</div></details>
@@ -225,7 +281,7 @@ footer .r{text-align:right}
 <div class="total"><span>お支払い金額（税込）</span><b id="confPrice"></b></div>
 <div class="terms">
 <b>お支払い</b>　銀行振込・全額先払い。請求書の到着から7日以内（振込手数料はお客さまのご負担）<br>
-<b>お届け</b>　ご入金の確認後、2営業日を目安に1回目のご提案（40案）<br>
+<b>お届け</b>　ご入金の確認後、2営業日を目安に1回目のご提案（3案）<br>
 <b>キャンセル</b>　1回目のご提案の前なら全額返金（振込手数料を除く）。ご提案の後は返金できません<br>
 <b>定期のお支払い</b>　ありません（1回のみのお支払いです）
 </div>
@@ -234,8 +290,8 @@ footer .r{text-align:right}
 </section>
 </div>
 <div class="view" id="v-done">
-<div class="done"><div class="ln"></div><div class="w">THANK YOU</div>
-<p>お申し込みありがとうございます。<br>ご入力のメールアドレスへ<br>請求書（お振込先）をお送りしました。<br>届かない場合は、迷惑メールのフォルダもご確認ください。<br><br><span class="mono">メールが届かない場合は Instagram DM @ka1design へ</span></p></div>
+<div class="done k"><div class="ln"></div><div class="w">THANK YOU</div>
+<p>お申し込みありがとうございます。<br>請求書（お振込先）を、<br>ご入力のメールアドレスへお送りします。<br>届かない<wbr>時は、<wbr>迷惑メールの<wbr>フォルダを<wbr>見てから、<wbr>LINEで<wbr>お知らせ<wbr>ください。</p><a class="line o" href="https://line.me/R/ti/p/%40616tjtlf"><span>LINEで知らせる</span></a></div>
 </div>
 </div>
 <footer><div><svg class="logo" viewBox="124 94 348 112" aria-label="KA1"><use href="#ka1"/></svg><div class="mono" style="margin-top:12px">KA1 — LOGO DESIGN<br>FOR PHOTOGRAPHERS</div></div><div class="r mono">-.- .- .----<br>© ACE Inc.</div></footer>
@@ -243,8 +299,8 @@ footer .r{text-align:right}
 const EXEC='https://script.google.com/macros/s/AKfycbxXOr-tcuDzMzfOpYjmdZuMyzfVg8SXGrGnUn8VnleIicBftoxcxF07kPe4B5w0uks-IA/exec';
 const WORKS=[['1I8fTzFC5sLyHEtDbUc2zaKAMeMdjMXh5','lumen','ピントの枠'],['1sFIUHP4dTl1jxccZ2q5XX6gJOgXQU8jF','nagi','手ぶれの残像'],['1NYqKnXGOaaLaF0qqzgJXmN9OfIE7hrbJ','sora','レンズの円'],['1uoWkzWYUM4wsXgqTr4fz90Rb2WipvtEH','RIKO','鏡の映り込み'],['1AeO5NtGLctpoZJKpj2BHZthgFmi6OEl3','HIKARI','光で飛んだ線'],['1QxKruVSveigfa1IdBZW8xEyVe9-pclb1','momo.','組み文字と点']];
 const PLANS=[
-{id:'light',en:'01 — LIGHT',name:'ライト',price:16500,desc:'40案から選んで、色を整えて納品。修正1回'},
-{id:'standard',en:'02 — STANDARD',name:'スタンダード',price:33000,rec:true,desc:'40案 → 修正3回 → 納品。ロゴ動画1本・使い方ガイド付き'},
+{id:'light',en:'01 — LIGHT',name:'ライト',price:16500,desc:'3案から選んで、色を整えて納品。修正1回'},
+{id:'standard',en:'02 — STANDARD',name:'スタンダード',price:33000,rec:true,desc:'3案 → 修正3回 → 納品。ロゴ動画1本・使い方ガイド付き'},
 {id:'premium',en:'03 — PREMIUM',name:'プレミアム',price:66000,desc:'スタンダードの内容 ＋ ショップカード・名刺・SNSアイコン一式'}
 ];
 const yen=n=>'¥'+n.toLocaleString('ja-JP');
@@ -275,7 +331,13 @@ $('#confRows').innerHTML=Object.keys(LABEL).filter(k=>d[k]).map(k=>`<div class="
 $('#confPrice').textContent=yen(p.price);show('v-conf')};
 $('#back').onclick=()=>show('v-form');
 $('#send').onclick=()=>{const b=$('#send');b.disabled=true;b.textContent='送信しています…';
-const ok=()=>show('v-done'),ng=()=>{b.disabled=false;b.textContent='この内容で申し込む';b.insertAdjacentHTML('afterend','<p class="tiny" style="color:var(--err)">送信できませんでした。時間をおいて、もう一度お試しください。</p>')};
-fetch(EXEC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},DATA,{website:$('#hp').value||''},DATA.story?{memo:'【名前の由来・大事にしていること】'+DATA.story+(DATA.memo?'\n【その他・ご要望】'+DATA.memo:'')}:{}))}).then(ok).catch(ng)};
+document.querySelectorAll('.ng').forEach(x=>x.remove());
+const ng=()=>{b.disabled=false;b.textContent='もう一度送る';const off=navigator.onLine===false;
+b.insertAdjacentHTML('beforebegin',`<div class="ng k" role="alert"><b>${off?'まだ、送れていません。':'届いたか、確認できませんでした。'}</b>${off?'電波の届く所で、もう一度送ってください。':'請求書の<wbr>メールが<wbr>届いていれば、<wbr>お申し込みは<wbr>完了しています。<wbr>届いていない<wbr>時は、<wbr>LINEで<wbr>お知らせ<wbr>ください。'}入力した<wbr>内容は、<wbr>残っています。<a class="line" href="https://line.me/R/ti/p/%40616tjtlf"><span>LINEで知らせる</span></a></div>`);$('.ng').scrollIntoView({behavior:'smooth',block:'center'})};
+const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),60000);
+fetch(EXEC,{method:'POST',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},DATA,{website:$('#hp').value||''},DATA.story?{memo:'【名前の由来・大事にしていること】'+DATA.story+(DATA.memo?'\n【その他・ご要望】'+DATA.memo:'')}:{}))})
+.then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw 0;show('v-done')}).catch(ng).finally(()=>clearTimeout(tm))};
+// お客さまのロゴの動画は、見えている間だけ動かす
+{const still=matchMedia('(prefers-reduced-motion:reduce)').matches,io=new IntersectionObserver(a=>a.forEach(({target:v,isIntersecting:i})=>{if(still)return;if(i)v.play().catch(()=>{v.controls=true});else v.pause()}),{threshold:.3});$$('.real video').forEach(v=>{if(still)v.controls=true;io.observe(v)})}
 </script>
 </body></html>
