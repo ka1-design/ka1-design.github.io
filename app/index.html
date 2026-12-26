@@ -727,8 +727,8 @@ return{yureru,tomeru,NAGASA}})();
 <script>
 // 絵の動き（描く・にじむ・そよぐ・咲く）。絵を1枚ずつ描くので、人の後ろ・人の前・重なり・向き・消しゴムはそのまま効く。WebGL2 がない端末では、前からある「描く」だけ
 const UG=(()=>{
-// 長さは8秒で統一。len 全体／a 先に見せる完成／b 消える／c 動く／残りは完成。最後と最初は同じ絵なので、くり返してもつながる。cyc は、そよぐ回数。f はにじむ、n は波紋、i は完成の画面で1回だけ見せる短い形
-const KO={r:{len:8,a:.5,b:.3,c:4.4,cyc:2},f:{len:8,a:.5,b:.3,c:6.4,cyc:2},n:{len:8,a:.45,b:.75,c:6.15,cyc:2},i:{len:4.6,a:0,b:.35,c:3.7,cyc:1}},KN=(kind,ko)=>ko!=='r'?ko:kind===3?'f':kind===4?'n':ko;
+// 長さは8秒で統一。len 全体／c 動く／残りは完成。m:1 は写真だけで始まる形（a 写真だけの時間）。m がない i は、a 先に見せる完成／b 消える。cyc は、そよぐ回数。f はにじむ、n は波紋、i は完成の画面で1回だけ見せる短い形
+const KO={r:{len:8,a:.3,b:0,c:4.4,cyc:2,m:1},f:{len:8,a:.3,b:0,c:6.4,cyc:2,m:1},n:{len:8,a:0,b:0,c:6.65,cyc:2,m:1},i:{len:4.6,a:0,b:.35,c:3.7,cyc:1}},KN=(kind,ko)=>ko!=='r'?ko:kind===3?'f':kind===4?'n':ko;
 // 咲く：花びらの場所は絵ごとに決める（高さ1800の目盛り）。h 花の範囲／c 中心／k 茎の先／ax つぼみの向き／p 花びら[始まり,終わり,真ん中（つぼみの向きから何度か）,遅れ]
 const SAKU={
 y4:{h:[300,130,430,170,545,170,568,300,620,160,800,170,800,225,700,290,840,380,830,560,765,560,745,470,680,425,633,476,643,505,658,545,655,590,600,638,548,652,485,658,478,645,530,626,545,600,540,530,470,515,420,470,350,545,305,525,318,380,300,270],c:[568,395],k:[634,488],ax:-125,p:[[-32,35,0,0],[35,102,70,.1],[-102,-32,-65,.16],[102,180,135,.26],[-180,-102,-140,.32]]},
@@ -741,7 +741,7 @@ const tsukau=()=>{if(UG.gl2===undefined){try{const c=document.createElement('can
 const saku=()=>S.some(s=>SAKU[s.k]);
 const e3=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 // 時刻 t の、進み p と、絵の濃さ f
-function toki(kind,ko,t){const k=KO[KN(kind,ko)];if(kind===4)return[t*(k.v||1),t<k.a?1:t<k.a+k.b?1-e3((t-k.a)/k.b):1];if(t<k.a)return[1,1];if(t<k.a+k.b)return[1,1-e3((t-k.a)/k.b)];const y=t-k.a-k.b,x=Math.min(1,y/k.c);if(kind===3)return[k===KO.f?y<5.5?.05+.1*y:Math.min(1,.6+.4*(y-5.5)/.9):.05+.95*x,1];/* ゆっくり広がり、最後に全体が乾いて締まる */return[kind===1?.1+.9*x:.35*x+.65*(.5-.5*Math.cos(Math.PI*x)),1]}
+function toki(kind,ko,t){const k=KO[KN(kind,ko)];/* m：完成を先に見せず、写真だけから始める */if(k.m&&kind===4)return[t+.7,1];if(kind===4)return[t*(k.v||1),t<k.a?1:t<k.a+k.b?1-e3((t-k.a)/k.b):1];if(k.m&&t<k.a)return[0,0];if(t<k.a)return[1,1];if(t<k.a+k.b)return[1,1-e3((t-k.a)/k.b)];const y=t-k.a-k.b,x=Math.min(1,y/k.c),f=k.m?e3(y/.3):1;if(kind===3)return[k===KO.f?y<5.5?.05+.1*y:Math.min(1,.6+.4*(y-5.5)/.9):.05+.95*x,f];/* ゆっくり広がり、最後に全体が乾いて締まる */return[kind===1?.1+.9*x:.35*x+.65*(.5-.5*Math.cos(Math.PI*x)),f]}
 const VS=`#version 300 es
 in vec2 p;uniform vec4 m;uniform vec2 o,S;out vec2 q;void main(){vec2 z=mix(vec2(-200.),S+200.,p);q=z;vec2 l=z-S*.5;gl_Position=vec4(m.x*l.x+m.z*l.y+o.x,m.y*l.x+m.w*l.y+o.y,0.,1.);}`;
 const VZ=`#version 300 es
@@ -837,7 +837,7 @@ function tsukuru(cv,w,h,wa,kind,ko,shashin,kansei,kazari,jun,NE){cv.width=w;cv.h
       for(const l of L){const P=pro[l.n];g.useProgram(P.P);tsuke(P,'A',0,l.A);if(l.J)tsuke(P,'J',1,l.J);if(tm&&!l.s.t)tsuke(P,'M',2,tm);if(l.n>2)tsuke(P,'N',3,tn);if(l.F)tsuke(P,'F',5,l.F);if(l.E)tsuke(P,'E',6,l.E);g.uniform2f(P.u('ga'),w,h);for(const[n,v]of[['p',p],['ph',2*Math.PI*KO[ko].cyc*t/KO[ko].len],['sway',l.n===2?(l.s.t?.35:1):0],['ke',l.E?1:0],['mk',tm&&!l.s.t?1:0]])g.uniform1f(P.u(n),v);g.uniform4f(P.u('m'),...l.m);g.uniform2f(P.u('o'),...l.o);for(const n of['S','C','R'])g.uniform2f(P.u(n),...l[n]);g.uniform2f(P.u('L'),l.lod,0);g.uniform4f(P.u('mr'),X,h-Y-HH,W,HH);
         if(l.sk){g.uniform2f(P.u('K'),...l.sk.k);g.uniform1f(P.u('ax'),l.sk.ax);g.uniform1i(P.u('n'),l.sk.p.length);g.uniform4fv(P.u('P'),l.sk.p.flat().concat(Array(24).fill(0)).slice(0,24));g.uniform4f(P.u('iro'),...(l.s.wh?[1,.988,.965,1]:[.051,.051,.051,1]))}if(l.n===3){l.t.forEach((a,i)=>g.uniform3f(P.u('s'+(i+1)),...a));g.uniform1f(P.u('far'),l.t.far)}if(l.n===4){g.uniform1f(P.u('far'),far);g.uniform1f(P.u('un'),un);g.uniform1f(P.u('shimi'),UG.sumi&&l===nushi?(l.s.t?.25:1):0);g.uniform4fv(P.u('D'),Dn)}
         if(l.B){tsuke(P,'B',4,l.B);g.uniform1f(P.u('karada'),1);g.uniform1f(P.u('op'),1);g.blendFunc(g.ZERO,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLE_STRIP,0,4)}g.uniform1f(P.u('karada'),0);g.uniform1f(P.u('op'),l.op);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
-      g.disable(g.SCISSOR_TEST);g.bindFramebuffer(g.FRAMEBUFFER,null);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);haru(ft,f*(1-owari),true)}
+      g.disable(g.SCISSOR_TEST);g.bindFramebuffer(g.FRAMEBUFFER,null);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);haru(ft,f,true)/* ここで薄くすると、切り替えの間だけ明るく光って見える */}
     g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);if(owari>0)haru(tf,owari*f,false);if(tk)haru(tk,1,false)},matsu:()=>g.finish(),sute:()=>g.getExtension('WEBGL_lose_context')?.loseContext()}}
 return{sumi:false,/* 波紋に墨汁を1滴落とす形（今は使わない） */KO,SAKU,tsukau,saku,toki,tsukuru}})();
 </script>
@@ -922,7 +922,7 @@ const OKI=[['ok','go',0],['fixed','fix2',0],['tofix','go',1],['undo','fix2',1],[
 const utsusu=()=>{const pc=PCW.matches;for(const[i,o,f]of OKI){const e=$(i),t=$(pc?o:SAKI[i]);if(e.parentNode!==t)pc&&f?t.prepend(e):t.append(e)}if(pc)HIR(false);fit()};utsusu();PCW.addEventListener('change',utsusu);
 $('hiro').onclick=()=>HIR(!$('app').classList.contains('hiro'));for(const i of['hiro','ud'])for(const t of['pointerdown','touchstart','mousedown'])$(i).addEventListener(t,e=>{if(!PCW.matches)e.stopPropagation()},{passive:true});
 // 新しい版が出たら、端末に残った前の画面を使わず開き直す（写真を触っている間はしない）
-const BAN='20261226111814';let mita=0,erabu=false;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo||erabu)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
+const BAN='20261226143426';let mita=0,erabu=false;async function atarashii(){if(photo||!$('fin').hidden||$('acc').dataset.s!=='1'&&!$('acc').hidden||Date.now()-mita<5000)return;mita=Date.now();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim(),u=new URL(location.href);if(!/^\d{14}$/.test(v)||v<=BAN||u.searchParams.get('v')===v||photo||erabu)return;u.searchParams.set('v',v);location.replace(u.href)}catch{}}
 // メニューに今の版（日本の日時）を出し、押せば新しい版か確かめられる。「別の写真」で写真を片づけた時も確かめる
 {const d=new Date(Date.UTC(+BAN.slice(0,4),BAN.slice(4,6)-1,+BAN.slice(6,8),+BAN.slice(8,10)+9,+BAN.slice(10,12)));$('banh').textContent=isNaN(d)?'試し':d.getUTCMonth()+1+'/'+d.getUTCDate()+' '+d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0');let atara='';
 $('banb').onclick=async()=>{const b=$('banb'),hiraku=()=>{const u=new URL(location.href);u.searchParams.set('v',atara);u.searchParams.set('r',Date.now());location.replace(u.href)};if(atara)return hiraku();try{const q=await fetch('ban.txt?'+Date.now(),{cache:'no-store'}),v=(await q.text()).trim();if(!q.ok||!/^\d{14}$/.test(v))throw 0;if(v<=BAN){b.textContent='最新の版です';return}atara=v;if(photo)b.textContent='新しい版にする（作りかけの絵は消えます）';else hiraku()}catch{b.textContent='確かめられませんでした。もう一度'}}}
