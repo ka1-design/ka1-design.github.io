@@ -216,7 +216,7 @@ body{font-weight:400}
 <li><span>05</span><div>1回目のご提案　雰囲気の違う3案<small class="k">3つとも、<wbr>動いた<wbr>状態で<wbr>お見せします。<wbr>2営業日が<wbr>目安</small></div></li>
 <li><span>06</span><div>1つ選んで、修正へ<small class="k">3つとも<wbr>違う<wbr>時は、<wbr>もう<wbr>3つ<wbr>お出しします<wbr>（1回）</small></div></li>
 <li><span>07</span><div>データ・ロゴ動画・使い方ガイドを納品<small>Googleドライブのリンク（30日間）</small></div></li>
-</ol>
+</ol><p class="note yasumi" style="margin-top:26px;font-size:14px;font-weight:500;color:inherit;letter-spacing:.04em;word-break:keep-all">12月31日〜1月5日はお休みのため、<wbr>この間の<wbr>ご入金の確認と<wbr>ご提案は、<wbr>1月6日から<wbr>順番に<wbr>進めます。</p>
 </div></div>
 <div class="wrap">
 <div class="view on" id="v-form">
@@ -341,4 +341,4 @@ fetch(EXEC,{method:'POST',signal:ac.signal,headers:{'Content-Type':'text/plain;c
 {const still=matchMedia('(prefers-reduced-motion:reduce)').matches,io=new IntersectionObserver(a=>a.forEach(({target:v,isIntersecting:i})=>{if(still)return;if(i)v.play().catch(()=>{v.controls=true});else v.pause()}),{threshold:.3});$$('.real video').forEach(v=>{if(still)v.controls=true;io.observe(v)})}
 if(location.hash==='#tokusho'){const d=document.getElementById('tokusho');d.open=true;d.scrollIntoView()}
 </script>
-</body></html>
+<script>if(Date.now()>=Date.parse('2027-01-06T00:00:00+09:00'))document.querySelectorAll('.yasumi').forEach(e=>e.remove())</script></body></html>
