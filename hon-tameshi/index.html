@@ -76,7 +76,7 @@ dl{display:grid;grid-template-columns:100px 1fr;margin:0}dt,dd{margin:0;padding:
 <h2>LINEで渡す文です</h2><p id="bun"></p>
 <dl><dt>見られる人</dt><dd>リンクを受け取った人だけ。お客さまの登録はいりません。</dd><dt>やめたい時</dt><dd>お店がいつでも本を閉じられます。</dd><dt>相談が来たら</dt><dd>最後のページのボタンから、お店に届きます。</dd></dl>
 <p id="omsg" role="status" class="aka"></p><p id="adr" hidden></p>
-<footer><button class="go" id="dasu">Googleドライブに置いて、リンクを出す</button><button class="go" id="kopi" hidden>文とリンクをコピー</button><button class="u" id="tojiru" hidden>この本を閉じる</button><button class="u" data-to="0">はじめから作る</button></footer></section>
+<footer><div id="mae" style="margin:0 0 18px;padding:16px 18px;background:#f4f3f1;font-size:14px;line-height:1.9"><b>最初の1回だけ、Googleの許可の画面が出ます。</b><br>英語のような「ka1-design.github.io」は、このページの住所です。<br>筆跡が触れるのは、筆跡が作った本だけです。ドライブのほかの写真は見えません。<br>許可は、Googleの設定からいつでも外せます。</div><button class="go" id="dasu">Googleドライブに置いて、リンクを出す</button><button class="go" id="kopi" hidden>文とリンクをコピー</button><button class="u" id="tojiru" hidden>この本を閉じる</button><button class="u" data-to="0">はじめから作る</button></footer></section>
 </div>
 <div id="bar" hidden><button id="nao">直す</button><button id="wata">渡す (→)</button></div>
 <div id="err">この端末では、本を表示できませんでした。</div>
@@ -271,7 +271,7 @@ const hon = {id:"", satsu:[], tok:"", till:0}, hito = t => Object.assign(new Err
 addEventListener("hashchange", () => location.reload());
 function kesu() { $("adr").hidden = $("kopi").hidden = $("tojiru").hidden = true; $("dasu").textContent = "Googleドライブに置いて、リンクを出す"; }
 const kyoka = () => new Promise((ok, ng) => { if (hon.tok && Date.now() < hon.till) return ok(); if (!window.google?.accounts) return ng(hito("Googleの準備がまだです。少し待って、もう一度押してください。"));
-  google.accounts.oauth2.initTokenClient({client_id:GID, scope:"https://www.googleapis.com/auth/drive.file", callback:a => { if (a.error || !google.accounts.oauth2.hasGrantedAllScopes(a, "https://www.googleapis.com/auth/drive.file")) return ng(hito("ドライブへの許可がなかったので、置けませんでした。")); hon.tok = a.access_token; hon.till = Date.now()+(a.expires_in-60)*1000; ok(); }, error_callback:() => ng(hito("Googleの画面が閉じられました。もう一度押してください。"))}).requestAccessToken(); });
+  google.accounts.oauth2.initTokenClient({client_id:GID, scope:"https://www.googleapis.com/auth/drive.file", callback:a => { if (a.error || !google.accounts.oauth2.hasGrantedAllScopes(a, "https://www.googleapis.com/auth/drive.file")) return ng(hito("ドライブへの許可がなかったので、置けませんでした。")); hon.tok = a.access_token; hon.till = Date.now()+(a.expires_in-60)*1000; $("mae").hidden = true; ok(); }, error_callback:() => ng(hito("Googleの画面が閉じられました。もう一度押してください。"))}).requestAccessToken(); });
 const drv = async (m, u, body, type) => { let a; try { a = await fetch(API+u, {method:m, headers:{Authorization:"Bearer "+hon.tok, ...(type && {"Content-Type":type})}, body}); } catch { throw hito("電波が届きませんでした。もう一度押してください。"); } if (!a.ok) { console.error(a.status, await a.text()); if (a.status === 401) hon.tok = ""; throw Object.assign(hito(`ドライブに置けませんでした（番号 ${a.status}）。もう一度押してください。`), {n:a.status}); } return a.status === 204 ? null : a.json(); };
 const chiisaku = async src => { const im = await li(src), k = Math.min(1, 1400/Math.max(im.width, im.height)), [c, g] = mk(Math.round(im.width*k), Math.round(im.height*k)); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .82); };
 async function oku() { const o = omoteO(), naka = JSON.stringify({v:1, omote:o, p:await Promise.all(sel.map(async p => ({src:await chiisaku(p.src), ug:p.ug})))}), B = "hon"+Math.random().toString(36).slice(2);
