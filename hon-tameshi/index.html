@@ -266,7 +266,7 @@ $("mek").onclick = tsukuru; $("nao").onclick = () => gamen(1);
 $("wata").onclick = () => { gamen(3); if (!hon.id) kesu(); $("bun").textContent = `${omoteO().name}です。\n先日の撮影を、1冊の本にしました。\n指でめくると、写真が動きます。\n\n${hon.id ? linkO() : "（ここに本のリンクが入ります）"}`; };
 $("back3").onclick = tsukuru;
 // ---- お店のドライブに本を置く／リンクから本を開く（写真はこちらのサーバーを通らない） ----
-const GID = "873568934551-5an6va2md4kmssr3lnbsn75p65jhqtup.apps.googleusercontent.com", KEY = "TAMESHI", API = "https://www.googleapis.com/", yomu = new URLSearchParams(location.hash.slice(1)).get("b");
+const GID = "873568934551-5an6va2md4kmssr3lnbsn75p65jhqtup.apps.googleusercontent.com", KEY = "AIzaSyDUX6KKt6YfnqauPVdZCsOKpNwVVEqbUHw", API = "https://www.googleapis.com/", yomu = new URLSearchParams(location.hash.slice(1)).get("b");
 const hon = {id:"", perm:"", tok:"", till:0}, hito = t => Object.assign(new Error(t), {hito:t}), linkO = () => `${location.origin}${location.pathname}#b=${hon.id}`;
 addEventListener("hashchange", () => location.reload());
 function kesu() { $("adr").hidden = $("kopi").hidden = $("tojiru").hidden = true; $("dasu").textContent = "Googleドライブに置いて、リンクを出す"; }
