@@ -7,8 +7,9 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="hon.css">
-<link rel="stylesheet" href="hen.css?v=3">
+<link rel="stylesheet" href="hen.css?v=4">
 <link rel="stylesheet" href="nega.css">
+<script>if(/[#&]b=/.test(location.hash))document.documentElement.classList.add("todoku")</script>
 </head>
 <body>
 <main id="eraE">
@@ -18,7 +19,7 @@
   <label class="oku" id="okuE"><input type="file" id="fairu" accept="image/*" multiple><span class="go">写真を選ぶ</span><span class="g pc">ここへ写真をまとめて置いても入ります</span></label>
   <button id="kakuu">架空の写真30枚で試す</button>
   <label id="todoL"><input type="file" id="todo" accept="application/pdf,.pdf">届いたアルバムを開く</label>
-  <p class="g sm">試し版です。選んだ写真は、この端末の中だけに保存します。「アルバムを送る」を押した時だけ、選んだ相手に届きます。ページを閉じても残りますが、しばらく開かないと消えることがあります。LINEの中では残らないことがあるので、Safariで開いてください。消す時は、写真を入れたあとに出る「新しく作る」を押してください。みんなで使うパソコンでは、使い終わったら消してください。</p>
+  <p class="g sm">試し版です。選んだ写真は、この端末の中だけに保存します。「アルバムを送る」でリンクを作ると、あなたのGoogleドライブに置かれ、リンクを知っている人が見られます。ページを閉じても残りますが、しばらく開かないと消えることがあります。LINEの中では残らないことがあるので、Safariで開いてください。消す時は、写真を入れたあとに出る「新しく作る」を押してください。みんなで使うパソコンでは、使い終わったら消してください。</p>
 </main>
 <div id="henE" hidden>
   <header><input id="dai0" aria-label="アルバムの題名" maxlength="20"><span id="hozon" class="g" role="status"></span>
@@ -32,6 +33,6 @@
 <div id="mado" hidden><div role="dialog" aria-modal="true"><p id="madoT"></p><div id="madoL" hidden></div><div><button id="madoN">やめる</button><button id="madoY" class="go">進む</button></div></div></div>
 <div id="miru" hidden></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="hen.js?v=3"></script>
+<script type="module" src="hen.js?v=4"></script>
 </body>
 </html>
