@@ -1,9 +1,9 @@
 // ネガの型：カラーの写真を渡すだけ。白黒のネガは、ここで自動で作る
 // nega(置く場所, [{url, w, h}]) を呼ぶと始まり、返ってきた関数を呼ぶと終わる
-export function nega(oya,L){
+export function nega(oya,L,soudan=null){
 const ne=document.createElement('div');ne.id='ng';
-ne.innerHTML='<header><span class="kazu"></span><button type="button" class="kae">全部を現像</button></header><div class="obis"></div><footer role="status"></footer><div class="kura"></div><button class="inga" type="button" aria-label="写真を閉じる"><img alt=""></button><p class="ato">もう一度押すと、戻ります</p><button class="toji" type="button">戻る</button>';
-oya.append(ne);
+ne.innerHTML='<header><span class="kazu"></span><button type="button" class="kae">全部を現像</button></header><div class="obis"></div><footer role="status"></footer><button type="button" class="sodan" hidden>次の撮影を相談する</button><div class="kura"></div><button class="inga" type="button" aria-label="写真を閉じる"><img alt=""></button><p class="ato">もう一度押すと、戻ります</p><button class="toji" type="button">戻る</button>';
+oya.append(ne);if(soudan){const b=ne.querySelector(".sodan");b.hidden=false;b.onclick=soudan}
 const $=x=>ne.querySelector(x),AC=new AbortController(),sig={signal:AC.signal},on=(t,f)=>addEventListener(t,f,sig);let owari=false;
 const sizuka=matchMedia('(prefers-reduced-motion:reduce)').matches,K=[],m=$('.obis'),inga=$('.inga'),im=inga.querySelector('img'),HAJIME='ネガに触れてください。左右にも流れます';
 let hirak=null,ugoki=0,hiku=false,saigo=null,zenbu=false; // saigo＝最後に触れたコマ。現像できたら、この1枚が浮かぶ

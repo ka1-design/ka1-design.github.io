@@ -4,7 +4,7 @@ import {narabe} from "./narabe.js";
 
 // ==== 見た目の部分（ここだけ替えれば、表紙や背が変わる。写真の並びには触らない） ====
 const D = globalThis.HON || null; // 編集ページから渡された中身。なければ見本の60枚
-const MISE = "花の写真館", TOSI = D ? [D.tosi] : ["2027", "2028", "2029", "2030", "2031"], HI = D ? D.hi : "2027.1.6", NUNO = D ? [D.nuno] : ["#3a4a3c", "#8f877a", "#6d4a3c", "#48525a", "#a39d92"], N2 = (TOSI.length-1)/2;
+const MISE = D ? D.mise : "花の写真館", TOSI = D ? [D.tosi] : ["2027", "2028", "2029", "2030", "2031"], HI = D ? D.hi : "2027.1.6", NUNO = D ? [D.nuno] : ["#3a4a3c", "#8f877a", "#6d4a3c", "#48525a", "#a39d92"], N2 = (TOSI.length-1)/2;
 const HYOSI = {a:{na:"すける紙"}, b:{na:"布と小さな1枚"}, c:{na:"続く墨"}}, SEN = [["1", "細い"], ["2", "強弱"], ["3", "一か所だけ太い"]];
 const EH = ["ko.jpg", "nuno.jpg", ...[1, 2, 3].flatMap(k => [`omote_c${k}.jpg`, `se_c${k}.jpg`, `last${k}.jpg`])], EE = {};
 let ima = D?.omote || "a", sen = D?.sen || "2"; const SUMI = "#1d1c1b", SEP = .27; // SEP は棚での本と本の間
@@ -89,7 +89,7 @@ function kaku(L) { // そのページの絵を描く。写真が届く前は、�
   if (L.i === 0) { if (!L.map) { const [c, q] = mk(PW, PH); moji(q, MISE, 86, 1222, 46, 500, SUMI); moji(q, era > 0 ? TOSI[era] : HI, 86, 1282, 34, 400, SUMI); L.map = new THREE.CanvasTexture(c); L.map.anisotropy = 8; L.f.uniforms.ji.value = L.map; L.f.uniforms.boke.value = p1.boke; } return; } // 膜には店名と日付だけ
   if (!L.g) { const [c, g] = mk(PW, PH); L.c = c; L.g = g; L.map = L.f.map = L.f.emissiveMap = tex(c); L.f.needsUpdate = true; L.im = {}; }
   const g = L.g; kami(g, PW, PH); g.imageSmoothingQuality = "high";
-  if (L.i === NP-1) g.drawImage(EE[`last${sen}.jpg`], 0, 0, PW, PH);
+  if (L.i === NP-1) { g.drawImage(EE[`last${sen}.jpg`], 0, 0, PW, PH); if (D) { g.fillStyle = "#fff"; g.fillRect(60, 1080, 880, 220); moji(g, MISE, 106, 1146, 38, 400, SUMI); if (D.soudan) { moji(g, "次の撮影を相談する", 106, 1240, 46, 500, SUMI); g.fillRect(106, 1262, 438, 2); } } }
   else for (const ss of page[L.i-1].sya) { const {i, w:[x, y, w, h]} = ss, im = L.im[i], X = x*PW, Y = y*PW, A = w*PW, B = h*PW;
     if (im) hame(g, im, ss);
     else { const [sx, sy] = sheet(i), t = MUKI[i] === "T"; g.drawImage(small, sx+1, sy+1, t ? 62 : 94, t ? 94 : 62, X, Y, A, B);
@@ -164,7 +164,7 @@ function botan() { $("eranda").replaceChildren(...Object.entries(HYOSI).map(([k,
   $("senE").replaceChildren(...SEN.map(([k, na]) => { const b = document.createElement("button"); b.dataset.k = k; b.setAttribute("aria-pressed", k === sen); b.textContent = na; b.onclick = () => { sen = k; botan(); kiseru(); }; return b; })); }
 $("modoru").onclick = tojiru; $("hira").onclick = hiraku;
 $("itiran").onclick = () => { $("zen").hidden = false; $("toji").focus(); }; $("toji").onclick = () => { $("zen").hidden = true; };
-$("soudan").onclick = () => { $("msg").textContent = "見本なので、まだつながりません。本番では、お店のLINEなどが開きます。"; };
+$("soudan").onclick = () => { if (D) return D.soudan?.(); $("msg").textContent = "見本なので、まだつながりません。本番では、お店のLINEなどが開きます。"; };
 $("g").append(...MUKI.map((m, i) => { const b = document.createElement("button"); b.ariaLabel = `${i+1}枚目へ`; b.className = m; if (D) b.style.backgroundImage = `url(${D.e["small.jpg"]})`; b.style.backgroundPosition = m === "T" ? `${(i%12*96+1)/(1152-62)*100}% ${(Math.floor(i/12)*96+1)/(480-94)*100}%` : `${(i%12*96+1)/(1152-94)*100}% ${(Math.floor(i/12)*96+1)/(480-62)*100}%`; b.onclick = () => { $("zen").hidden = true; tobu(1+page.findIndex(p => p.sya.some(s => s.i === i))); }; return b; }));
 
 // 写真を押すと、その1枚が本から浮いて大きくなる。影も折り目もない、写真そのもの
@@ -209,7 +209,7 @@ function frame(now) { if (owari) return; requestAnimationFrame(frame); let mv = 
   const r = leaves.find(L => L.p < .001 && !L.tw), l = leaves.findLast(L => L.p > .999 && !L.tw);
   tabaK(migi, 1, r, r ? yR(r.i) : CT); tabaK(hidari, -1, l, l ? yL(l.i) : CT);
   cam.position.copy(ps[0]); cam.fov = Math.atan(ps[2]/ps[3])*360/Math.PI; cam.near = Math.max(.3, ps[3]-3); cam.far = ps[3]+12; cam.updateProjectionMatrix(); cam.lookAt(ps[1]); book.updateWorldMatrix(true, false); book.worldToLocal(leaves[0].f.uniforms.me.value.copy(cam.position)); R.render(scene, cam); gamen();
-  const sd = $("soudan"); sd.hidden = !(mode === "reading" && n === NP-1 && !leaves.some(moving)); if (!sd.hidden) { const a = utusu(.09, H*(.815-.5)), b = utusu(.62, H*(.905-.5)); sd.style.cssText = `left:${a[0]}px;top:${a[1]}px;width:${b[0]-a[0]}px;height:${Math.max(44, b[1]-a[1])}px`; } }
+  const sd = $("soudan"); sd.hidden = !((!D || D.soudan) && mode === "reading" && n === NP-1 && !leaves.some(moving)); if (!sd.hidden) { const a = utusu(.09, H*(.815-.5)), b = utusu(.62, H*(.905-.5)); sd.style.cssText = `left:${a[0]}px;top:${a[1]}px;width:${b[0]-a[0]}px;height:${Math.max(44, b[1]-a[1])}px`; } }
 
 try { await Promise.race([Promise.all([400, 500].map(w => document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`, MISE+HI+"年"))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
   let e; [small, ...e] = await Promise.all(["small.jpg", ...EH].map(n => li(D?.e[n] || n))); EH.forEach((n, i) => { EE[n] = e[i]; }); await p1E();
