@@ -52,12 +52,13 @@ body.kaeru #row{box-shadow:0 0 0 2px var(--s)}
 #yurei{position:fixed;z-index:30;height:90px;pointer-events:none;box-shadow:0 8px 20px #0004;transform:translate(-50%,-50%)}
 #matu,#mado{position:fixed;inset:0;z-index:40;background:#fffe;display:grid;place-items:center;font-size:18px;text-align:center}
 #mado{background:#0005}#mado>div{background:#fff;padding:28px;width:min(420px,calc(100% - 40px));font-size:16px}#mado p{margin:0 0 22px;text-align:left;white-space:pre-line}#mado div div{display:flex;justify-content:flex-end;gap:20px}
+#mado #madoL{display:grid;justify-content:stretch;gap:10px;margin-bottom:14px}#madoL button{display:grid;gap:2px;text-align:left;border:1px solid #1d1c1b;padding:12px 14px;min-height:60px;height:auto}#madoL b{font-weight:500;font-size:17px}#madoL .g{font-size:14px}
 #miru{position:fixed;inset:0;z-index:20;background:#fff}#modoruH{position:fixed;left:16px;top:8px;z-index:8;padding:0 6px}#miru #modoru{visibility:hidden}
 [hidden]{display:none!important}
 @media(max-width:860px){
  .pc{display:none}
  #henE{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
- header{flex-wrap:wrap;gap:0 12px;padding:6px 16px}#dai0{flex:1;width:auto;font-size:17px}#hozon{display:none}header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}#link{padding:0 14px}
+ header{flex-wrap:wrap;gap:0 12px;padding:6px 16px}#dai0{flex:1;width:auto;font-size:17px}#hozon{display:none}#hozon.kie{display:block;order:4;width:100%;font-size:13px}header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}#link{padding:0 14px}
  #itiE{display:none}#dai1{padding:14px 12px 4px;gap:4px}
  #mihiraki{gap:12px;height:calc((100vw - 44px)/2*1.42);max-height:38vh}#hyMi{height:36vh}
  #hint{font-size:13px;min-height:21px}

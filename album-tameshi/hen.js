@@ -1,6 +1,6 @@
 import {narabe, KATA} from "./narabe.js";
 import {nega} from "./nega.js";
-import {tutumu, hiraku as akeru} from "./okuru.js";
+import {tutumu, hiraku as akeru} from "./okuru.js?v=2";
 // ==== ページの型（ここへ1行足すと、全部の写真館で選べる） [左, 上, 幅, 高さ]、紙の幅を1、高さを1.42 ====
 const KT = {
   1:[[[0,0,1,1.42]], [[.2,.23,.6,.9]], [[0,.36,1,.667]], [[.1,.42,.8,.533]], [[.12,.33,.76,.76]], [[.08,.12,.56,.84]]],
@@ -16,7 +16,7 @@ const muki = p => P[p].w > P[p].h ? "Y" : "T", li = s => new Promise((ok, ng) =>
 // ==== この端末の中への保存 ====
 let db = null; const dbT = f => new Promise((ok, ng) => { setTimeout(() => ng(new Error("jikan")), 8000); const t = db.transaction("k", "readwrite"), q = f(t.objectStore("k")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => ng(t.error); });
 try { db = await new Promise((ok, ng) => { const q = indexedDB.open("album-hen", 1); q.onupgradeneeded = () => q.result.createObjectStore("k"); q.onsuccess = () => ok(q.result); q.onerror = () => ng(q.error); setTimeout(() => ng(1), 3000); }); } catch { db = null; }
-let hT = 0; function hozon() { $("hozon").textContent = db ? "保存しています" : "この画面を閉じると消えます"; if (!db) return; clearTimeout(hT); hT = setTimeout(async () => { try { await dbT(s => s.put(JSON.parse(JSON.stringify({doc, foto:Object.values(P).map(({id, w, h, mihon}) => ({id, w, h, mihon}))})), "doc")); $("hozon").textContent = "この端末に保存しました"; } catch { $("hozon").textContent = "この画面を閉じると消えます"; } }, 500); }
+let hT = 0; const kieru = () => { $("hozon").textContent = "この画面を閉じると消えます"; $("hozon").classList.add("kie"); }; function hozon() { if (!db) return kieru(); $("hozon").textContent = "保存しています"; clearTimeout(hT); hT = setTimeout(async () => { try { await dbT(s => s.put(JSON.parse(JSON.stringify({doc, foto:Object.values(P).map(({id, w, h, mihon}) => ({id, w, h, mihon}))})), "doc")); $("hozon").textContent = "この端末に保存しました"; } catch { kieru(); } }, 500); }
 const kiroku = () => { rireki.push(JSON.stringify(doc)); if (rireki.length > 60) rireki.shift(); $("modosu").disabled = false; };
 
 // ==== 写真を入れる ====
@@ -129,19 +129,23 @@ let ngT = null; $("miB").onclick = async () => { if (doc.omote === "n") { const 
 function toziru() { ngT?.(); ngT = null; $("miru").classList.remove("kuro"); window.__hon?.stop(); window.__hon = null; for (const u of Object.values(globalThis.HON?.e || {})) URL.revokeObjectURL(u); $("miru").hidden = true; $("miru").replaceChildren(); $("henE").inert = false; naosu(false); }
 
 // ==== そのほか ====
-let madoF = null; function mado(t, f, y = "進む") { $("madoT").textContent = t; madoF = f; $("madoN").hidden = !f; $("madoY").textContent = f ? y : "分かりました"; $("mado").hidden = false; $("madoY").focus(); }
+let madoF = null; function mado(t, f, y = "進む", l = null) { $("madoT").textContent = t; $("madoL").replaceChildren(...(l || []).map(([n, g, fn]) => el("button", {onclick:() => { fn(); }}, el("b", {textContent:n}), el("span", {className:"g", textContent:g})))); $("madoL").hidden = !l; $("madoY").hidden = !!l; if (l) f = () => 0; madoF = f; $("madoN").hidden = !f; $("madoY").textContent = f ? y : "分かりました"; $("mado").hidden = false; $("madoY").focus(); }
 $("madoY").onclick = () => { $("mado").hidden = true; madoF?.(); }; $("madoN").onclick = () => { $("mado").hidden = true; };
 // ==== できたアルバムを送る。押した時だけファイルを作り、送る相手は自分で選ぶ ====
-const OKURERU = globalThis.OKURERU !== false; let okuF = null; // claude.ai の中の試し版では、ファイルを外へ出せない
+const OKURERU = globalThis.OKURERU !== false; let okuF = null, sasiF = [], okuriE = null; // claude.ai の中の試し版では、ファイルを外へ出せない
 const pageE = g => async () => { const l = await Promise.all(g.s.map(s => li(P[s.p].url))), [c, x] = mk(1000, 1420); x.fillStyle = "#fff"; x.fillRect(0, 0, 1000, 1420); x.imageSmoothingQuality = "high"; l.forEach((im, i) => { const [a, b, w, h] = g.k[i]; umeru(x, im, a*1000, b*1000, w*1000, h*1000, g.s[i]); }); return c; };
 $("link").onclick = async () => { if (!OKURERU) return mado("この場所からは送れません。\n送る時は、新しい場所で作ってください。\nka1-design.github.io/album-tameshi/", null); $("matu").textContent = "送るファイルを作っています"; $("matu").hidden = false;
-  try { const tuka = [...new Set([...doc.jun, doc.hyo])], foto = await Promise.all(tuka.map(async p => ({id:p, w:P[p].w, h:P[p].h, blob:await (await fetch(P[p].url)).blob()})));
-    const b = await tutumu([() => omoteE(doc.omote), ...doc.pages.map(pageE)], doc, foto, (a, n) => { $("matu").textContent = `送るファイルを作っています　${a} / ${n}`; }), d = new Date(), na = (doc.dai.replace(/[\\/:*?"<>|]/g, "").trim() || "アルバム")+".pdf"; okuF = new File([b], na, {type:"application/pdf"});
+  try { const iru = new Set([...doc.pages.flatMap(g => g.s.map(s => s.p)), doc.hyo]), tuka = [...iru], doc2 = {...doc, jun:doc.jun.filter(p => iru.has(p))}, nuki = doc.jun.length-doc2.jun.length, foto = await Promise.all(tuka.map(async p => ({id:p, w:P[p].w, h:P[p].h, blob:await (await fetch(P[p].url)).blob()})));
+    const b = await tutumu([() => omoteE(doc.omote), ...doc.pages.map(pageE)], doc2, foto, (a, n) => { $("matu").textContent = `送るファイルを作っています　${a} / ${n}`; }), d = new Date(), na = (doc.dai.replace(/[\\/:*?"<>|]/g, "").trim() || "アルバム")+".pdf"; okuF = new File([b], na, {type:"application/pdf"});
     $("matu").hidden = true; const kyo = matchMedia("(pointer:coarse)").matches && navigator.canShare?.({files:[okuF]}); // iPhoneは共有の画面、パソコンは保存
-    mado(`送るファイルができました（${Math.max(1, Math.round(okuF.size/1e6))}MB）。\n中には、アルバムに入れた写真が全部入っています。見せていい相手にだけ送ってください。`, () => kyo ? watasu() : hozonF(), kyo ? "送る相手を選ぶ" : "ファイルを保存"); }
+    const mb = Math.max(1, Math.round(okuF.size/1e6)), nk = nuki ? `\nページから外した写真（${nuki}枚）は入れていません。` : "", ki = "見せていい相手にだけ送ってください。"; sasiF = b.e.map((x, i) => new File([x], `${na.slice(0, -4)}_${String(i).padStart(2, "0")}.jpg`, {type:"image/jpeg"}));
+    if (!kyo) mado(`送るファイルができました（${mb}MB）。\n中には、ページに入れた写真が入っています。${ki}${nk}`, () => hozonF(), "ファイルを保存");
+    else okuriE = () => mado(`送り方を選んでください。${ki}${nk}`, null, "", [["ページの写真を送る", `${sasiF.length}枚の写真で届きます。LINEにはこちら`, () => watasu(sasiF)], ["めくれるアルバムを送る", `1つのファイル（${mb}MB）で届きます`, tejun]]), okuriE(); }
   catch (e) { console.error(e); $("matu").hidden = true; mado("ファイルを作れませんでした。もう一度押してください。", null); } };
-async function watasu() { try { await navigator.share({files:[okuF]}); } catch (e) { if (e.name !== "AbortError") hozonF(); } }
-function hozonF() { const u = URL.createObjectURL(okuF), a = el("a", {href:u, download:okuF.name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); hint("ファイルを保存しました。LINEやメールに付けて送ってください"); }
+async function watasu(l) { try { await navigator.share({files:l}); return true; } catch (e) { if (e.name !== "AbortError") { console.warn(e); mado("この画面からは送れませんでした。\nLINEの中で開いている時は、Safariで開き直してください。", null); } return false; } }
+// iPhoneの共有の画面では、ファイル（PDF）の時にLINEが出ない。いったん保存して、LINEの側から付ける
+function tejun() { mado("LINEで送る時は、2段階です。\n\n1．下の「ファイルを保存」を押して、「“ファイル”に保存」を選ぶ\n2．LINEのトークを開き、左下の「＋」→「ファイル」で、保存したアルバムを選ぶ\n\nメールやAirDropなら、1の画面でそのまま選べます。", null, "", [["ファイルを保存", okuF.name, () => watasu([okuF])], ["戻る", "送り方を選び直す", () => okuriE()]]); }
+function hozonF() { const u = URL.createObjectURL(okuF), a = el("a", {href:u, download:okuF.name}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); hint("保存したファイルを、LINEやメールに付けて送ってください"); }
 // 送られてきたファイルを開く
 async function todoita(f) { let d = null; $("matu").textContent = "アルバムを開いています"; $("matu").hidden = false; try { d = await akeru(f); } catch (e) { console.warn(e); } $("matu").hidden = true;
   const v = d?.doc, id = new Set(d?.foto.map(x => x.id)); if (!v?.pages?.length || !v.pages.every(g => g.s?.length && g.s.length === g.k?.length && g.s.every(s => id.has(s.p))) || !v.jun?.every(p => id.has(p)) || !id.has(v.hyo) || !HYOSI.some(h => h[0] === v.omote) || !SEN.some(h => h[0] === v.sen) || !NUNO[v.nuno]) return mado("このファイルは、アルバムとして開けませんでした。\n「アルバムを送る」で作ったファイルを選んでください。", null);
