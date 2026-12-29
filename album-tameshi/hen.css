@@ -65,3 +65,5 @@ body.kaeru #row{box-shadow:0 0 0 2px var(--s)}
  #migiE{border-left:0;padding:12px 16px}.k{display:flex;overflow-x:auto;padding:3px;margin:0 -3px}.k button{flex:none;width:58px}#migiE h2:not(:first-child){margin-top:14px}
  footer{padding:0 16px}#row button{height:62px}#fu{height:40px}
 }
+
+#soto{border:2px solid var(--s);padding:18px 20px;margin-bottom:18px;width:min(720px,100%);font-size:17px;text-align:left}#soto .go{margin:12px 0 4px}
