@@ -1,0 +1,18 @@
+#ng{--h:min(16.4vh,190px);--h:min(16.4svh,190px);position:absolute;inset:0;background:#060606;color:#f3f3f3;display:grid;grid-template-rows:auto 1fr auto;font-size:15px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+#ng button{color:inherit;background:none;border:0;border-radius:0;box-shadow:none}#ng button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#ng header,#ng footer{display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:8px 16px;min-height:60px;border:0;background:none}#ng footer{justify-content:center;color:#c8c8c8;font-size:14px;text-align:center}
+#ng header button{min-height:44px;padding:0 4px}#ng .kazu{font-variant-numeric:tabular-nums;color:#c8c8c8}
+#ng .obis{display:flex;flex-direction:column;justify-content:space-evenly;min-width:0;overflow:hidden}
+#ng .nagasi{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch}#ng .nagasi::-webkit-scrollbar{display:none}
+#ng .obi{width:max-content;min-width:100%;background:#1c1c1c;padding:7px 0}
+#ng .ana{height:calc(var(--h)*.105);background:repeating-linear-gradient(90deg,transparent 0 9px,#060606 9px 20px,transparent 20px 27px)}
+#ng .ks{display:flex;gap:9px;padding:6px 9px 0;justify-content:center}
+#ng .koma{position:relative;display:block;height:var(--h);min-height:0;padding:0;flex:none;background:#2a2a2a;border-radius:2px;overflow:hidden}#ng .koma canvas{width:100%;height:100%;display:block}
+#ng .no{display:block;font-size:10px;line-height:15px;height:15px;color:#a9a9a9;padding-left:8px;letter-spacing:.06em;white-space:nowrap}
+#ng .kura{position:absolute;inset:0;background:#060606;opacity:0;pointer-events:none;transition:opacity .45s;z-index:5}#ng.mise .kura{opacity:.86;pointer-events:auto}
+#ng .inga{position:absolute;left:0;top:0;z-index:6;background:#fbfbfa;transform-origin:0 0;box-shadow:0 24px 60px #000c;visibility:hidden;min-height:0}#ng .inga img{display:block;width:100%;height:100%;object-fit:cover}
+#ng .toji{position:absolute;top:8px;right:16px;min-height:44px;padding:0 4px;z-index:7;visibility:hidden}#ng.mise .toji{visibility:visible}#ng.mise header,#ng.mise footer{visibility:hidden}
+#ng .koma.ima{box-shadow:0 0 0 2px #fff}#ng .kae:disabled{color:#8f8f8f}
+#ng .ato{position:absolute;left:0;right:0;margin:0;text-align:center;color:#dcdcdc;font-size:14px;z-index:7;pointer-events:none;opacity:0}#ng.mise .ato{opacity:1;transition:opacity .3s .35s}
+#miru.kuro #modoruH{color:#f3f3f3}
+@media(max-height:480px){#ng header,#ng footer{min-height:44px;padding-top:0;padding-bottom:0}}

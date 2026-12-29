@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アルバムの編集ページの試し版</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="hon.css">
+<link rel="stylesheet" href="hen.css">
+<link rel="stylesheet" href="nega.css">
+</head>
+<body>
+<main id="eraE">
+  <h1>写真をまとめて選ぶ</h1>
+  <p class="g">選んだ順に、ページへ入ります。30枚まで</p>
+  <label class="oku" id="okuE"><input type="file" id="fairu" accept="image/*" multiple><span class="go">写真を選ぶ</span><span class="g pc">ここへ写真をまとめて置いても入ります</span></label>
+  <button id="kakuu">架空の写真30枚で試す</button>
+  <label id="todoL"><input type="file" id="todo" accept="application/pdf,.pdf">届いたアルバムを開く</label>
+  <p class="g sm">試し版です。選んだ写真は、この端末の中だけに保存します。「アルバムを送る」を押した時だけ、選んだ相手に届きます。ページを閉じても残ります。消す時は、写真を入れたあとに出る「新しく作る」を押してください。みんなで使うパソコンでは、使い終わったら消してください。</p>
+</main>
+<div id="henE" hidden>
+  <header><input id="dai0" aria-label="アルバムの題名" maxlength="20"><span id="hozon" class="g" role="status"></span>
+    <nav><button id="modosu" disabled>元に戻す</button><button id="hyB">型を選ぶ</button><button id="miB">めくって確かめる</button></nav><button id="link" class="go">アルバムを送る</button></header>
+  <aside id="itiE" aria-label="ページの一覧"></aside>
+  <section id="dai1"><div id="mihiraki"></div><div id="hyMi" hidden></div><div id="okuri"><button id="mae" aria-label="前のページへ">前へ</button><span id="nan"></span><button id="tugi" aria-label="次のページへ">次へ</button></div><p id="hint" class="g" role="status"></p></section>
+  <section id="migiE"></section>
+  <footer><div id="fu"><span id="fuT"></span><button id="atara" class="g">新しく作る</button><label id="tasu"><input type="file" id="fairu2" accept="image/*" multiple>写真を足す</label></div><div id="row"></div></footer>
+</div>
+<div id="matu" hidden role="status"></div>
+<div id="mado" hidden><div role="dialog" aria-modal="true"><p id="madoT"></p><div><button id="madoN">やめる</button><button id="madoY" class="go">進む</button></div></div></div>
+<div id="miru" hidden></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="hen.js"></script>
+</body>
+</html>

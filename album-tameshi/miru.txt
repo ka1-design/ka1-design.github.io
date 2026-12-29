@@ -1,0 +1,9 @@
+<canvas id="c" tabindex="0" aria-label="写真の本。押すと開き、左右になぞるとめくれます。矢印キーでもめくれます。"></canvas>
+<h1 id="dai">家族のアルバム</h1>
+<div id="ue" hidden><button id="modoru">本棚へ</button><button id="itiran">一覧</button></div>
+<div id="sita"><div id="hyosi" hidden><div id="senE" hidden></div><div id="eranda"></div><button id="hira">この本を開く</button></div><div id="kazu" hidden></div></div>
+<button id="soudan" hidden aria-label="次の撮影を相談する"></button>
+<p id="msg" role="status"></p>
+<div id="zen" hidden><button id="toji">閉じる</button><h2>写真の一覧</h2><div id="g"></div></div>
+<div id="load">本を準備しています</div>
+<div id="err" hidden>この端末では、本を表示できませんでした。</div>

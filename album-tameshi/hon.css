@@ -1,0 +1,28 @@
+
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#load,#err{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#fff;z-index:9;transition:opacity .6s}
+#load.done{opacity:0;pointer-events:none}
+#ue,#sita{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:3}
+#ue{top:8px}#sita{bottom:18px;flex-direction:column;gap:6px;text-align:center;pointer-events:none}
+#sita>*{pointer-events:auto}
+#ue button{padding:0 6px}
+#kazu{font-size:14px;color:#4b4a47;font-variant-numeric:tabular-nums}
+#eranda{display:flex;gap:22px;justify-content:center}
+#eranda button{width:48px;height:68px;min-height:0;box-shadow:0 1px 5px #0004;position:relative}
+#eranda canvas{width:100%;height:100%;display:block}
+#eranda button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;background:#141414}
+#dai{position:fixed;left:0;right:0;top:9vh;margin:0;text-align:center;font-weight:500;font-size:22px;pointer-events:none}
+#hira{margin-top:14px;padding:0 18px;border-bottom:1px solid #141414;font-weight:500}
+#senE{display:flex;gap:18px;justify-content:center;margin-bottom:4px;font-size:14px}
+#senE button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+#senE button[aria-pressed=false]{color:#6a6965}
+#soudan{position:fixed;z-index:3;left:0;top:0}
+#msg{position:fixed;left:24px;right:24px;bottom:64px;margin:0;text-align:center;font-size:14px;z-index:4;pointer-events:none}
+#zen{position:fixed;inset:0;background:#f6f5f2;z-index:6;overflow-y:auto;padding:60px 16px 40px;-webkit-overflow-scrolling:touch}
+#zen h2{font-weight:500;font-size:20px;margin:0 0 14px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px;max-width:760px}
+#g button{aspect-ratio:94/62;width:100%;background-image:url(small.jpg);background-size:1225.5% auto;min-height:0;min-width:0;align-self:center}
+#g .T{aspect-ratio:62/94;width:66%;justify-self:center;background-size:1858.1% auto}
+#toji{position:fixed;top:8px;right:16px;z-index:7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-aspect-ratio:115/100) and (max-height:519px){#dai{top:10px;font-size:18px}#hyosi{position:fixed;left:auto;right:12px;bottom:0;top:0;width:200px;display:flex;flex-direction:column;justify-content:center;align-items:center}#hyosi[hidden]{display:none}#senE{flex-direction:column;gap:0}#sita{bottom:4px}}
