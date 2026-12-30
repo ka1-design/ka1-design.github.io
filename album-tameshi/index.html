@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="stylesheet" href="hon.css">
-<link rel="stylesheet" href="hen.css?v=7">
+<link rel="stylesheet" href="hen.css?v=9">
 <link rel="stylesheet" href="nega.css?v=7">
 <script>if(/[#&]b=/.test(location.hash))document.documentElement.classList.add("todoku")</script>
 </head>
@@ -26,7 +26,7 @@
   <header><input id="dai0" aria-label="アルバムの題名" maxlength="20"><span id="hozon" class="g" role="status"></span>
     <nav><button id="tanaB2">本棚</button><button id="modosu" disabled>元に戻す</button><button id="hyB">型を選ぶ</button><button id="miB">めくって確かめる</button></nav><button id="link" class="go">保存する</button></header>
   <aside id="itiE" aria-label="ページの一覧"></aside>
-  <section id="dai1"><div id="mihiraki"></div><div id="hyMi" hidden></div><div id="okuri"><button id="mae" aria-label="前のページへ">前へ</button><span id="nan"></span><button id="tugi" aria-label="次のページへ">次へ</button></div><p id="hint" class="g" role="status"></p></section>
+  <section id="dai1"><div id="mihiraki"></div><div id="hyMi" hidden></div><div id="okuri"><button id="mae" aria-label="前のページへ">前へ</button><span id="nan"></span><button id="tugi" aria-label="次のページへ">次へ</button><button id="naraB">ページを並べる</button></div><p id="hint" class="g" role="status"></p></section>
   <section id="migiE"></section>
   <footer><div id="fu"><span id="fuT"></span><button id="atara" class="g">新しく作る</button><label id="tasu"><input type="file" id="fairu2" accept="image/*" multiple>写真を足す</label></div><div id="row"></div></footer>
 </div>
@@ -37,8 +37,9 @@
 </div></section>
 <div id="matu" hidden role="status"></div>
 <div id="mado" hidden><div role="dialog" aria-modal="true"><p id="madoT"></p><div id="madoL" hidden></div><div><button id="madoN">やめる</button><button id="madoY" class="go">進む</button></div></div></div>
+<div id="naraE" hidden><header><b>ページの順番</b><button id="naraM">元に戻す</button><button id="naraO" class="go">できた</button></header><p class="g">ページを長押しして、入れたい所で離してください。押すと、そのページを開きます。</p><div id="naraG"></div></div>
 <div id="miru" hidden></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="hen.js?v=8"></script>
+<script type="module" src="hen.js?v=9"></script>
 </body>
 </html>
