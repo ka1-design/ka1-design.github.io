@@ -1,22 +1,26 @@
 import * as THREE from "three";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import {narabe} from "./narabe.js";
+import {egaku, mojiK, jiY, iroF} from "./e.js?v=12";
 
 // ==== 見た目の部分（ここだけ替えれば、表紙や背が変わる。写真の並びには触らない） ====
 const D = globalThis.HON || null; // 編集ページから渡された中身。なければ見本の60枚
 const MISE = D ? D.mise : "花の写真館", TOSI = D ? [D.tosi] : ["2027", "2028", "2029", "2030", "2031"], HI = D ? D.hi : "2027.1.6", NUNO = D ? [D.nuno] : ["#3a4a3c", "#8f877a", "#6d4a3c", "#48525a", "#a39d92"], N2 = (TOSI.length-1)/2;
-const HYOSI = {a:{na:"すける紙"}, b:{na:"布と小さな1枚"}, c:{na:"続く墨"}}, SEN = [["1", "細い"], ["2", "強弱"], ["3", "一か所だけ太い"]];
-const EH = ["ko.jpg", "nuno.jpg", ...[1, 2, 3].flatMap(k => [`omote_c${k}.jpg`, `se_c${k}.jpg`, `last${k}.jpg`])], EE = {};
+const HYOSI = D?.omote === "o" ? {} : {a:{na:"すける紙"}, b:{na:"布と小さな1枚"}, c:{na:"続く墨"}}, SEN = [["1", "細い"], ["2", "強弱"], ["3", "一か所だけ太い"]];
+const EH = ["ko.jpg", "nuno.jpg", ...[1, 2, 3].flatMap(k => [`omote_c${k}.jpg`, `se_c${k}.jpg`, `last${k}.jpg`]), ...(D?.omote === "o" ? ["hyo.jpg", "nuno_o.jpg"] : [])], EE = {};
 let ima = D?.omote || "a", sen = D?.sen || "2"; const SUMI = "#1d1c1b", SEP = .27; // SEP は棚での本と本の間
 const moji = (g, t, x, y, px, w, c) => { g.font = `${w} ${px}px "Zen Kaku Gothic New","Hiragino Sans",sans-serif`; g.letterSpacing = `${px*.05}px`; g.fillStyle = c; g.fillText(t, x, y); };
-const nunoE = (g, w, h, iro) => { g.fillStyle = iro; g.fillRect(0, 0, w, h); { g.globalCompositeOperation = "multiply"; g.drawImage(EE["nuno.jpg"], 0, 0, w, h); g.globalCompositeOperation = "source-over"; } }; // 布の表紙と背だけに布の目を付ける。中のページは無地
-function omoteE(k, y) { const [c, g] = mk(1000, 1420), hi = y ? TOSI[y] : HI; let iro = SUMI;
+const nunoE = (g, w, h, iro, e = "nuno.jpg") => { g.fillStyle = iro; g.fillRect(0, 0, w, h); { g.globalCompositeOperation = "multiply"; g.drawImage(EE[e], 0, 0, w, h); g.globalCompositeOperation = "source-over"; } }; // 布の表紙と背だけに布の目を付ける。中のページは無地
+function omoteE(k, y) { const [c, g] = mk(1000, 1420), hi = y ? TOSI[y] : HI; let iro = SUMI; if (k === "o") { g.drawImage(EE["hyo.jpg"], 0, 0, 1000, 1420); return c; }
   if (k === "a") g.drawImage(p1.omote, 0, 0); else if (k === "c") g.drawImage(EE[`omote_c${sen}.jpg`], 0, 0);
   else { nunoE(g, 1000, 1420, NUNO[y]); g.fillStyle = "#0004"; g.fillRect(488, 176, 412, 538); g.drawImage(EE["ko.jpg"], 494, 182); iro = "#fff"; }
   moji(g, MISE, 86, 1222, 46, 500, iro); moji(g, hi, 86, 1282, 34, 400, iro); return c; }
 // 背の絵。棚では画面に対して90度回るので、回してかく
 function seE(k, y) { const sw = Math.round(TALL/(H+2*OV)*1420), [c, g] = mk(1420, sw); g.setTransform(0, -1, 1, 0, 0, sw); let iro = SUMI;
-  if (k === "b") { nunoE(g, sw, 1420, NUNO[y]); iro = "#fff"; }
+  const akarui = /^#[\da-f]{6}$/i.test(NUNO[y]) ? [.3, .59, .11].reduce((a, v, i) => a+v*parseInt(NUNO[y].substr(1+i*2, 2), 16), 0) > 150 : true;
+  if (k === "o" && D.te !== "su") { if (D.te === "nu") nunoE(g, sw, 1420, NUNO[y], "nuno_o.jpg"); else { g.fillStyle = NUNO[y]; g.fillRect(0, 0, sw, 1420); } iro = akarui ? SUMI : "#fff"; }
+  else if (k === "o") { g.fillStyle = "#fbfbfa"; g.fillRect(0, 0, sw, 1420); }
+  else if (k === "b") { nunoE(g, sw, 1420, NUNO[y]); iro = "#fff"; }
   else { const im = EE[`se_c${sen}.jpg`], t = 1420/im.height; g.drawImage(im, -(y*SEP/(H+2*OV)*1420+(SEP*5-(SEP-TALL))/(H+2*OV)*0), 0, im.width*t, 1420); }
   g.save(); g.translate(sw/2, 1420*.80); g.rotate(Math.PI/2); g.textBaseline = "middle"; moji(g, TOSI[y], 0, 0, 58, 500, iro); g.restore(); return c; }
 // ==== 中身の部分 ====
@@ -67,9 +71,10 @@ const tana = TOSI.map((_, y) => { const g = new THREE.Group(), b = new THREE.Mes
 // 紙。絵は、開いている所の前後だけ作り、離れたら捨てる（iPhone のメモリを使いすぎないため）
 // ==== すける膜 ====
 // 表紙の膜も、開いた1枚目の膜も、1ページ目の絵そのものをぼかして見せる。だから大きさも位置もずれない
-const MAKU = .2, UTI = "246,245,244", hame = (g, im, {w:[x, y, w, h], dx = 0, dy = 0, z = 1}) => { const X = x*PW, Y = y*PW, A = w*PW, B = h*PW, s = Math.max(A/im.width, B/im.height)*z; g.drawImage(im, (im.width-A/s)/2*(1-dx), (im.height-B/s)/2*(1-dy), A/s, B/s, X, Y, A, B); };
+const MAKU = .2, UTI = "246,245,244", hame = (g, im, s) => { const [x, y, w, h] = s.w; egaku(g, im, {...s, w:s.siro}, x*PW, y*PW, w*PW, h*PW); };
+const sita = (g, p) => { if (p.bg) { g.fillStyle = p.bg; g.fillRect(0, 0, PW, PH); } }, moziE = (g, p) => { for (const t of p.t || []) mojiK(g, t, PW); };
 const bokasu = a => { let m = a; for (const w of [500, 250, 125, 62, 44, 62, 125, 250, 500, 1000]) { const [c, q] = mk(w, Math.round(w*PH/PW)); q.imageSmoothingQuality = "high"; q.drawImage(m, 0, 0, c.width, c.height); m = c; } return m; };
-let p1 = null; async function p1E() { const l = await Promise.all(page[0].sya.map(s => li(syasin(s.i)))), [a, g] = mk(PW, PH); kami(g, PW, PH); g.imageSmoothingQuality = "high"; page[0].sya.forEach((s, i) => hame(g, l[i], s)); const b = bokasu(a), [o, q] = mk(PW, PH), y = PH*MAKU; q.drawImage(b, 0, 0); q.fillStyle = `rgba(${UTI},.38)`; q.fillRect(0, 0, PW, PH); q.drawImage(a, 0, 0, PW, y, 0, 0, PW, y); q.fillStyle = "rgba(20,20,24,.12)"; q.fillRect(0, y-2, PW, 2); tojime(b.getContext("2d"), PW, PH, false); const t = new THREE.CanvasTexture(b); t.anisotropy = 4; p1 = {omote:o, boke:t}; }
+let p1 = null; async function p1E() { const l = await Promise.all(page[0].sya.map(s => li(syasin(s.i)))), [a, g] = mk(PW, PH); kami(g, PW, PH); sita(g, page[0]); g.imageSmoothingQuality = "high"; page[0].sya.forEach((s, i) => hame(g, l[i], s)); moziE(g, page[0]); const b = bokasu(a), [o, q] = mk(PW, PH), y = PH*MAKU; q.drawImage(b, 0, 0); q.fillStyle = `rgba(${UTI},.38)`; q.fillRect(0, 0, PW, PH); q.drawImage(a, 0, 0, PW, y, 0, 0, PW, y); q.fillStyle = "rgba(20,20,24,.12)"; q.fillRect(0, y-2, PW, 2); tojime(b.getContext("2d"), PW, PH, false); const t = new THREE.CanvasTexture(b); t.anisotropy = 4; p1 = {omote:o, boke:t}; }
 const makuM = () => new THREE.ShaderMaterial({transparent:true, depthWrite:false, side:THREE.DoubleSide, uniforms:{boke:{value:null}, ji:{value:null}, me:{value:new THREE.Vector3()}, W:{value:W}, H:{value:H}, ue:{value:1-MAKU}},
   vertexShader:"attribute float sukima; varying vec3 vP, vN; varying vec2 vU; varying float vS; void main(){ vP = position; vN = normal; vU = uv; vS = sukima; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.); }",
   // 目から膜を通って、下の紙に当たる所の絵を見せる。紙から離れるほど白くかすむ
@@ -90,10 +95,10 @@ function kaku(L) { // そのページの絵を描く。写真が届く前は、�
   if (!L.g) { const [c, g] = mk(PW, PH); L.c = c; L.g = g; L.map = L.f.map = L.f.emissiveMap = tex(c); L.f.needsUpdate = true; L.im = {}; }
   const g = L.g; kami(g, PW, PH); g.imageSmoothingQuality = "high";
   if (L.i === NP-1) { g.drawImage(EE[`last${sen}.jpg`], 0, 0, PW, PH); if (D) { g.fillStyle = "#fff"; g.fillRect(60, 1080, 880, 220); moji(g, MISE, 106, 1146, 38, 400, SUMI); if (D.soudan) { moji(g, "次の撮影を相談する", 106, 1240, 46, 500, SUMI); g.fillRect(106, 1262, 438, 2); } } }
-  else for (const ss of page[L.i-1].sya) { const {i, w:[x, y, w, h]} = ss, im = L.im[i], X = x*PW, Y = y*PW, A = w*PW, B = h*PW;
+  else { sita(g, page[L.i-1]); for (const ss of page[L.i-1].sya) { const {i, w:[x, y, w, h]} = ss, im = L.im[i], X = x*PW, Y = y*PW, A = w*PW, B = h*PW;
     if (im) hame(g, im, ss);
     else { const [sx, sy] = sheet(i), t = MUKI[i] === "T"; g.drawImage(small, sx+1, sy+1, t ? 62 : 94, t ? 94 : 62, X, Y, A, B);
-      if (!L.mati?.[i]) { (L.mati ||= {})[i] = 1; li(syasin(i)).then(im => { if (!L.im) return; L.im[i] = im; kaku(L); dirty = true; }).catch(() => {}).finally(() => { if (L.mati) L.mati[i] = 0; }); } } }
+      if (!L.mati?.[i]) { (L.mati ||= {})[i] = 1; li(syasin(i)).then(im => { if (!L.im) return; L.im[i] = im; kaku(L); dirty = true; }).catch(() => {}).finally(() => { if (L.mati) L.mati[i] = 0; }); } } moziE(g, page[L.i-1]); } }
   tojime(g, PW, PH, false); L.map.needsUpdate = true; }
 function suteru(L) { if (!L.map || L.i === 0) return; L.map.dispose(); L.f.map = L.f.emissiveMap = null; L.c.width = L.c.height = 0; L.map = L.g = L.c = L.im = L.mati = null; }
 const yR = i => CT+(NP-i)*T-T/2, yL = i => CT+(i+1)*T-T/2, sm = x => x*x*(3-2*x), cl = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -154,10 +159,10 @@ addEventListener("resize", resize, {signal:AC.signal});
 let kazuT = "";
 const kaki = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
 function gamen() { const n = turned(), yomu = mode === "reading", deta = mode === "tana" && dan === 2; $("ue").hidden = !yomu; $("dai").hidden = mode !== "tana"; $("hyosi").hidden = !deta; $("senE").hidden = ima !== "c"; $("kazu").hidden = !(yomu || mode === "tana" && !deta);
-  kaki("dai", D ? D.dai : era >= 0 ? TOSI[era]+"年" : "家族のアルバム"); const s = page[n-1]?.sya; kaki("kazu", yomu && n === 1 && !mita ? "写真を押すと、大きく見えます" : !yomu ? dan ? "もう一度押すと、飛び出します" : "背を押してください" : n === 0 ? "左へなぞると、めくれます" : !s ? "" : `${s[0].i+1}${s.length > 1 ? "〜"+(s.at(-1).i+1) : ""} / ${KAZU}枚`); }
+  kaki("dai", D ? D.dai : era >= 0 ? TOSI[era]+"年" : "家族のアルバム"); const s = page[n-1]?.sya; kaki("kazu", D?.pg && yomu && n > 0 ? n <= page.length ? `${n}ページ` : "" : yomu && n === 1 && !mita ? "写真を押すと、大きく見えます" : !yomu ? dan ? "もう一度押すと、飛び出します" : "背を押してください" : n === 0 ? "左へなぞると、めくれます" : !s?.length ? "" : `${s[0].i+1}${s.length > 1 ? "〜"+(s.at(-1).i+1) : ""} / ${KAZU}枚`); }
 const suteT = m => m.map?.dispose();
-const akari = m => { const a = ima === "a"; m.emissiveMap = a ? m.map : null; m.emissive.set(a ? 0xcdcdcd : 0); m.color.set(a ? 0x8c8c8c : 0xffffff); m.toneMapped = !a; }; // すける表紙は、中の紙と同じ明るさに見せる
-function kiseru() { for (const b of tana) { suteT(b.o); suteT(b.s); b.o.map = tex(omoteE(ima, b.y)); b.s.map = tex(seE(ima, b.y)); akari(b.o); b.o.needsUpdate = b.s.needsUpdate = true; b.b.color.set(ima === "b" ? NUNO[b.y] : "#fbfbfa"); }
+const akari = m => { const a = ima === "a" || ima === "o" && D.te === "su"; m.roughness = ima === "o" && D.te === "tu" ? .42 : .9; m.emissiveMap = a ? m.map : null; m.emissive.set(a ? 0xcdcdcd : 0); m.color.set(a ? 0x8c8c8c : 0xffffff); m.toneMapped = !a; }; // すける表紙は、中の紙と同じ明るさに見せる
+function kiseru() { for (const b of tana) { suteT(b.o); suteT(b.s); b.o.map = tex(omoteE(ima, b.y)); b.s.map = tex(seE(ima, b.y)); akari(b.o); b.o.needsUpdate = b.s.needsUpdate = true; b.b.color.set(ima === "b" || ima === "o" && D.te !== "su" ? NUNO[b.y] : "#fbfbfa"); }
   for (const b of $("eranda").children) b.setAttribute("aria-pressed", b.dataset.k === ima); for (const b of $("senE").children) b.setAttribute("aria-pressed", b.dataset.k === sen); const L = leaves[NP-1]; if (L.g) kaku(L); dirty = true; gamen(); D?.kaeta?.(ima, sen); }
 function hontai(b) { hyo.map = b.o.map; akari(hyo); seM.map = b.s.map; hyo.needsUpdate = seM.needsUpdate = true; board.color.copy(b.b.color); }
 function botan() { $("eranda").replaceChildren(...Object.entries(HYOSI).map(([k, h]) => { const b = document.createElement("button"), c = omoteE(k, Math.max(era, 0)), [d, g] = mk(104, 148); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, 104, 148); b.dataset.k = k; b.setAttribute("aria-pressed", k === ima); b.ariaLabel = `表紙：${h.na}`; b.append(d); b.onclick = () => { ima = k; kiseru(); }; return b; }));
@@ -174,8 +179,9 @@ const wakuR = i => { const k = page.findIndex(p => p.sya.some(s => s.i === i)), 
 const zenR = (w, h) => { const A = cv.clientWidth, B = cv.clientHeight, s = Math.min(A/w, (B-116)/h); return [(A-w*s)/2, (B-h*s)/2, w*s, h*s]; };
 const st = ([l, t, w, h]) => ({left:l+"px", top:t+"px", width:w+"px", height:h+"px", transform:"none"}), oku2 = () => { oo.classList.toggle("yoru", O.z > 1.02); waku.style.transform = `translate(${O.x}px,${O.y}px) scale(${O.z})`; };
 const ugokasu = (el, a, b, ms, e = OE) => { const an = el.animate([a, b], {duration:SIZUKA ? 1 : ms, easing:e, fill:"none"}); Object.assign(el.style, b); return an.finished.catch(() => {}); };
-async function ookii(i) { if (O) return; O = {i, x:0, y:0, z:1, isogi:true}; mita = true; let im; try { im = await li(syasin(i)); } catch { O = null; return; } oimg.src = im.src; oimg.alt = `${i+1}枚目の写真`; okazu.textContent = `${i+1} / ${KAZU}枚`; oo.hidden = false; cv.parentNode.classList.add("dekai"); setTimeout(() => { if (O) oo.classList.add("deta"); }, 260); O.r = zenR(im.width, im.height); ugokasu(siro, {opacity:0}, {opacity:1}, 380, "ease"); await ugokasu(waku, st(wakuR(i)), st(O.r), 520); O.isogi = false; oo.querySelector("button").focus({preventScroll:true}); }
-async function tugi(d) { const i = O.i+d; if (O.isogi) return; if (i < 0 || i >= KAZU) return modosu(); oo.classList.remove("yoru"); O.isogi = true; const A = cv.clientWidth, ima = waku.style.transform; const [im] = await Promise.all([li(syasin(i)).catch(() => null), ugokasu(waku, {transform:ima}, {transform:`translate(${-d*A}px,0)`}, 200, "ease-in")]); if (im) { O.i = i; oimg.src = im.src; oimg.alt = `${i+1}枚目の写真`; okazu.textContent = `${i+1} / ${KAZU}枚`; O.r = zenR(im.width, im.height); } O.x = O.y = 0; O.z = 1; Object.assign(waku.style, st(O.r)); await ugokasu(waku, {transform:`translate(${(im ? d : -d)*A}px,0)`}, {transform:"none"}, 320); O.isogi = false; }
+const iroH = i => { const s = page.flatMap(p => p.sya).find(s => s.i === i); return s ? iroF({w:s.siro, l:s.l}) : ""; };
+async function ookii(i) { if (O) return; O = {i, x:0, y:0, z:1, isogi:true}; mita = true; let im; try { im = await li(syasin(i)); } catch { O = null; return; } oimg.src = im.src; oimg.style.filter = iroH(i); oimg.alt = `${i+1}枚目の写真`; okazu.textContent = `${i+1} / ${KAZU}枚`; oo.hidden = false; cv.parentNode.classList.add("dekai"); setTimeout(() => { if (O) oo.classList.add("deta"); }, 260); O.r = zenR(im.width, im.height); ugokasu(siro, {opacity:0}, {opacity:1}, 380, "ease"); await ugokasu(waku, st(wakuR(i)), st(O.r), 520); O.isogi = false; oo.querySelector("button").focus({preventScroll:true}); }
+async function tugi(d) { const i = O.i+d; if (O.isogi) return; if (i < 0 || i >= KAZU) return modosu(); oo.classList.remove("yoru"); O.isogi = true; const A = cv.clientWidth, ima = waku.style.transform; const [im] = await Promise.all([li(syasin(i)).catch(() => null), ugokasu(waku, {transform:ima}, {transform:`translate(${-d*A}px,0)`}, 200, "ease-in")]); if (im) { O.i = i; oimg.src = im.src; oimg.style.filter = iroH(i); oimg.alt = `${i+1}枚目の写真`; okazu.textContent = `${i+1} / ${KAZU}枚`; O.r = zenR(im.width, im.height); } O.x = O.y = 0; O.z = 1; Object.assign(waku.style, st(O.r)); await ugokasu(waku, {transform:`translate(${(im ? d : -d)*A}px,0)`}, {transform:"none"}, 320); O.isogi = false; }
 function modosu() { O.isogi = true; oo.classList.remove("yoru"); O.x = O.y = 0; O.z = 1; ugokasu(waku, {transform:waku.style.transform || "none"}, {transform:"none"}, 240).then(() => { O.isogi = false; }); }
 async function toji2() { if (!O || O.isogi) return; oo.classList.remove("deta"); oo.classList.remove("yoru"); O.isogi = true; const k = 1+page.findIndex(p => p.sya.some(s => s.i === O.i)); if (k !== turned()) { for (const L of leaves) { L.tw = L.wob = null; L.p = L.i < k ? 1 : 0; } dirty = true; await new Promise(r => { requestAnimationFrame(() => requestAnimationFrame(r)); setTimeout(r, 400); }); }
   const b = waku.getBoundingClientRect(); ugokasu(siro, {opacity:siro.style.opacity || 1}, {opacity:0}, 360, "ease"); await ugokasu(waku, st([b.left, b.top, b.width, b.height]), st(wakuR(O.i)), 420); oo.hidden = true; cv.parentNode.classList.remove("dekai"); O = null; yubi.clear(); dirty = true; cv.focus({preventScroll:true}); }
@@ -211,7 +217,7 @@ function frame(now) { if (owari) return; requestAnimationFrame(frame); let mv = 
   cam.position.copy(ps[0]); cam.fov = Math.atan(ps[2]/ps[3])*360/Math.PI; cam.near = Math.max(.3, ps[3]-3); cam.far = ps[3]+12; cam.updateProjectionMatrix(); cam.lookAt(ps[1]); book.updateWorldMatrix(true, false); book.worldToLocal(leaves[0].f.uniforms.me.value.copy(cam.position)); R.render(scene, cam); gamen();
   const sd = $("soudan"); sd.hidden = !((!D || D.soudan) && mode === "reading" && n === NP-1 && !leaves.some(moving)); if (!sd.hidden) { const a = utusu(.09, H*(.815-.5)), b = utusu(.62, H*(.905-.5)); sd.style.cssText = `left:${a[0]}px;top:${a[1]}px;width:${b[0]-a[0]}px;height:${Math.max(44, b[1]-a[1])}px`; } }
 
-try { await Promise.race([Promise.all([400, 500].map(w => document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`, MISE+HI+"年"))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
+try { await jiY(page, 3000); await Promise.race([Promise.all([400, 500].map(w => document.fonts.load(`${w} 40px "Zen Kaku Gothic New"`, MISE+HI+"年"))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
   let e; [small, ...e] = await Promise.all(["small.jpg", ...EH].map(n => li(D?.e[n] || n))); EH.forEach((n, i) => { EE[n] = e[i]; }); await p1E();
   botan(); kiseru(); for (const b of tana) { b.q = [...ibasyo(b.y)]; oku(b.g, b.q); } resize(); ready = true; gamen(); $("load").classList.add("done"); requestAnimationFrame(frame); window.__hon = {ookii, wakuR, get O() { return O; }, page, leaves, tobu, turned, erabu, get mode() { return mode; }, stop() { owari = true; AC.abort(); R.dispose(); R.forceContextLoss(); }}; if (D) { erabu(0); erabu(0, 2); }
   for (let i = 0; i < KAZU; i++) { if (owari) break; await li(syasin(i)).catch(() => {}); } // 残りは裏で少しずつ読んでおく

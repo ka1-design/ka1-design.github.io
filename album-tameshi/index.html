@@ -5,30 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>アルバムの編集ページの試し版</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="hon.css">
-<link rel="stylesheet" href="hen.css?v=9">
+<link rel="stylesheet" href="hen.css?v=12">
 <link rel="stylesheet" href="nega.css?v=7">
-<script>if(/[#&]b=/.test(location.hash))document.documentElement.classList.add("todoku")</script>
+<script>{const h=new URLSearchParams(location.hash.slice(1));let k="";try{k=localStorage.getItem("album-hen-kagi")||""}catch{}if((h.get("b")||h.get("m"))&&!(k&&h.get("m")===k))document.documentElement.classList.add("todoku")}</script>
 </head>
 <body>
 <main id="eraE">
   <div id="soto" hidden><p id="sotoT"></p><button id="sotoB" class="go">Safariで開く</button><p id="sotoG" class="g sm" hidden></p></div>
-  <h1>写真をまとめて選ぶ</h1>
-  <p class="g" id="okuG" role="status">選んだ順に、ページへ入ります。30枚まで</p>
-  <label class="oku" id="okuE"><input type="file" id="fairu" accept="image/*" multiple><span class="go">写真を選ぶ</span><span class="g pc">ここへ写真をまとめて置いても入ります</span></label>
+  <h1>まず、写真を選ぶ</h1>
+  <p class="g" id="okuG" role="status">全部を一度に選ばなくて大丈夫です。あとから何回でも足せます（30枚まで）。</p>
+  <label class="oku" id="okuE"><input type="file" id="fairu" accept="image/*" multiple disabled><span class="go">準備しています</span><span class="g pc">ここへ写真をまとめて置いても入ります</span></label>
   <button id="tanaB" hidden>保存したアルバムを見る</button>
   <button id="kakuu">架空の写真30枚で試す</button>
   <label id="todoL"><input type="file" id="todo" accept="application/pdf,.pdf">届いたアルバムを開く</label>
-  <p class="g sm">試し版です。選んだ写真は、この端末の中だけに保存します。「保存する」を押すと、あなたのGoogleドライブに入り、リンクを知っている人が見られます。保存する前の物は、ページを閉じても残りますが、しばらく開かないと消えることがあります。LINEの中では残らないことがあるので、Safariで開いてください。みんなで使うパソコンでは、使い終わったら、本棚の一番下の「この端末から消す」を押してください。</p>
+  <button id="todoQ" class="g sm">アルバムを見に来た方はこちら</button>
+  <p class="g sm">試し版です。選んだ写真は、この端末の中だけに保存します。「保存する」を押すと、あなたのGoogleドライブに鍵をかけて入り、リンクと合言葉の両方がある人だけが見られます。保存する前の物は、ページを閉じても残りますが、しばらく開かないと消えることがあります。LINEの中では残らないことがあるので、Safariで開いてください。みんなで使うパソコンでは、使い終わったら、本棚の一番下の「この端末から消す」を押してください。</p>
 </main>
 <div id="henE" hidden>
   <header><input id="dai0" aria-label="アルバムの題名" maxlength="20"><span id="hozon" class="g" role="status"></span>
-    <nav><button id="tanaB2">本棚</button><button id="modosu" disabled>元に戻す</button><button id="hyB">型を選ぶ</button><button id="miB">めくって確かめる</button></nav><button id="link" class="go">保存する</button></header>
+    <nav><button id="tanaB2">本棚</button><button id="modosu" disabled>元に戻す</button><button id="susumu" disabled hidden>やり直す</button><button id="hyB">型を選ぶ</button><button id="miB">めくって確かめる</button></nav><button id="link" class="go">保存する</button></header>
   <aside id="itiE" aria-label="ページの一覧"></aside>
   <section id="dai1"><div id="mihiraki"></div><div id="hyMi" hidden></div><div id="okuri"><button id="mae" aria-label="前のページへ">前へ</button><span id="nan"></span><button id="tugi" aria-label="次のページへ">次へ</button><button id="naraB">ページを並べる</button></div><p id="hint" class="g" role="status"></p></section>
   <section id="migiE"></section>
-  <footer><div id="fu"><span id="fuT"></span><button id="atara" class="g">新しく作る</button><label id="tasu"><input type="file" id="fairu2" accept="image/*" multiple>写真を足す</label></div><div id="row"></div></footer>
+  <footer><div id="matuB" hidden role="status"><i class="nagare"></i><span id="matuT"></span><button id="matuY">やめる</button></div><div id="fu"><span id="fuT"></span><button id="atara" class="g">新しく作る</button><label id="tasu"><input type="file" id="fairu2" accept="image/*" multiple disabled><span id="tasuT">写真を足す</span></label></div><div id="row"></div></footer>
 </div>
 <section id="tanaE" hidden aria-label="本棚"><div>
   <header><h1>本棚</h1><button id="miseB" class="g">お店の名前と相談先</button><button id="tanaN" class="go">新しく作る</button></header>
@@ -40,6 +41,6 @@
 <div id="naraE" hidden><header><b>ページの順番</b><button id="naraM">元に戻す</button><button id="naraO" class="go">できた</button></header><p class="g">ページを長押しして、入れたい所で離してください。押すと、そのページを開きます。</p><div id="naraG"></div></div>
 <div id="miru" hidden></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module" src="hen.js?v=9"></script>
+<script type="module" src="hen.js?v=12"></script>
 </body>
 </html>
